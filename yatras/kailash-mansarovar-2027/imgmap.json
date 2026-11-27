@@ -1,0 +1,87 @@
+{
+ "kailash": {
+  "src": "img/kailash.jpg",
+  "credit": "Mt.Kailash north face view – Levinly Travel, CC BY-SA 4.0",
+  "cap": "Mount Kailash, North Face"
+ },
+ "kailash2": {
+  "src": "img/kailash2.jpg",
+  "credit": "Kailash-Barkha – Jean-Marie Hullot, CC BY-SA 4.0",
+  "cap": "Mount Kailash from the Barkha plain"
+ },
+ "chortens": {
+  "src": "img/chortens.jpg",
+  "credit": "2005 Chortens and Kailash High reso – Yasunori Koide, CC BY-SA 4.0",
+  "cap": "Chortens before Mount Kailash"
+ },
+ "mansarovar": {
+  "src": "img/mansarovar.jpg",
+  "credit": "Lake Manasa Sarovar 01 – Varun Bhoopalam, CC BY-SA 4.0",
+  "cap": "Lake Mansarovar"
+ },
+ "mansarovar2": {
+  "src": "img/mansarovar2.jpg",
+  "credit": "Lake Manasarovar cloudy – Dcpeets, CC BY-SA 4.0",
+  "cap": "Mansarovar shore"
+ },
+ "rakshastal": {
+  "src": "img/rakshastal.jpg",
+  "credit": "Rakshastal – Jean-Marie Hullot, CC BY-SA 4.0",
+  "cap": "Rakshastal"
+ },
+ "dolma": {
+  "src": "img/dolma.jpg",
+  "credit": "DrolmaLaPilgrims – Jean-Marie Hullot, CC BY-SA 4.0",
+  "cap": "Dolma La Pass, 18,600 ft"
+ },
+ "kora": {
+  "src": "img/kora.jpg",
+  "credit": "KailashKoraTibetans – Jean-Marie Hullot, CC BY-SA 4.0",
+  "cap": "Pilgrims on the Kailash parikrama"
+ },
+ "gaurikund": {
+  "src": "img/gaurikund.jpg",
+  "credit": "Gauri Kund – Ondřej Žváček, CC BY 2.5",
+  "cap": "Gauri Kund"
+ },
+ "darchen": {
+  "src": "img/darchen.jpg",
+  "credit": "Darchen – Ondřej Žváček, CC BY 2.5",
+  "cap": "Darchen, base of the parikrama"
+ },
+ "dirapuk": {
+  "src": "img/dirapuk.jpg",
+  "credit": "Dirapuk – Ondřej Žváček, CC BY 2.5",
+  "cap": "Dirapuk and the North Face"
+ },
+ "taklakot": {
+  "src": "img/taklakot.jpg",
+  "credit": "Taklakot – Rsmn, CC0",
+  "cap": "Purang (Taklakot)"
+ },
+ "simikot": {
+  "src": "img/simikot.jpg",
+  "credit": "Simikot N – Bajraniraj, CC BY-SA 4.0",
+  "cap": "Simikot, Humla"
+ },
+ "karnali": {
+  "src": "img/karnali.jpg",
+  "credit": "Karnali river – Sherparinji, CC BY-SA 3.0",
+  "cap": "Karnali river near Hilsa"
+ },
+ "nepalgunj": {
+  "src": "img/nepalgunj.jpg",
+  "credit": "Bageshwari Temple, Nepalgunj, Nepal – Mohan K. Duwal, CC BY-SA 4.0",
+  "cap": "Bageshwari Temple, Nepalgunj"
+ },
+ "lucknow": {
+  "src": "img/lucknow.jpg",
+  "credit": "Gomti Riverfront, Lucknow, India – Nvsamit, CC BY-SA 4.0",
+  "cap": "Gomti riverfront, Lucknow"
+ },
+ "southface": {
+  "src": "img/southface.jpg",
+  "credit": "Mount Kailash Houth Face View 2026 – Namastenepal.Rajan, CC0",
+  "cap": "Mount Kailash, South Face"
+ }
+}
