@@ -1,68 +1,69 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-14T22:41:51.607Z",
+  "generatedAt": "2026-11-27T09:24:36.893Z",
   "project": "YatraContentSeptember2026",
-  "session": "ffe326c4",
-  "headline": "London & Europe Yatra 2027 (17 Apr–2 May, 16 days, 8 countries) marketing for Hare Krishna Golden Temple / Punya Kshetra",
-  "summary": "Session: 4 language versions (te/hi/kn/ta) of designer poster (marketing/lang, OpenCV inpaint + HTML overlay). Living-doc link given (lacks final price). Pulled punya-kshetras-brand skill from branch claude/pensive-galileo-twgsa0 onto this branch. Built work folder itineraries/london-europe-yatra/punya-kshetras: first devotional brochure+poster, then reworked per user into general-audience \"London & Europe Grand Tour\" (27-page A4 brochure + 1080×1350 poster) selling attractions/wonders, with web photos. Engine extended with overrides + attractions page. All pushed to claude/new-session-yaq8x4.",
-  "taskDescription": "London & Europe Yatra 2027 (17 Apr–2 May, 16 days, 8 countries) marketing for Hare Krishna Golden Temple / Punya Kshetras. Goal: sell tour to paying registrants. Core intent: one data source (itinerary_data.py) feeds Excel, posters, brochures, Word, translations; latest = general-audience (layman) edition.",
-  "currentStatus": "Done: lang posters; Grand Tour brochure+poster (no overflow, banned words scanned), committed/pushed, sent to user. Remaining: registration close date unknown (not shown); 6 day photos still older Wikimedia (Keukenhof, Titlis, Rhine Falls, Venice, Dover, Cologne); facts unreviewed; no translations/yatri itinerary of Grand Tour yet; living doc not updated with price.",
+  "session": "b91bb656",
+  "headline": "London & Europe Yatra 2027 (17 Apr–2 May, 8 countries) marketing + ops content for Hare Krishna Golden Temple / Punya Ks",
+  "summary": "Applied team's revised 19 Nov plan (16_Days_Europe_Spiritual_Itinerary_191126.pdf) to itinerary_data.py; regenerated Excel, day maps, Word/PDF itineraries (HKGT + Bhakti), marketing brochure/posters, Punya Kshetras brochures, all poster sets (attractions 68, UNESCO 10). Added 16 Nov Vina World meeting notes to living doc. 23 Nov: user said no trains, all coach — applied to LIVING DOC ONLY (rev 142).",
+  "taskDescription": "London & Europe Yatra 2027 (17 Apr–2 May, 8 countries) marketing + ops content for Hare Krishna Golden Temple / Punya Kshetras and Bhakti Yatra (HKM Indore). Goal: keep living doc, itinerary data, PDFs, brochures, posters consistent with team's latest plan so sales material matches what Vina World (tour operator) delivers.",
+  "currentStatus": "Done: repo regenerated to 19 Nov plan, committed+pushed on claude/new-session-yaq8x4. Living doc (Claude Docs project 41969992-a942-449c-8cfc-39fa59681168, node 01869f60-e37d, https://claude.ai/artifact/96kSc9Lverwvxj1phuNgjZ) updated to all-coach plan: Day 4 London→Paris coach + Channel crossing; Seine cruise + ISKCON Paris moved to Day 5; Day 11 coach Lucerne→Interlaken; Day 14 coach Mestre 05:45→Rome 12:30. Remaining: repo outputs still show Eurostar, Luzern–Interlaken Express, Frecciarossa because user restricted change to living doc.",
   "keyDecisions": [
-    "Decision: Grand Tour edition headlines sights (8 countries, 63 attractions, 11 UNESCO, Colosseum New7Wonder, Pisa Medieval Wonder) — Reason: user wants common-man appeal, not ISKCON temples",
-    "Decision: temples kept in schedule with plain wording (make_rows.py TEMPLE map) — Reason: still part of itinerary, just not headline",
-    "Decision: engine overrides with_line, quote/quote_by, welcome_img/cap/title, experiences, why_title, hl_title, places_header/places_title + attractions page; defaults unchanged — Reason: brand skill reusable for devotional yatras",
-    "Decision: meal page two columns when >30 meals — Reason: 44 meals overflowed one page",
-    "Decision: web images from Bing with source URLs in punya-kshetras/imgcredits.json, never printed — Reason: user accepts copyright risk; credits never on creatives",
-    "Decision: price ₹5,49,000 + 5% GST + 2% TCS incl international flights & visas; no driver tips/optional extras/Who-can-join — Reason: prior user rules"
+    "Decision: no-train change only in living doc — Reason: user said 'Update in living document ONLY'",
+    "Decision: Day 2 order Tussauds, Soho lunch, British Museum, Akshaya Patra short stop, Manor evening — Reason: agreed in 16 Nov meeting; revised file bullet order was incoherent",
+    "Decision: last night Pisa with 04:30 departure to Malpensa (335 km) — Reason: revised file says overnight Pisa; flagged as open",
+    "Decision: Colosseum outside only on 1 May — Reason: closed on 1 May",
+    "Decision: Florence city tour dropped, Historic Florence removed from UNESCO list (10 sites, 68 attractions) — Reason: revised file has no Florence stop",
+    "Decision: price left untouched (brochures ₹5,49,000 incl flights; latest posters ₹4,60,000 incl visas, flights extra) — Reason: awaiting user decision",
+    "Decision: Bhakti versions never name airlines/departure cities — Reason: standing user rule; enforced via marketing/brand.py FLIGHT_TEXT"
   ],
-  "userContribution": "Supplied designer poster image and asked for te/hi/kn/ta versions; asked for living doc link; asked for poster+brochure via Punya Kshetras brand skill; then directed full rework to common-man angle highlighting attractions/wonders and new internet photos, accepting copyright risk.",
+  "userContribution": null,
   "userDecisions": [
     {
-      "decision": "Brochure/poster must target common man, highlight attractions and world wonders, not ISKCON temples",
-      "reason": "attract paying registrants",
-      "alternativesRejected": "devotional temple-focused edition"
+      "decision": "Whole tour by coach, no trains; update living document only",
+      "reason": null,
+      "alternativesRejected": "Eurostar, Luzern–Interlaken Express, Frecciarossa"
     },
     {
-      "decision": "Use best internet photos regardless of licence",
-      "reason": "team will handle permissions/copyright",
+      "decision": "Apply revised 19 Nov itinerary file everywhere",
+      "reason": null,
       "alternativesRejected": null
     }
   ],
   "failedApproaches": [
-    "Approach: Wikimedia Commons search API + upload thumbnails → Result: HTTP 429 after ~10 images, minutes per file → Lesson: container IP throttled; don't rely on Wikimedia bulk",
-    "Approach: Unsplash napi/Pexels/DuckDuckGo/Openverse → Result: 401/403/bot challenge/429 → Lesson: blocked from container",
-    "Approach: Bing image search scrape (parallel, then sequential) → Result: good first round, later poisoned off-topic results; title filter returns zero → Lesson: use first-round results, review contact sheets visually, ask team for photos"
+    "Approach: multi-line exact string replacements in punya-kshetras/package.py → Result: assert failures from indentation differences → Lesson: use line-based or regex edits",
+    "Approach: Docs find with within kind blocks → Result: refused, within supports only cell → Lesson: replace whole paragraph by id with ifHash+ifRev",
+    "Approach: pasting full doc_markdown day tables → Result: very long payloads → Lesson: use compact generator (scratchpad gen/compact.py) with shortened text"
   ],
   "blockers": null,
   "modifiedFiles": [
-    ".claude/skills/punya-kshetras-brand/: skill copied from pensive-galileo branch; engine/common.py new override defaults; gen.py attractions page, overrides, two-column meal page, places/highlight titles; poster.py and yatri.py use with_line/experiences",
-    "itineraries/london-europe-yatra/punya-kshetras/package.py: Grand Tour general-audience content",
-    "itineraries/london-europe-yatra/punya-kshetras/make_rows.py: rows.json from itinerary_data.py, layman wording, drops walks/luggage coaches/prices/optional text",
-    "itineraries/london-europe-yatra/punya-kshetras/make_imgmap.py, imgcredits.json, img/: photos + credits/source URLs",
-    "itineraries/london-europe-yatra/punya-kshetras/out/: Grand Tour Brochure.pdf, Poster.jpg/.pdf",
-    "itineraries/london-europe-yatra/marketing/lang/: make_base.py, build_lang_posters.py, render_lang.cjs; out/lang 4 language posters",
-    ".gitignore: .handoff/.injected"
+    "itineraries/london-europe-yatra/itinerary_data.py: Days 2–16 rewritten to 19 Nov plan, new PLACES, pros/cons, tickets, booking, hotels, budget",
+    "itineraries/london-europe-yatra/maps/build_day_maps.py: FIX coords for new places",
+    "itineraries/london-europe-yatra/doc_markdown.py: summary/meal/section prose",
+    "itineraries/london-europe-yatra/marketing/build_marketing.py, build_word.cjs, brand.py, build_photo_poster.py: day text, route map, Bhakti flight strip",
+    "itineraries/london-europe-yatra/punya-kshetras/package.py, kh/kh_days.py, kh/build_kh.py: attractions, day pages, route map, stays",
+    "itineraries/london-europe-yatra/punya-kshetras/kh/build_posters*.py, render_posters6.cjs: counts 68/10, file names"
   ],
   "implicitRules": [
-    "Grand Tour build: in punya-kshetras run python3 make_rows.py and python3 make_imgmap.py, then from itineraries/london-europe-yatra run bash ../../.claude/skills/punya-kshetras-brand/engine/build.sh punya-kshetras",
-    "Build previews in punya-kshetras/build/prev_brochure-NN.png (build/ gitignored); remove out/*.png before commit",
-    "Bing fetcher script was in scratchpad (bingfetch.py), not committed"
+    "Rebuild chain: build_workbook.py + /mnt/skills/public/xlsx/scripts/recalc.py; maps/build_day_maps.py; marketing build_marketing.py + render.cjs, export_word_data.py + build_word.cjs + soffice (repeat with YATRA_BRAND=bhakti); punya-kshetras make_rows.py, make_imgmap.py, build.sh; kh/build_kh.py + render_kh.cjs; kh/build_posters*.py + render_posters*.cjs",
+    "Node scripts need NODE_PATH=$(npm root -g)",
+    "Living doc edits need ifHash+ifRev on block replaces",
+    "Never print photo credits; no driver tips/optional extras/Who-can-join on creatives",
+    "Commit trailer: Co-Authored-By Claude Opus 5.5 + Claude-Session line; remove __pycache__ and punya-kshetras/out/*.png before commit"
   ],
   "nextSteps": [
-    "Get registration close date from team; add reg_close/reg_short to punya-kshetras/package.py and rebuild",
-    "Replace older photos (keukenhof, titlis, rhinefalls, venice, dover, cologne) when team supplies better ones",
-    "Have someone verify 'Did you know?' facts in package.py daypages",
-    "On request: Telugu/Hindi/Kannada/Tamil Grand Tour (translate i18n/en.json, build.sh te hi kn ta) and yatri itinerary PDF (itinerary.days)",
-    "Update living doc (Claude Docs 41969992-a942-449c-8cfc-39fa59681168) with final price if asked"
+    "Get user/Vina World answers: Channel crossing for coach (ferry vs Le Shuttle, itself a train); driver hours Days 4, 5, 14, 15; Rome ZTL permit; Pisa 04:30 vs night near Malpensa; price ₹5,49,000 vs ₹4,60,000",
+    "Attraction count drops to 66 without Luzern–Interlaken Express and Frecciarossa — update posters if no-train change is propagated",
+    "If asked, propagate no-train plan into itinerary_data.py and regenerate all outputs via the rebuild chain",
+    "Translated language posters (marketing/lang) not yet updated to 19 Nov plan"
   ],
   "keywords": [
     "london europe yatra",
-    "grand tour brochure",
-    "punya kshetras brand",
-    "package.py",
-    "poster",
-    "language posters",
-    "make_rows",
-    "attractions page"
+    "living document",
+    "no trains coach",
+    "itinerary_data",
+    "posters",
+    "vina world",
+    "bhakti yatra",
+    "brochure"
   ]
 }

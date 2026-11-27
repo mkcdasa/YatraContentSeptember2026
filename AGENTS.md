@@ -4,16 +4,19 @@
 ## Session Learnings (auto-updated by handoff)
 
 ### Implicit Rules
-- Grand Tour build: in punya-kshetras run python3 make_rows.py and python3 make_imgmap.py, then from itineraries/london-europe-yatra run bash ../../.claude/skills/punya-kshetras-brand/engine/build.sh punya-kshetras
-- Build previews in punya-kshetras/build/prev_brochure-NN.png (build/ gitignored); remove out/*.png before commit
-- Bing fetcher script was in scratchpad (bingfetch.py), not committed
+- Rebuild chain: build_workbook.py + /mnt/skills/public/xlsx/scripts/recalc.py; maps/build_day_maps.py; marketing build_marketing.py + render.cjs, export_word_data.py + build_word.cjs + soffice (repeat with YATRA_BRAND=bhakti); punya-kshetras make_rows.py, make_imgmap.py, build.sh; kh/build_kh.py + render_kh.cjs; kh/build_posters*.py + render_posters*.cjs
+- Node scripts need NODE_PATH=$(npm root -g)
+- Living doc edits need ifHash+ifRev on block replaces
+- Never print photo credits; no driver tips/optional extras/Who-can-join on creatives
+- Commit trailer: Co-Authored-By Claude Opus 5.5 + Claude-Session line; remove __pycache__ and punya-kshetras/out/*.png before commit
 
 ### Key Decisions
-- Decision: Grand Tour edition headlines sights (8 countries, 63 attractions, 11 UNESCO, Colosseum New7Wonder, Pisa Medieval Wonder) — Reason: user wants common-man appeal, not ISKCON temples
-- Decision: temples kept in schedule with plain wording (make_rows.py TEMPLE map) — Reason: still part of itinerary, just not headline
-- Decision: engine overrides with_line, quote/quote_by, welcome_img/cap/title, experiences, why_title, hl_title, places_header/places_title + attractions page; defaults unchanged — Reason: brand skill reusable for devotional yatras
-- Decision: meal page two columns when >30 meals — Reason: 44 meals overflowed one page
-- Decision: web images from Bing with source URLs in punya-kshetras/imgcredits.json, never printed — Reason: user accepts copyright risk; credits never on creatives
-- Decision: price ₹5,49,000 + 5% GST + 2% TCS incl international flights & visas; no driver tips/optional extras/Who-can-join — Reason: prior user rules
+- Decision: no-train change only in living doc — Reason: user said 'Update in living document ONLY'
+- Decision: Day 2 order Tussauds, Soho lunch, British Museum, Akshaya Patra short stop, Manor evening — Reason: agreed in 16 Nov meeting; revised file bullet order was incoherent
+- Decision: last night Pisa with 04:30 departure to Malpensa (335 km) — Reason: revised file says overnight Pisa; flagged as open
+- Decision: Colosseum outside only on 1 May — Reason: closed on 1 May
+- Decision: Florence city tour dropped, Historic Florence removed from UNESCO list (10 sites, 68 attractions) — Reason: revised file has no Florence stop
+- Decision: price left untouched (brochures ₹5,49,000 incl flights; latest posters ₹4,60,000 incl visas, flights extra) — Reason: awaiting user decision
+- Decision: Bhakti versions never name airlines/departure cities — Reason: standing user rule; enforced via marketing/brand.py FLIGHT_TEXT
 
 <!-- handoff:learnings:end -->
