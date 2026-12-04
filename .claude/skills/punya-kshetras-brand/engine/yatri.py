@@ -90,7 +90,7 @@ def build(pk):
     spec="".join(f"<div><b>{E(a)}</b><span>{E(b)}</span></div>" for a,b in it["special"]+SPECIAL)
     return f'''<!doctype html><html><head><meta charset="utf-8"><title>{E(pk["title"])} {E(pk["title2"])} – Yatri Itinerary</title><style>{CSS}</style></head><body>
 <div class="top"><div class="bg"><img src="{IMG[hero]["src"]}"></div>
-<div class="logos"><div><img src="brand/hkgt_logo.png"></div><div><img src="brand/pk_logo.png"></div></div>
+<div class="logos"><div><img src="brand/hkgt_logo.png"></div>{'<div>'+__import__('brand').iskcon_logo('13mm')+'</div>' if pk.get('center_logo')=='iskcon' else ''}<div><img src="brand/pk_logo.png"></div></div>
 <div class="kick">{HELI if pk["show_heli_icon"] else ""}{E(it["kicker"])}</div>
 <h1>{E(pk["title"])}<span>{E(pk["title2"])}</span></h1>
 <div class="meta"><span>{E(pk["dates"])}</span><span>{E(pk["duration"])}</span><span>{E(WITH_LINE)}</span></div>

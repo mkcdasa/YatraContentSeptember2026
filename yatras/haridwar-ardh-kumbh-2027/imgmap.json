@@ -1,0 +1,57 @@
+{
+ "harkipauri": {
+  "src": "img/harkipauri.jpg",
+  "credit": "Har Ki Pauri and Clock Tower of Haridwar – Whispyhistory, CC BY-SA 4.0",
+  "cap": "Har Ki Pauri (Gangadwara)"
+ },
+ "clocktower": {
+  "src": "img/clocktower.jpg",
+  "credit": "Clock Tower at Har ki Pauri, Haridwar – Apurba Biswas, CC0",
+  "cap": "Har Ki Pauri clock tower"
+ },
+ "aarti": {
+  "src": "img/aarti.jpg",
+  "credit": "Aarti at Har ki Pauri on Explore – Ramesh Lalwani, CC BY 2.0",
+  "cap": "Ganga Aarti at Har Ki Pauri"
+ },
+ "aarti2": {
+  "src": "img/aarti2.jpg",
+  "credit": "Ganga Aarti in Haridwar – Athulvis, CC BY-SA 4.0",
+  "cap": "Ganga Aarti, Haridwar"
+ },
+ "mansa": {
+  "src": "img/mansa.jpg",
+  "credit": "Mansa Devi Temple, Haridwar 08 – Antoine Taveneaux, CC BY-SA 3.0",
+  "cap": "Mansa Devi Temple (Bilva Tirtha)"
+ },
+ "chandi": {
+  "src": "img/chandi.jpg",
+  "credit": "Chandi Devi Mandir,Haridwar – World8115, CC BY 3.0",
+  "cap": "Chandi Devi Temple (Nila Parvata)"
+ },
+ "daksha": {
+  "src": "img/daksha.jpg",
+  "credit": "Ganga Maa temple within Daksheshwar Mahadev temple, Kankhal – World8115, CC BY-SA 3.0",
+  "cap": "Daksheshwar Mahadev, Kankhal"
+ },
+ "maya": {
+  "src": "img/maya.jpg",
+  "credit": "Maya Devi Temple, Haridwar – World8115, CC BY-SA 3.0",
+  "cap": "Maya Devi Shaktipeeth"
+ },
+ "kumbh": {
+  "src": "img/kumbh.jpg",
+  "credit": "Haridwar India Kumbh – Vibhu0211, CC BY-SA 4.0",
+  "cap": "Kumbh at Haridwar"
+ },
+ "ropeway": {
+  "src": "img/ropeway.jpg",
+  "credit": "Mansa devi ropeway, Haridwar – आशीष_भटनागर, CC BY-SA 3.0",
+  "cap": "Ropeway to Mansa Devi"
+ },
+ "hero": {
+  "src": "img/hero.jpg",
+  "credit": "Team poster photo",
+  "cap": "Har Ki Pauri, Haridwar"
+ }
+}

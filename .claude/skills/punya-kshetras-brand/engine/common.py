@@ -13,7 +13,7 @@ def load_pkg(path=None):
     d("seats_note","Limited seats."); d("cover_note",f"Registrations close {pk['reg_close']}" if pk.get("reg_close") else "")
     d("reg_short",pk.get("reg_close",""))
     d("kicker","Premium Pilgrimage"); d("show_heli_icon",False); d("hero_pos","50% 50%")
-    d("greeting","Hare Krishna!"); d("closing","Hare Krishna!")
+    d("greeting","Hare Krishna!"); d("closing","Hare Krishna!"); d("center_logo","seal")
     d("stats",[(pk["days"],"Days"),(pk["nights"],"Nights")]+([(pk["km"],"Km by road")] if pk.get("km") else [])+([(pk["temples"],"Temples & shrines")] if pk.get("temples") else []))
     d("why",WHY); d("extra_terms",[]); d("faq_common",FAQ_COMMON); d("faq",[])
     d("dos",COMMON_DOS); d("donts",COMMON_DONTS); d("flights",[]); d("flights_title","Flight info · please book accordingly")

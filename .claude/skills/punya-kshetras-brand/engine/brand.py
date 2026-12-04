@@ -68,3 +68,16 @@ ICON('<path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M8 8c0-2 2-2 2-4M13 8c0-2 2-2
 BRAND_IMG={"prabhupada":{"src":"brand/prabhupada.jpg"},"moments1":{"src":"img/moments1.jpg"},
  "moments2":{"src":"img/moments2.jpg"},"joined":{"src":"img/joined.jpg"}}
 LANGS={"te":"Telugu","hi":"Hindi","kn":"Kannada","ta":"Tamil"}
+
+
+# Srila Prabhupada's ISKCON Banjara Hills logo, rebuilt as photo + lettering (crisp at any size).
+# Used instead of the round seal when a package sets center_logo="iskcon".
+def iskcon_logo(h):
+    """HTML for the ISKCON Banjara Hills logo, h = photo height in px (or a CSS length string)."""
+    hs = h if isinstance(h, str) else f"{h}px"
+    return (f'<span class="isk" style="display:inline-flex;align-items:center;gap:calc({hs}*.08);padding:0;background:none">'
+            f'<img src="brand/prabhu_head.png" style="height:{hs};display:block">'
+            f'<span style="display:block;font-family:Montserrat;color:#9b2047;line-height:1;text-align:left">'
+            f'<span style="display:block;font-weight:700;font-size:calc({hs}*.17);letter-spacing:.02em">SRILA PRABHUPADA\'S</span>'
+            f'<span style="display:block;font-weight:800;font-size:calc({hs}*.46);letter-spacing:-.01em;transform:scaleX(.9);transform-origin:left">ISKCON</span>'
+            f'<span style="display:block;font-weight:700;font-size:calc({hs}*.2);letter-spacing:.04em">BANJARA HILLS</span></span></span>')

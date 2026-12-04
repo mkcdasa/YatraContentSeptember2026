@@ -43,7 +43,7 @@ def cover(pk):
     circles="".join(f'<div class="circ" style="{pos}">{img(k)}</div>' for k,pos in pk["cover_circles"])
     return f'''<div class="page cover">
 <div class="cv-bg">{img(pk["hero"],"ph",f"object-position:{pk.get('hero_pos','50% 50%')}")}</div><div class="cv-shade"></div>
-<div class="cv-top"><div class="logo"><img src="brand/hkgt_logo.png"></div><img class="seal" src="brand/seal.png"><div class="logo"><img src="brand/pk_logo.png"></div></div>
+<div class="cv-top"><div class="logo"><img src="brand/hkgt_logo.png"></div>{'<div class="logo">'+__import__('brand').iskcon_logo('15mm')+'</div>' if pk.get('center_logo')=='iskcon' else '<img class="seal" src="brand/seal.png">'}<div class="logo"><img src="brand/pk_logo.png"></div></div>
 <div class="cv-title"><div class="kick mont">{HELI if pk["show_heli_icon"] else ""}{E(pk["kicker"])}</div>
 <h1>{E(pk["title"])}</h1><div class="script t2">{E(pk["title2"])}</div>
 <div class="pill with">{E(WITH_LINE)}</div></div>
