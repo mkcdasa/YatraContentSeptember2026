@@ -45,6 +45,7 @@ POSTERFIT="""window.__fit=document.fonts.ready.then(()=>{
  [q('.po h1'),t2].forEach(el=>{el.style.whiteSpace='nowrap';el.style.display='table';el.style.margin=(el===t2?'4px':'8px')+' auto 0';shrink(el,()=>r(el).width>1000,30);});
  const bar=q('.po .bar'),bk=q('.po .book'),ph=q('.po .ph'); ph.style.whiteSpace='nowrap';
  let g=0; const fs=e=>parseFloat(getComputedStyle(e).fontSize); const web=q('.po .web'); const tight=()=>bar.scrollWidth>bar.clientWidth+1||r(web).right>1080-34; while(tight()&&g++<60){ if(fs(bk)>19) bk.style.fontSize=(fs(bk)-1)+'px'; else if(fs(ph)>36) ph.style.fontSize=(fs(ph)-1)+'px'; else break; }
+ const dt=q('.po .dates'),du=q('.po .dur'); if(dt&&du){let k=0;while(r(du).top>r(dt).bottom-12&&k++<30){dt.style.fontSize=(fs(dt)-1)+'px';du.style.fontSize=(fs(du)-1)+'px';}}
  const hl=q('.po .hl'),ex=q('.po .ex'); let f=19;
  while(r(hl).bottom>r(ex).top-6&&f>13){f-=0.5;hl.querySelectorAll('div').forEach(d=>d.style.fontSize=f+'px');}
 });"""
