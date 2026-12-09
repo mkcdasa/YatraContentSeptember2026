@@ -72,7 +72,7 @@ LANGS={"te":"Telugu","hi":"Hindi","kn":"Kannada","ta":"Tamil"}
 
 # Srila Prabhupada's ISKCON Banjara Hills logo, rebuilt as photo + lettering (crisp at any size).
 # Used instead of the round seal when a package sets center_logo="iskcon".
-def iskcon_logo(h):
+def iskcon_logo(h, place=True):
     """HTML for the ISKCON Banjara Hills logo, h = photo height in px (or a CSS length string)."""
     hs = h if isinstance(h, str) else f"{h}px"
     return (f'<span class="isk" style="display:inline-flex;align-items:center;gap:calc({hs}*.08);padding:0;background:none">'
@@ -80,4 +80,5 @@ def iskcon_logo(h):
             f'<span style="display:block;font-family:Montserrat;color:#9b2047;line-height:1;text-align:left">'
             f'<span style="display:block;font-weight:700;font-size:calc({hs}*.17);letter-spacing:.02em">SRILA PRABHUPADA\'S</span>'
             f'<span style="display:block;font-weight:800;font-size:calc({hs}*.46);letter-spacing:-.01em;transform:scaleX(.9);transform-origin:left">ISKCON</span>'
-            f'<span style="display:block;font-weight:700;font-size:calc({hs}*.2);letter-spacing:.04em">BANJARA HILLS</span></span></span>')
+            + (f'<span style="display:block;font-weight:700;font-size:calc({hs}*.2);letter-spacing:.04em">BANJARA HILLS</span>' if place else '')
+            + '</span></span>')

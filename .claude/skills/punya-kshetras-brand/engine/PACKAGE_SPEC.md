@@ -44,6 +44,9 @@ The worked example is `examples/vaishno-devi-helicopter-4d/package.py`.
 | `seats_note` | opt | `"Limited seats."`, e.g. `"Limited seats (helicopter quota)."` |
 | `flights` | opt | list of lines for the "Flight info · please book accordingly" card; `[]` hides it |
 | `flights_title` | opt | card heading |
+| `center_logo` | opt | `"seal"` (default) or `"iskcon"`: the Srila Prabhupada's ISKCON Banjara Hills logo between the HKGT and Punya Kshetras logos |
+| `logos` | opt | `"iskcon"`: show ONLY the "Srila Prabhupada's ISKCON" logo (no HKGT or Punya Kshetras logos, no "Banjara Hills") on every page, poster and itinerary |
+| `theme` | opt | `"ganga"` (river blue/teal, vermilion, marigold) or a dict `{old_hex: new_hex}` to recolour the brand palette (see `engine/brandmode.py`) |
 
 The phone number, websites, email, address, social line and "Book Now →" come from `engine/brand.py`. Never put them in a package.
 

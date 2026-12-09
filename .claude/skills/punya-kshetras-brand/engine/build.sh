@@ -16,6 +16,7 @@ SLUG=$(python3 -c "from common import load_pkg;print(load_pkg('$PKG')['slug'])")
 HAS_IT=$(python3 -c "from common import load_pkg;print(1 if load_pkg('$PKG')['itinerary']['days'] else 0)")
 
 python3 "$ENG/gen.py" "$PKG"; python3 "$ENG/poster.py" "$PKG"; [ "$HAS_IT" = 1 ] && python3 "$ENG/yatri.py" "$PKG"
+python3 "$ENG/brandmode.py" "$PKG"
 python3 "$ENG/i18n.py" extract
 
 render() { # $1 suffix ("" or _te), $2 out dir, $3 name suffix
