@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Google_Sheets__*",
+      "mcp__Google_Drive__*",
+      "mcp__Google_Docs__*",
+      "mcp__Google_Slides__*"
+    ]
+  }
+}
