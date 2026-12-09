@@ -1,0 +1,1 @@
+2026-12-09T23:20:43.351Z | kailash manasarovar, google sheet, drik panchang, special day, batch dates, haridwar, vaishno devi, punya kshetras | Goal: produce HKGT/Punya Kshetras yatra marketing + ops content (posters, brochures, itineraries, sheets) in repo YatraC | 2026-12-09/handoff-2026-12-09T23-20-43-351Z.md
