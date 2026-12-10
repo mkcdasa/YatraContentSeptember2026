@@ -9,11 +9,19 @@ E = html.escape
 here = os.path.dirname(os.path.abspath(__file__))
 exec(open(os.path.join(here, "fest.py")).read())          # -> FEST {date: name}
 
-P = {"heli": HELI, "overland": OVERLAND}[sys.argv[1]]
+V = sys.argv[1]; NRIV = V.endswith("_nri")
+P = dict({"heli": HELI, "overland": OVERLAND}[V.replace("_nri", "")])
+TAX = "+ 5% GST + 2% TCS"
+if NRIV:
+    P["batches"] = P["nri"]
+    P["price"] = {"heli": "₹3,75,000", "overland": "₹3,25,000"}[P["key"]]
+    P["slug"] = P["slug"].replace("-Batches", "-NRI-Batches")
+    TAX = "+ applicable taxes"
+    P["days_"] = [dict(d, pts=[x.replace("Please carry your <b>Voter ID card</b> along with your passport.",
+                                         "Please carry your <b>original passport</b> at all times.") for x in d["pts"]]) for d in P["days_"]]
 YEAR = 2027
 def dt(s): return D.date(YEAR, int(s[:2]), int(s[3:]))
 BATCH = [dt(x) for x in P["batches"].split()]
-NRI = {dt(x) for x in P["nri"].split()}
 f_long = lambda d: d.strftime("%a, %d %b %Y")
 f_short = lambda d: d.strftime("%a %d %b")
 
@@ -27,7 +35,8 @@ def specials(st):
 def img(k, cls="ph", style=""):
     return f'<img class="{cls}" src="img/{k}.jpg" style="{style}">'
 
-TITLE = f"Kailash Manasa Sarovar Yatra 2027 · {P['mode']}"
+TITLE = f"Kailash Manasa Sarovar 2027 · {P['mode']} · NRI" if NRIV else f"Kailash Manasa Sarovar Yatra 2027 · {P['mode']}"
+P["stats"] = [(str(len(BATCH)), ("NRI batches" if NRIV else b)) if b == "Batches" else (a, b) for a, b in P["stats"]]
 pages = []
 def page(title, inner, sub=None):
     pages.append(f'''<div class="page"><div class="hdr"><div class="logo"><img src="brand/hkgt_logo.png"></div>
@@ -45,10 +54,10 @@ pages.append(f'''<div class="page cover"><div class="cv-bg">{img(P["hero"],"ph",
 <div class="cv-top"><div class="logo"><img src="brand/hkgt_logo.png"></div><img class="seal" src="brand/seal.png"><div class="logo"><img src="brand/pk_logo.png"></div></div>
 <div class="cv-title"><div class="kick mont">{HELI_SVG if P["key"]=="heli" else ""}{E(P["mode"])} · 2027</div>
 <h1>Kailash</h1><div class="t2 script">Manasa Sarovar Yatra</div>
-<div class="pill with">{E(brand.WITH_LINE)}</div><div class="guide mont">Travel Guide · All {len(BATCH)} batches · May – September 2027</div></div>
+<div class="pill with">{E(brand.WITH_LINE)}</div><div class="guide mont">Travel Guide{" for NRIs" if NRIV else ""} · All {len(BATCH)} {"NRI " if NRIV else ""}batches · May – September 2027</div></div>
 <div class="circs">{circ}</div>
 <div class="cv-band"><div class="dur mont">{E(P["duration"])}</div><div class="route">{E(P["route"])}</div>
-<div class="price"><span class="amt">{P["price"]}</span><span class="pn">+ 5% GST + 2% TCS · per person<br>excluding flight ticket charges</span></div></div>
+<div class="price"><span class="amt">{P["price"]}</span><span class="pn">{TAX} · per person<br>excluding flight ticket charges</span></div></div>
 <div class="cv-foot"><span class="book mont">{E(brand.CTA)}</span><span class="phn mont">{PHONE_SVG.format(w="17pt",c="#3A1452",s="vertical-align:-0.12em;margin-right:2mm")}{CONTACT["phone"]}</span><span class="web">{CONTACT["web1"]}<br>{CONTACT["web2"]}</span></div></div>''')
 
 # ---------- 2 welcome ----------
@@ -70,8 +79,8 @@ page("Highlights", f'''{head("Yatra","Highlights")}<div class="hlwrap"><ul class
 stays = "".join(f"<tr><td><b>{E(a)}</b></td><td>{E(b)}</td><td>{E(c)}</td></tr>" for a, b, c in P["stays"])
 page("Package Price", f'''{head("Package","Price")}
 <div class="pricebox"><div class="l"><div class="lbl mont">{E(P["mode"])} · {E(P["duration"])}</div><div class="amt">{P["price"]}</div>
-<div class="pn">+ 5% GST + 2% TCS · per person · Indian Rupees</div><div class="pn2">Excluding flight ticket charges to and from {E(P["start_city"])}</div></div>
-<div class="r"><div class="mont">TCS of 2% can be claimed in your Income Tax Return.</div><div class="mont">Limited seats on every batch – permits, flights and stays are booked per group.</div><div class="mont">{len(BATCH)} batches from {f_short(BATCH[0])} to {f_short(BATCH[-1])} 2027.</div></div></div>
+<div class="pn">{TAX} · per person · Indian Rupees</div><div class="pn2">Excluding flight ticket charges to and from {E(P["start_city"])}</div></div>
+<div class="r"><div class="mont">{"Package price for NRI yatris. Taxes are charged extra as applicable." if NRIV else "TCS of 2% can be claimed in your Income Tax Return."}</div><div class="mont">Limited seats on every batch – permits, flights and stays are booked per group.</div><div class="mont">{len(BATCH)} batches from {f_short(BATCH[0])} to {f_short(BATCH[-1])} 2027.</div></div></div>
 <h3 class="h3">Where you stay</h3><table class="tbl"><tr><th>Place</th><th>Stay</th><th>Nights</th></tr>{stays}</table>
 <h3 class="h3">Before you book your tickets</h3><ul class="tick"><li>{E(P["day1_note"])}</li>
 <li>Mountain flights, border crossings and road conditions depend on weather and on Nepal and China authorities, so dates can shift by a day or two.</li>
@@ -83,20 +92,19 @@ for i, st in enumerate(BATCH, 1):
     en = st + D.timedelta(P["days"] - 1)
     sp = specials(st)
     spt = "".join(f'<div class="sp"><span class="sd">{f_short(d)}</span><span><b>{E(n)}</b> <span class="sl">· Day {k}, {E(pl)}</span></span></div>' for d, n, k, pl in sp) or '<span class="muted">—</span>'
-    star = '<span class="nri" title="NRI batch">★</span>' if st in NRI else ""
-    rows.append(f'<tr class="m{st.month}"><td class="no">{i}{star}</td><td class="bd"><b>{f_long(st)}</b><br><span class="to">to</span> {f_long(en)}<br><span class="dur">{E(P["duration"])}</span></td><td>{spt}</td></tr>')
+    rows.append(f'<tr class="m{st.month}"><td class="no">{i}</td><td class="bd"><b>{f_long(st)}</b><br><span class="to">to</span> {f_long(en)}<br><span class="dur">{E(P["duration"])}</span></td><td>{spt}</td></tr>')
 PER = 7
 chunks = [rows[i:i+PER] for i in range(0, len(rows), PER)]
 for ci, ch in enumerate(chunks):
     intro = ""
     if ci == 0:
-        intro = f'''<p class="small">All {len(BATCH)} batches of the {"helicopter" if P["key"]=="heli" else "overland"} yatra with the special days (festivals, Ekadashi, Purnima, Amavasya, Pradosh, Sankranti) that fall during each yatra, and where the group will be that day. Dates as per Drik Panchang 2027 (Bengaluru, Amanta). Day 1 is the arrival day in {E(P["start_city"])}.</p>'''
+        intro = f'''<p class="small">All {len(BATCH)} {"NRI " if NRIV else ""}batches of the {"helicopter" if P["key"]=="heli" else "overland"} yatra with the special days (festivals, Ekadashi, Purnima, Amavasya, Pradosh, Sankranti) that fall during each yatra, and where the group will be that day. Dates as per Drik Panchang 2027 (Bengaluru, Amanta). Day 1 is the arrival day in {E(P["start_city"])}.</p>'''
     foot = ""
     if ci == len(chunks) - 1:
-        foot = f'''<p class="small" style="margin-top:3mm"><span class="nri">★</span> Batch also open to NRI / foreign-passport yatris – please call us for NRI pricing. On Ekadashi days, grain-free prasadam is served. The place shown for each special day follows the planned itinerary and may change with weather or flights.</p>'''
+        foot = f'''<p class="small" style="margin-top:3mm">On Ekadashi days, grain-free prasadam is served. The place shown for each special day follows the planned itinerary and may change with weather or flights.</p>'''
     page("Batch Dates & Special Days", f'''{head("Batch Dates","& Special Days") if ci==0 else ""}{intro}
 <table class="btbl"><tr><th>#</th><th>Yatra dates · {E(P["duration"])}</th><th>Special days during the yatra</th></tr>{"".join(ch)}</table>{foot}''',
-         sub=f"{P['mode']} · {P['price']} + 5% GST + 2% TCS per person")
+         sub=f"{P['mode']} · {P['price']} {TAX} per person")
 
 # ---------- journey at a glance ----------
 stops = "".join(f'<div class="stop"><div class="dot"></div><div class="sn"><b>{E(n)}</b> <span>{a:,} ft</span>{f"<em>{E(x)}</em>" if x else ""}</div>{f"<div class=leg>{E(l)}</div>" if l else ""}</div>' for n, a, x, l in P["stops"])
@@ -168,7 +176,7 @@ page("Spiritual Programme", f'''{head("Curated Special","Experiences")}
 
 # ---------- inclusions ----------
 inc = "".join(f"<li>{E(x)}</li>" for x in INCL_COMMON[:2] + P["incl_route"] + INCL_COMMON[2:])
-exc = "".join(f"<li>{E(x)}</li>" for x in P["excl_route"] + EXCL_COMMON)
+exc = "".join(f"<li>{E(x)}</li>" for x in P["excl_route"] + [("Applicable taxes" if NRIV and x.startswith("GST 5%") else x) for x in EXCL_COMMON])
 page("Inclusions & Exclusions", f'''{head("What's","Included")}<div class="grid2 ie"><div class="card"><h3 class="h3s ok">Included</h3><ul class="tick">{inc}</ul></div>
 <div class="card"><h3 class="h3s no">Not included</h3><ul class="tick cross">{exc}</ul></div></div>
 <p class="small" style="margin-top:3mm">Inclusions and exclusions may vary in unavoidable circumstances. Itinerary and details may change due to weather, flights, roads or government rules; any additional cost arising from such changes is borne by the yatris.</p>''')
@@ -183,18 +191,18 @@ page("Registration & Documents", f'''{head("Registration","& Documents")}
 <div class="grid2"><div class="card"><h3 class="h3s">How to register</h3><ol class="ol">
 <li>Call <b>{CONTACT["phone"]}</b> or contact any temple devotee you are in touch with to reserve your seat on a batch.</li>
 <li>Fill in the Kailash Manasa Sarovar Yatra registration form and sign every page.</li>
-<li>Attach the first and last pages of your valid passport, 2 colour passport-size photographs and your PAN card copy.</li>
+<li>Attach the first and last pages of your valid passport, 2 colour passport-size photographs{"" if NRIV else " and your PAN card copy"}.</li>
 <li>Pay the registration amount and mention the transaction number on the form.</li>
 <li>E-mail the form, passport scan and transaction number to <b>{CONTACT["email"]}</b>, and hand over self-attested hard copies.</li></ol></div>
 <div class="card"><h3 class="h3s">Documents at registration</h3><ul class="tick">
 <li>Registration form (signed on all pages)</li><li>Passport copy – first and last pages, clear and self-attested</li>
-<li>Voter ID and PAN card (self-attested)</li><li>Recent photo 35 × 45 mm, white background (354 × 472 pixels)</li><li>Registration amount</li></ul>
+{"" if NRIV else "<li>Voter ID and PAN card (self-attested)</li>"}<li>Recent photo 35 × 45 mm, white background (354 × 472 pixels)</li><li>Registration amount</li></ul>
 <h3 class="h3s" style="margin-top:3mm">One month before the yatra</h3><ul class="tick">
-<li>Original passport</li><li>Visa form (format shared by us)</li><li>TCS declaration (format shared by us)</li>
+<li>Original passport</li><li>Visa form (format shared by us)</li>{"" if NRIV else "<li>TCS declaration (format shared by us)</li>"}
 <li>Medical fitness certificate from a Govt. / private MBBS doctor (format on page {{MEDPAGE}})</li><li>Remaining payment</li></ul></div></div>
 <div class="grid2" style="margin-top:4mm"><div class="card"><h3 class="h3s">Eligibility</h3><ul class="tick">
-<li>Age: minimum 10 years, maximum 70 years</li><li>Indian passport with at least 3 blank pages and validity of at least 7 months from the yatra date</li>
-<li>Voter ID; birth certificate for children</li><li>Medical fitness certificate (mandatory)</li></ul></div>
+<li>Age: minimum 10 years, maximum 70 years</li><li>{"Passport" if NRIV else "Indian passport"} with at least 3 blank pages and validity of at least 7 months from the yatra date</li>
+{"<li>OCI / foreign-passport holders: please call us before booking, as visa and permit rules differ</li><li>Birth certificate for children</li>" if NRIV else "<li>Voter ID; birth certificate for children</li>"}<li>Medical fitness certificate (mandatory)</li></ul></div>
 <div class="card"><h3 class="h3s">Chinese visa photo (soft copy)</h3><ul class="tick">
 <li>Size 35 × 45 mm · 354 × 472 pixels</li><li>White background, no borders</li><li>JPEG / JPG file, 40 KB to 120 KB</li>
 <li>Full rules and examples on page {{VISAPAGE}}</li></ul></div></div>''')
@@ -241,7 +249,7 @@ page("Chinese Visa Photo", f'''{head("Photo Requirements","for the Chinese Visa"
 # ---------- terms ----------
 extra = [("High altitude & fitness","Kailash Manasa Sarovar is a high-altitude yatra up to 18,600 ft. A medical fitness certificate is mandatory. Yatris must follow the tour leader and guides on rest and acclimatisation; anyone unwell may be asked to stay back or return."),
  ("Weather, flights, roads & permits","Flights, helicopters, roads and border crossings depend on weather and on the rules of the Nepal and China authorities, which can change. Extra stay, food or transport caused by these is borne by the yatris" + (" beyond the 2 days covered" if P["key"]=="heli" else "") + ". Book return tickets only after our confirmation, preferably flexi fares."),
- ("GST & TCS","5% GST and 2% TCS apply to this overseas tour package in addition to the package price. TCS can be claimed in your Income Tax Return.")]
+ (("Taxes","Applicable taxes are charged in addition to the package price.") if NRIV else ("GST & TCS","5% GST and 2% TCS apply to this overseas tour package in addition to the package price. TCS can be claimed in your Income Tax Return."))]
 T = TERMS[:3] + extra + TERMS[3:]
 tt = "".join(f'<div class="term"><b>{E(a)}</b><p>{E(b.format(**CONTACT))}</p></div>' for a, b in T)
 page("Terms & Conditions", f'''{head("Terms","& Conditions")}<div class="terms">{tt}</div>''')
@@ -260,5 +268,5 @@ os.makedirs(os.path.join(here, "build"), exist_ok=True)
 open(os.path.join(here, "build", P["slug"] + ".html"), "w").write(f'''<!doctype html><html><head><meta charset="utf-8"><title>{E(TITLE)}</title>
 <link rel="stylesheet" href="style.css"><style>{css}</style></head><body>{doc}<script>window.__fit=Promise.resolve()</script></body></html>''')
 json.dump([[str(b), str(b + D.timedelta(P["days"] - 1)), [(str(d), n, k, pl) for d, n, k, pl in specials(b)]] for b in BATCH],
-          open(os.path.join(here, "build", P["key"] + "_specials.json"), "w"), ensure_ascii=False, indent=0)
+          open(os.path.join(here, "build", V + "_specials.json"), "w"), ensure_ascii=False, indent=0)
 print(P["slug"], len(pages), "pages")

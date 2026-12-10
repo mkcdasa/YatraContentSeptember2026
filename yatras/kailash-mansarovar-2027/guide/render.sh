@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build both Kailash 2027 travel guides: bash render.sh  -> out/*.pdf (+ build/prev_* PNG previews)
+# Build all four Kailash 2027 travel guides: bash render.sh  -> out/*.pdf (+ build/prev_* PNG previews)
 set -euo pipefail
 G="$(cd "$(dirname "$0")" && pwd)"; ENG="$G/../../../.claude/skills/punya-kshetras-brand/engine"; A="$ENG/../assets"
 B="$G/build"; mkdir -p "$B/img" "$G/out"
@@ -12,7 +12,7 @@ for f in glob.glob('img/*.jpg'):
   im=Image.open(f)
   if max(im.size)>1400: im.thumbnail((1400,1400)); im.convert('RGB').save(f,quality=82)
 "
-for k in heli overland; do
+for k in heli overland heli_nri overland_nri; do
   python3 "$G/make_guide.py" $k
   S=$(ls -t "$B"/*.html | head -1); N=$(basename "$S" .html)
   node "$ENG/chk.js" "$S" || echo "WARNING: overflowing pages in $N"
