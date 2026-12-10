@@ -1,0 +1,264 @@
+# Builds the Kailash Manasa Sarovar Yatra 2027 travel-guide HTML (heli / overland) in Punya Kshetras branding.
+# Usage: python3 make_guide.py heli|overland  -> build/<slug>.html   (render with render.sh)
+import sys, os, datetime as D, html, json
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "../../../.claude/skills/punya-kshetras-brand/engine"))
+import brand
+from brand import CONTACT, PRABHUPADA_QUOTE, WHY, EXPERIENCES, ICONS, TERMS, PHONE_SVG, HELI as HELI_SVG
+from content import *
+E = html.escape
+here = os.path.dirname(os.path.abspath(__file__))
+exec(open(os.path.join(here, "fest.py")).read())          # -> FEST {date: name}
+
+P = {"heli": HELI, "overland": OVERLAND}[sys.argv[1]]
+YEAR = 2027
+def dt(s): return D.date(YEAR, int(s[:2]), int(s[3:]))
+BATCH = [dt(x) for x in P["batches"].split()]
+NRI = {dt(x) for x in P["nri"].split()}
+f_long = lambda d: d.strftime("%a, %d %b %Y")
+f_short = lambda d: d.strftime("%a %d %b")
+
+def specials(st):
+    out = []
+    for i in range(P["days"]):
+        d = st + D.timedelta(i)
+        if d in FEST: out.append((d, FEST[d], i + 1, P["place"][i + 1]))
+    return out
+
+def img(k, cls="ph", style=""):
+    return f'<img class="{cls}" src="img/{k}.jpg" style="{style}">'
+
+TITLE = f"Kailash Manasa Sarovar Yatra 2027 · {P['mode']}"
+pages = []
+def page(title, inner, sub=None):
+    pages.append(f'''<div class="page"><div class="hdr"><div class="logo"><img src="brand/hkgt_logo.png"></div>
+<div class="ttl">{E(title)}<small>{E(sub or TITLE)}</small></div><div class="logo"><img src="brand/pk_logo.png"></div></div>
+<div class="body">{inner}</div>
+<div class="ftr"><span><b>Book Now</b> · {PHONE_SVG.format(w="8pt",c="#F6D58B",s="vertical-align:-1px")} <b>{CONTACT["phone"]}</b></span>
+<span>{CONTACT["web1"]} · {CONTACT["web2"]}</span><span>{CONTACT["social"]}</span></div></div>''')
+
+def head(t, s=""):
+    return f'<h2 class="sec-title">{E(t)}{f"<span class=script>{E(s)}</span>" if s else ""}</h2><div class="orn left"><span></span></div>'
+
+# ---------- 1 cover ----------
+circ = "".join(f'<div class="circ">{img(k)}</div>' for k in P["circles"])
+pages.append(f'''<div class="page cover"><div class="cv-bg">{img(P["hero"],"ph",f"object-position:{P['hero_pos']}")}</div><div class="cv-shade"></div>
+<div class="cv-top"><div class="logo"><img src="brand/hkgt_logo.png"></div><img class="seal" src="brand/seal.png"><div class="logo"><img src="brand/pk_logo.png"></div></div>
+<div class="cv-title"><div class="kick mont">{HELI_SVG if P["key"]=="heli" else ""}{E(P["mode"])} · 2027</div>
+<h1>Kailash</h1><div class="t2 script">Manasa Sarovar Yatra</div>
+<div class="pill with">{E(brand.WITH_LINE)}</div><div class="guide mont">Travel Guide · All {len(BATCH)} batches · May – September 2027</div></div>
+<div class="circs">{circ}</div>
+<div class="cv-band"><div class="dur mont">{E(P["duration"])}</div><div class="route">{E(P["route"])}</div>
+<div class="price"><span class="amt">{P["price"]}</span><span class="pn">+ 5% GST + 2% TCS · per person<br>excluding flight ticket charges</span></div></div>
+<div class="cv-foot"><span class="book mont">{E(brand.CTA)}</span><span class="phn mont">{PHONE_SVG.format(w="17pt",c="#3A1452",s="vertical-align:-0.12em;margin-right:2mm")}{CONTACT["phone"]}</span><span class="web">{CONTACT["web1"]}<br>{CONTACT["web2"]}</span></div></div>''')
+
+# ---------- 2 welcome ----------
+stats = "".join(f'<div class="stat"><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in P["stats"])
+page("Welcome", f'''{head("Hare Krishna!","Om Namah Shivaya")}
+<p class="lead">{E(P["intro"])}</p>
+<div class="stats">{stats}</div>
+<div class="quote card"><img src="brand/prabhupada.jpg"><div><p class="q">“{E(PRABHUPADA_QUOTE[0])}”</p><p class="qs">— {E(PRABHUPADA_QUOTE[1])}</p>
+<p class="cap">His Divine Grace A.C. Bhaktivedanta Swami Srila Prabhupada, Founder-Acharya of ISKCON</p></div></div>
+<div class="about card"><h3>Travel guide by Hare Krishna devotees</h3><p>{E(brand.ORG_LINE)} An authentic Kailash Manasa Sarovar Yatra, specialising in sacred pilgrimages to holy places across the world.</p></div>
+<div class="note"><b>Please note:</b> the Kailash Manasa Sarovar Yatra passes through high, remote mountain terrain with limited facilities. Our team does its best to support every yatri, but this is a sacred pilgrimage to be undertaken with faith and devotion, not a luxury tour.</div>''')
+
+# ---------- 3 highlights ----------
+hl = "".join(f"<li>{E(x)}</li>" for x in HIGHLIGHTS[P["key"]])
+ph3 = "".join(f'<div class="hp">{img(k)}</div>' for k in (["kailash","mansarovar","dolma"] if P["key"]=="heli" else ["pashupatinath","mansarovar","dolma"]))
+page("Highlights", f'''{head("Yatra","Highlights")}<div class="hlwrap"><ul class="tick star hl">{hl}</ul><div class="hphotos">{ph3}</div></div>''')
+
+# ---------- 4 price & key facts ----------
+stays = "".join(f"<tr><td><b>{E(a)}</b></td><td>{E(b)}</td><td>{E(c)}</td></tr>" for a, b, c in P["stays"])
+page("Package Price", f'''{head("Package","Price")}
+<div class="pricebox"><div class="l"><div class="lbl mont">{E(P["mode"])} · {E(P["duration"])}</div><div class="amt">{P["price"]}</div>
+<div class="pn">+ 5% GST + 2% TCS · per person · Indian Rupees</div><div class="pn2">Excluding flight ticket charges to and from {E(P["start_city"])}</div></div>
+<div class="r"><div class="mont">TCS of 2% can be claimed in your Income Tax Return.</div><div class="mont">Limited seats on every batch – permits, flights and stays are booked per group.</div><div class="mont">{len(BATCH)} batches from {f_short(BATCH[0])} to {f_short(BATCH[-1])} 2027.</div></div></div>
+<h3 class="h3">Where you stay</h3><table class="tbl"><tr><th>Place</th><th>Stay</th><th>Nights</th></tr>{stays}</table>
+<h3 class="h3">Before you book your tickets</h3><ul class="tick"><li>{E(P["day1_note"])}</li>
+<li>Mountain flights, border crossings and road conditions depend on weather and on Nepal and China authorities, so dates can shift by a day or two.</li>
+<li>Book travel to {E(P["start_city"])} only after we confirm your seat, visa and permit.</li></ul>''')
+
+# ---------- batch pages ----------
+rows = []
+for i, st in enumerate(BATCH, 1):
+    en = st + D.timedelta(P["days"] - 1)
+    sp = specials(st)
+    spt = "".join(f'<div class="sp"><span class="sd">{f_short(d)}</span><span><b>{E(n)}</b> <span class="sl">· Day {k}, {E(pl)}</span></span></div>' for d, n, k, pl in sp) or '<span class="muted">—</span>'
+    star = '<span class="nri" title="NRI batch">★</span>' if st in NRI else ""
+    rows.append(f'<tr class="m{st.month}"><td class="no">{i}{star}</td><td class="bd"><b>{f_long(st)}</b><br><span class="to">to</span> {f_long(en)}<br><span class="dur">{E(P["duration"])}</span></td><td>{spt}</td></tr>')
+PER = 7
+chunks = [rows[i:i+PER] for i in range(0, len(rows), PER)]
+for ci, ch in enumerate(chunks):
+    intro = ""
+    if ci == 0:
+        intro = f'''<p class="small">All {len(BATCH)} batches of the {"helicopter" if P["key"]=="heli" else "overland"} yatra with the special days (festivals, Ekadashi, Purnima, Amavasya, Pradosh, Sankranti) that fall during each yatra, and where the group will be that day. Dates as per Drik Panchang 2027 (Bengaluru, Amanta). Day 1 is the arrival day in {E(P["start_city"])}.</p>'''
+    foot = ""
+    if ci == len(chunks) - 1:
+        foot = f'''<p class="small" style="margin-top:3mm"><span class="nri">★</span> Batch also open to NRI / foreign-passport yatris – please call us for NRI pricing. On Ekadashi days, grain-free prasadam is served. The place shown for each special day follows the planned itinerary and may change with weather or flights.</p>'''
+    page("Batch Dates & Special Days", f'''{head("Batch Dates","& Special Days") if ci==0 else ""}{intro}
+<table class="btbl"><tr><th>#</th><th>Yatra dates · {E(P["duration"])}</th><th>Special days during the yatra</th></tr>{"".join(ch)}</table>{foot}''',
+         sub=f"{P['mode']} · {P['price']} + 5% GST + 2% TCS per person")
+
+# ---------- journey at a glance ----------
+stops = "".join(f'<div class="stop"><div class="dot"></div><div class="sn"><b>{E(n)}</b> <span>{a:,} ft</span>{f"<em>{E(x)}</em>" if x else ""}</div>{f"<div class=leg>{E(l)}</div>" if l else ""}</div>' for n, a, x, l in P["stops"])
+W, H, L, R, T, B = 560, 230, 46, 14, 18, 40
+pr = P["profile"]; xmax = P["days"]
+X = lambda d: L + (d - 1) / (xmax - 1) * (W - L - R)
+Y = lambda a: T + (1 - a / 20000) * (H - T - B)
+poly = " ".join(f"{X(d):.1f},{Y(a):.1f}" for d, _, a in pr)
+area = f"{X(1):.1f},{Y(0):.1f} " + poly + f" {X(xmax):.1f},{Y(0):.1f}"
+grid = "".join(f'<line x1="{L}" x2="{W-R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="g"/><text x="{L-4}" y="{Y(v)+3:.1f}" class="ax" text-anchor="end">{v//1000}k</text>' for v in range(0, 20001, 5000))
+labs = ""; prev = None
+for d, n, a in pr:
+    labs += f'<circle cx="{X(d):.1f}" cy="{Y(a):.1f}" r="3"/>'
+    if n != prev: labs += f'<text x="{X(d):.1f}" y="{Y(a)-6:.1f}" class="pl" text-anchor="middle">{E(n)}</text>'
+    prev = n
+days = "".join(f'<text x="{X(d):.1f}" y="{H-B+14}" class="ax" text-anchor="middle">D{d}</text>' for d in range(1, xmax + 1))
+svg = f'''<svg viewBox="0 0 {W} {H}" class="prof"><defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8445A" stop-opacity=".55"/><stop offset="1" stop-color="#F28C28" stop-opacity=".08"/></linearGradient></defs>
+{grid}<polygon points="{area}" fill="url(#gr)"/><polyline points="{poly}" fill="none" stroke="#3A1452" stroke-width="2"/>{labs}{days}
+<text x="{L}" y="{H-6}" class="ax">Altitude of each night's stop / highest point (feet) · day of the yatra</text></svg>'''
+page("Journey at a Glance", f'''{head("Your Journey","at a Glance")}<div class="jg"><div class="stops">{stops}</div><div class="jr"><div class="card">{svg}</div>
+<div class="card acc"><h3>Acclimatisation is built in</h3><p>We climb slowly: {"Simikot / Hilsa and two nights at Purang come before Mansarovar, and a rest evening at Darchen before the parikrama." if P["key"]=="heli" else "two nights at Saga (4,640 m) come before Mansarovar, and a rest day at Darchen before the parikrama."} Rest, drink water often and tell the tour leader at once about headache or breathlessness.</p></div></div></div>''')
+
+# ---------- day pages: 2 per page ----------
+def dayblock(d):
+    ims = "".join(f'<div class="dimg">{img(k)}</div>' for k in d["img"][:2])
+    pts = "".join(f"<li>{x}</li>" for x in d["pts"])
+    return f'''<div class="day c{d["n"]%6}"><div class="dh"><span class="badge mont">Day {d["n"]:02d}</span><div><h3>{E(d["t"])}</h3><div class="meta">{E(d["meta"])}</div></div></div>
+<div class="dbody{' noimg' if not ims else ''}">{f'<div class="dims n{len(d["img"][:2])}">{ims}</div>' if ims else ""}<ul class="tick">{pts}</ul></div>
+<div class="dfoot"><span><b>Stay:</b> {E(d["stay"])}</span><span><b>Meals:</b> {E(d["meals"])}</span></div></div>'''
+dd = P["days_"]
+for i in range(0, len(dd), 2):
+    pair = dd[i:i+2]
+    page("Day-wise Itinerary", (head("Day-wise","Itinerary") if i == 0 else "") + "".join(dayblock(x) for x in pair))
+
+# ---------- parikrama ----------
+ptab = '''<table class="tbl"><tr><th>Day</th><th>Parikrama trekking route</th><th>Distance</th><th>Trek time</th><th>Max altitude</th></tr>
+<tr><td>1</td><td>Yam Dwar – Dirapuk</td><td>14 km</td><td>5–6 hrs</td><td>4,630 m</td></tr>
+<tr><td>2</td><td>Dirapuk – Dolma La Pass – Zutulpuk</td><td>22 km</td><td>11–12 hrs</td><td>5,630 m</td></tr>
+<tr><td>3</td><td>Zutulpuk – bus pick-up point</td><td>8 km</td><td>3 hrs</td><td>4,660 m</td></tr></table>'''
+dist = ""
+if P["distance_chart"]:
+    pts = [("Hilsa",0),("Purang",27),("Rakshastal",124),("Mansarovar",149),("Darchen",184),("Yam Dwar",196),("Dirapuk",206),("Dolma La",212),("Zutulpuk",234)]
+    dist = '<h3 class="h3">Distance from Hilsa (km, going)</h3><div class="dchart">' + "".join(f'<div><b>{k}</b><span>{n}</span></div>' for n, k in pts) + "</div>"
+page("Kailash Parikrama", f'''{head("Kailash","Parikrama")}<p class="lead">The outer parikrama of Mount Kailash is about 44 km, walked over three days from Yam Dwar via Dirapuk, the Dolma La Pass and Zutulpuk. It is the heart of the yatra – walked with prayer, chanting and the holy names.</p>
+{ptab}{dist}
+<div class="grid2" style="margin-top:4mm"><div class="card"><h3 class="h3s">Good to know</h3><ul class="tick">
+<li>The parikrama is optional. Yatris who do not trek stay at Darchen{" / Purang" if P["key"]=="heli" else ""} and rejoin the group after the third parikrama day; the hotel stay for these nights is not included.</li>
+<li>Ponies and porters can be hired locally (approx. 500 Yuan). The steep 6 km descent after Dolma La is walked on foot by everyone.</li>
+<li>A light packed lunch is given on parikrama days; carry dry fruits, protein bars and water.</li></ul></div>
+<div class="card"><h3 class="h3s">Health &amp; safety on the trek</h3><ul class="tick">
+<li>Decide carefully at Dirapuk, after Day 1, whether to continue.</li>
+<li>An ambulance to Darchen can be arranged from Dirapuk if needed (subject to availability); none is available at Zutulpuk.</li>
+<li>Ambulances are limited – waiting may be 1–2 hours.</li>
+<li>Tibetan guides have the authority to stop a yatri's parikrama for health reasons.</li></ul></div></div>''')
+
+# ---------- spiritual programme & why us ----------
+exp = "".join(f'<div class="exp"><div class="ic">{ICONS[i]}</div><span>{E(x)}</span></div>' for i, x in enumerate(EXPERIENCES))
+why = "".join(f'<div class="why"><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in WHY)
+sp_extra = ("<li><b>Rudra Abhishekam at Pashupatinath</b> Jyotirlinga, Kathmandu</li><li>Darshan at <b>Sri Radha Krishna Temple, ISKCON Kathmandu</b></li>" if P["key"]=="overland" else "<li>Darshan at <b>Bageshwari Shakti Peeth</b>, Nepalgunj</li>")
+page("Spiritual Programme", f'''{head("Curated Special","Experiences")}
+<div class="grid2"><div class="card"><h3 class="h3s">Our spiritual programme</h3><ul class="tick star sp2">
+<li><b>Sankalpa – Archana – Puja</b> for all your family members</li>{sp_extra}
+<li><b>Group Hawan / Homam, Puja and Rudrabhishekam</b> near Lake Mansarovar</li>
+<li>Ecstatic kirtans and bhajans every day</li><li>Sthala purana narrations in Telugu, Hindi and English</li>
+<li>Stories connected to each holy place from the Ramayana, Mahabharata and Srimad Bhagavatam</li><li>Vedic games and gifts</li>
+<li>Yatra led by senior devotees of ISKCON Hare Krishna temple</li></ul></div>
+<div class="card"><h3 class="h3s">Curated experiences</h3><div class="exps">{exp}</div><div class="mom">{img("moments1")}</div></div></div>
+<h3 class="h3">How we are different</h3><div class="whys">{why}</div>''')
+
+# ---------- inclusions ----------
+inc = "".join(f"<li>{E(x)}</li>" for x in INCL_COMMON[:2] + P["incl_route"] + INCL_COMMON[2:])
+exc = "".join(f"<li>{E(x)}</li>" for x in P["excl_route"] + EXCL_COMMON)
+page("Inclusions & Exclusions", f'''{head("What's","Included")}<div class="grid2 ie"><div class="card"><h3 class="h3s ok">Included</h3><ul class="tick">{inc}</ul></div>
+<div class="card"><h3 class="h3s no">Not included</h3><ul class="tick cross">{exc}</ul></div></div>
+<p class="small" style="margin-top:3mm">Inclusions and exclusions may vary in unavoidable circumstances. Itinerary and details may change due to weather, flights, roads or government rules; any additional cost arising from such changes is borne by the yatris.</p>''')
+
+# ---------- goodies ----------
+gl = "".join(f"<li>{E(x)}</li>" for x in GOODIES)
+page("Yatra Goodies", f'''{head("Yatra","Goodies")}<p class="lead">Every yatri receives a Kailash Manasa Sarovar Yatra goodies kit, handed over at the start of the yatra{" at the Kathmandu briefing" if P["key"]=="overland" else ""}.</p>
+<div class="gd"><div class="gimg">{img("goodies","ph","object-fit:contain;background:#fff")}</div><div class="card"><h3 class="h3s">In your kit</h3><ul class="tick">{gl}</ul></div></div>''')
+
+# ---------- registration & documents ----------
+page("Registration & Documents", f'''{head("Registration","& Documents")}
+<div class="grid2"><div class="card"><h3 class="h3s">How to register</h3><ol class="ol">
+<li>Call <b>{CONTACT["phone"]}</b> or contact any temple devotee you are in touch with to reserve your seat on a batch.</li>
+<li>Fill in the Kailash Manasa Sarovar Yatra registration form and sign every page.</li>
+<li>Attach the first and last pages of your valid passport, 2 colour passport-size photographs and your PAN card copy.</li>
+<li>Pay the registration amount and mention the transaction number on the form.</li>
+<li>E-mail the form, passport scan and transaction number to <b>{CONTACT["email"]}</b>, and hand over self-attested hard copies.</li></ol></div>
+<div class="card"><h3 class="h3s">Documents at registration</h3><ul class="tick">
+<li>Registration form (signed on all pages)</li><li>Passport copy – first and last pages, clear and self-attested</li>
+<li>Voter ID and PAN card (self-attested)</li><li>Recent photo 35 × 45 mm, white background (354 × 472 pixels)</li><li>Registration amount</li></ul>
+<h3 class="h3s" style="margin-top:3mm">One month before the yatra</h3><ul class="tick">
+<li>Original passport</li><li>Visa form (format shared by us)</li><li>TCS declaration (format shared by us)</li>
+<li>Medical fitness certificate from a Govt. / private MBBS doctor (format on page {{MEDPAGE}})</li><li>Remaining payment</li></ul></div></div>
+<div class="grid2" style="margin-top:4mm"><div class="card"><h3 class="h3s">Eligibility</h3><ul class="tick">
+<li>Age: minimum 10 years, maximum 70 years</li><li>Indian passport with at least 3 blank pages and validity of at least 7 months from the yatra date</li>
+<li>Voter ID; birth certificate for children</li><li>Medical fitness certificate (mandatory)</li></ul></div>
+<div class="card"><h3 class="h3s">Chinese visa photo (soft copy)</h3><ul class="tick">
+<li>Size 35 × 45 mm · 354 × 472 pixels</li><li>White background, no borders</li><li>JPEG / JPG file, 40 KB to 120 KB</li>
+<li>Full rules and examples on page {{VISAPAGE}}</li></ul></div></div>''')
+
+# ---------- health & season ----------
+page("Season, Health & Preparation", f'''{head("Season, Health","& Preparation")}
+<div class="hs"><div class="hsi">{img("kora")}</div><div class="card"><h3 class="h3s">Best season &amp; climate</h3><p>The best time for Mount Kailash is May to September, when the weather is favourable for travel and parikrama: clear skies, excellent visibility and day temperatures of 10°C to 18°C, while nights can drop to 0°C to –5°C. Snow melts in this period and the parikrama routes become more accessible and safer.</p></div></div>
+<div class="card" style="margin-top:4mm"><h3 class="h3s">Altitude &amp; safety measures</h3><p>The Kailash region lies between 4,500 m and 5,645 m, where oxygen levels drop to 50–60%. Some yatris may feel mild altitude sickness – headache, breathlessness or fatigue. For your safety, medical fitness certificates are mandatory, oxygen support is available and daily health monitoring is done. Tibetan guides have the authority to halt the parikrama if health conditions require.</p></div>
+<div class="card" style="margin-top:4mm"><h3 class="h3s">Preparation, clothing &amp; food</h3><p>Begin preparing two months before the yatra: diet, yoga, a brisk 5 km walk daily, deep-breathing exercises and Anulom Vilom help the lungs. Proper cold-weather clothing, thermal wear and UV protection are essential. Only vegetarian meals are served, with safe drinking water at hotels, guest houses and authorised shops throughout the journey.</p></div>
+<div class="grid2" style="margin-top:4mm"><div class="card"><h3 class="h3s">Do's</h3><ul class="tick"><li>Carry your passport at all times</li><li>Drink plenty of water; walk slowly</li><li>Report any headache or breathlessness at once</li><li>Stay with the group and follow the guides at borders</li></ul></div>
+<div class="card"><h3 class="h3s">Don'ts</h3><ul class="tick cross"><li>No photography at border posts</li><li>Don't carry religious or political literature or pictures into Tibet</li><li>Don't rush or skip meals at altitude</li><li>Don't wear new shoes; don't wander off alone</li></ul></div></div>''')
+
+# ---------- packing ----------
+cl = "".join(f"<tr><td>{E(a)}</td><td>{E(b)}</td><td>{E(c)}</td></tr>" for a, b, c in CLOTHING)
+page("What to Pack", f'''{head("What to","Pack")}<h3 class="h3">Clothing</h3><table class="tbl pk"><tr><th>Item</th><th>Details</th><th>Qty</th></tr>{cl}</table>''')
+lst = lambda xs: "".join(f"<li>{E(x)}</li>" for x in xs)
+page("What to Pack", f'''<div class="grid2"><div class="card"><h3 class="h3s">Medical kit</h3><ul class="tick">{lst(MEDICAL)}</ul></div>
+<div class="card"><h3 class="h3s">Toiletries</h3><ul class="tick">{lst(TOILETRY)}</ul></div></div>
+<div class="card" style="margin-top:4mm"><h3 class="h3s">Miscellaneous</h3><ul class="tick cols2">{lst(MISC)}</ul></div>
+<p class="small" style="margin-top:3mm">Items marked “can be bought on the way” are available in {"Purang" if P["key"]=="heli" else "Kathmandu, Nyalam and Saga"}. Please consult your doctor before taking Diamox or any other medicine.</p>''')
+
+# ---------- medical certificate ----------
+MED = len(pages) + 1
+ln = '<span class="ln"></span>'
+page("Medical Fitness Certificate", f'''<div class="cert"><h2>MEDICAL FITNESS CERTIFICATE</h2><div class="cs">(For Kailash Manasa Sarovar Yatra)</div>
+<p>Date: {ln}</p>
+<p>This is to certify that Sri / Smt / Kumari {ln}{ln}</p><p>S/o / D/o / W/o {ln}{ln}</p><p>Age: <span class="ln s"></span> years, Gender: <span class="ln s"></span></p>
+<p>has been medically examined by me on the above-mentioned date.</p>
+<p>Based on clinical examination and medical history, no signs or symptoms of any acute or chronic illness, cardiovascular disease, respiratory disorder, neurological condition, or other medical condition that would render the individual unfit for travel were observed at the time of examination.</p>
+<p>The above-named individual is hereby declared <b>Medically Fit</b> to undertake the Kailash Manasa Sarovar Yatra, subject to adherence to prescribed precautions, medications (if any), and medical advice.</p>
+<p>This certificate is issued at the request of the individual for the purpose of pilgrimage travel.</p>
+<h3>Doctor's details</h3>
+<p>Name of Medical Officer: {ln}</p><p>Qualification &amp; Registration No.: {ln}</p><p>Hospital / Clinic Name: {ln}</p>
+<p>Signature of Medical Officer: {ln}</p><p>Official Stamp:</p><div class="stamp"></div><p>Date: {ln}</p></div>''')
+
+# ---------- visa photo ----------
+VIS = len(pages) + 1
+page("Chinese Visa Photo", f'''{head("Photo Requirements","for the Chinese Visa")}
+<div class="card"><h3 class="h3s">General requirements</h3><p>Two copies of a recent photo taken within the last 6 months. White background, with no shadows over the face or the background. The photo must show a clear frontal view of the full face, neck and upper shoulders. Print in colour on matte or glossy photo paper, without any alteration. Photos that do not meet the requirements must be replaced before the application can be processed.</p></div>
+<div class="grid2" style="margin-top:4mm"><div class="card"><h3 class="h3s">Size of the photo</h3><p>Printed photo 33 mm wide × 48 mm high. Head width between 15 mm and 22 mm; head height between 28 mm and 33 mm, from the bottom of the chin to the top of the head. Space between the top of the head and the top of the photo: 3 mm to 5 mm.</p><p style="margin-top:2mm">Soft copy for the visa form: 354 × 472 pixels, JPEG, 40–120 KB, white background, no borders.</p></div>
+<div class="card"><h3 class="h3s">Face and head coverings</h3><p>Neutral expression with eyes open and all facial features clearly visible. Glasses are allowed only if the lenses are not tinted and there is no glare, shadow or frame covering the eyes. Hearing aids are allowed. Hats or head coverings are allowed only if worn for religious reasons and they do not hide any facial feature.</p></div></div>
+<div class="vimg">{img("visaphotos","ph","object-fit:contain")}</div>''')
+
+# ---------- terms ----------
+extra = [("High altitude & fitness","Kailash Manasa Sarovar is a high-altitude yatra up to 18,600 ft. A medical fitness certificate is mandatory. Yatris must follow the tour leader and guides on rest and acclimatisation; anyone unwell may be asked to stay back or return."),
+ ("Weather, flights, roads & permits","Flights, helicopters, roads and border crossings depend on weather and on the rules of the Nepal and China authorities, which can change. Extra stay, food or transport caused by these is borne by the yatris" + (" beyond the 2 days covered" if P["key"]=="heli" else "") + ". Book return tickets only after our confirmation, preferably flexi fares."),
+ ("GST & TCS","5% GST and 2% TCS apply to this overseas tour package in addition to the package price. TCS can be claimed in your Income Tax Return.")]
+T = TERMS[:3] + extra + TERMS[3:]
+tt = "".join(f'<div class="term"><b>{E(a)}</b><p>{E(b.format(**CONTACT))}</p></div>' for a, b in T)
+page("Terms & Conditions", f'''{head("Terms","& Conditions")}<div class="terms">{tt}</div>''')
+
+# ---------- back ----------
+pages.append(f'''<div class="page back"><div class="cv-bg">{img("kailash","ph","object-position:50% 40%")}</div><div class="bk-shade"></div>
+<div class="bk"><div class="cv-top" style="position:static;justify-content:center;gap:8mm"><div class="logo"><img src="brand/hkgt_logo.png"></div><img class="seal" src="brand/seal.png"><div class="logo"><img src="brand/pk_logo.png"></div></div>
+<div class="script tg">{E(brand.BACK_TAGLINE)}</div><p class="bl">For details &amp; registration – please contact any temple devotee you are in touch with, or</p>
+<div class="bph mont">{PHONE_SVG.format(w="24pt",c="#F6D58B",s="vertical-align:-0.15em;margin-right:3mm")}{CONTACT["phone"]}</div>
+<p class="bl">{CONTACT["web1"]} · {CONTACT["web2"]}<br>{E(CONTACT["social_line"])}<br>{CONTACT["email"]}</p>
+<p class="addr">{E(CONTACT["address"])}</p><div class="script tg2">Har Har Mahadev! Hare Krishna!</div></div></div>''')
+
+doc = "\n".join(pages).replace("{MEDPAGE}", str(MED)).replace("{VISAPAGE}", str(VIS))
+css = open(os.path.join(here, "guide.css")).read()
+os.makedirs(os.path.join(here, "build"), exist_ok=True)
+open(os.path.join(here, "build", P["slug"] + ".html"), "w").write(f'''<!doctype html><html><head><meta charset="utf-8"><title>{E(TITLE)}</title>
+<link rel="stylesheet" href="style.css"><style>{css}</style></head><body>{doc}<script>window.__fit=Promise.resolve()</script></body></html>''')
+json.dump([[str(b), str(b + D.timedelta(P["days"] - 1)), [(str(d), n, k, pl) for d, n, k, pl in specials(b)]] for b in BATCH],
+          open(os.path.join(here, "build", P["key"] + "_specials.json"), "w"), ensure_ascii=False, indent=0)
+print(P["slug"], len(pages), "pages")
