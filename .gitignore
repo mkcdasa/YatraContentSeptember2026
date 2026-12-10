@@ -18,3 +18,4 @@ supabase/seed/*.sql
 # skill build outputs
 yatras/*/build/
 yatras/*/out/
+.handoff/.injected
