@@ -68,7 +68,14 @@ page("Welcome", f'''{head("Hare Krishna!","Om Namah Shivaya")}
 <div class="quote card"><img src="brand/prabhupada.jpg"><div><p class="q">“{E(PRABHUPADA_QUOTE[0])}”</p><p class="qs">— {E(PRABHUPADA_QUOTE[1])}</p>
 <p class="cap">His Divine Grace A.C. Bhaktivedanta Swami Srila Prabhupada, Founder-Acharya of ISKCON</p></div></div>
 <div class="about card"><h3>Travel guide by Hare Krishna devotees</h3><p>{E(brand.ORG_LINE)} An authentic Kailash Manasa Sarovar Yatra, specialising in sacred pilgrimages to holy places across the world.</p></div>
-<div class="note"><b>Please note:</b> the Kailash Manasa Sarovar Yatra passes through high, remote mountain terrain with limited facilities. Our team does its best to support every yatri, but this is a sacred pilgrimage to be undertaken with faith and devotion, not a luxury tour.</div>''')
+''')
+
+# ---------- glories: shlokas ----------
+sl = "".join(f'''<div class="sl s{i}"><div class="sln mont">{i+1}</div><h3>{E(t)}</h3><div class="dev">{dv}</div><div class="tr">{E(tr)}</div>
+<p>“{E(en)}”</p><div class="src">— {E(src)}</div></div>''' for i, (t, dv, tr, en, src) in enumerate(SHLOKAS))
+page("Glories of Kailash", f'''{head("Glories of","Kailash Manasa Sarovar")}<p class="lead">What do the scriptures promise to the pilgrim who reaches Kailash and Manasa Sarovar? Six verses on the blessings of this yatra.</p>
+<div class="sls">{sl}</div>
+<div class="slcta"><div><b>Receive these blessings in 2027</b><span>Darshan of Kailash · Mansarovar snan · Parikrama · Rudrabhishekam – with ISKCON devotees</span></div><div class="slph mont">{PHONE_SVG.format(w="14pt",c="#fff",s="vertical-align:-0.12em;margin-right:2mm")}{CONTACT["phone"]}</div></div>''')
 
 # ---------- 3 highlights ----------
 hl = "".join(f"<li>{E(x)}</li>" for x in HIGHLIGHTS[P["key"]])
@@ -84,7 +91,8 @@ page("Package Price", f'''{head("Package","Price")}
 <h3 class="h3">Where you stay</h3><table class="tbl"><tr><th>Place</th><th>Stay</th><th>Nights</th></tr>{stays}</table>
 <h3 class="h3">Before you book your tickets</h3><ul class="tick"><li>{E(P["day1_note"])}</li>
 <li>Mountain flights, border crossings and road conditions depend on weather and on Nepal and China authorities, so dates can shift by a day or two.</li>
-<li>Book travel to {E(P["start_city"])} only after we confirm your seat, visa and permit.</li></ul>''')
+<li>Book travel to {E(P["start_city"])} only after we confirm your seat, visa and permit.</li>
+<li><b>Please book flexi tickets</b> that can be rescheduled, so your flights can be changed if weather delays the yatra.</li></ul>''')
 
 # ---------- batch pages ----------
 rows = []
@@ -101,7 +109,7 @@ for ci, ch in enumerate(chunks):
         intro = f'''<p class="small">All {len(BATCH)} {"NRI " if NRIV else ""}batches of the {"helicopter" if P["key"]=="heli" else "overland"} yatra with the special days (festivals, Ekadashi, Purnima, Amavasya, Pradosh, Sankranti) that fall during each yatra, and where the group will be that day. Dates as per Drik Panchang 2027 (Bengaluru, Amanta). Day 1 is the arrival day in {E(P["start_city"])}.</p>'''
     foot = ""
     if ci == len(chunks) - 1:
-        foot = f'''<p class="small" style="margin-top:3mm">On Ekadashi days, grain-free prasadam is served. The place shown for each special day follows the planned itinerary and may change with weather or flights.</p>'''
+        foot = f'''<p class="small" style="margin-top:3mm">The place shown for each special day follows the planned itinerary and may change with weather or flights.</p>'''
     page("Batch Dates & Special Days", f'''{head("Batch Dates","& Special Days") if ci==0 else ""}{intro}
 <table class="btbl"><tr><th>#</th><th>Yatra dates · {E(P["duration"])}</th><th>Special days during the yatra</th></tr>{"".join(ch)}</table>{foot}''',
          sub=f"{P['mode']} · {P['price']} {TAX} per person")
@@ -250,7 +258,9 @@ page("Chinese Visa Photo", f'''{head("Photo Requirements","for the Chinese Visa"
 extra = [("High altitude & fitness","Kailash Manasa Sarovar is a high-altitude yatra up to 18,600 ft. A medical fitness certificate is mandatory. Yatris must follow the tour leader and guides on rest and acclimatisation; anyone unwell may be asked to stay back or return."),
  ("Weather, flights, roads & permits","Flights, helicopters, roads and border crossings depend on weather and on the rules of the Nepal and China authorities, which can change. Extra stay, food or transport caused by these is borne by the yatris" + (" beyond the 2 days covered" if P["key"]=="heli" else "") + ". Book return tickets only after our confirmation, preferably flexi fares."),
  (("Taxes","Applicable taxes are charged in addition to the package price.") if NRIV else ("GST & TCS","5% GST and 2% TCS apply to this overseas tour package in addition to the package price. TCS can be claimed in your Income Tax Return."))]
-T = TERMS[:3] + extra + TERMS[3:]
+CANCEL = ("Cancellation by yatri","Requests must be sent in writing to {cancel_email}. Cancelled 90 days or more before the travel date: 75% refunded. Cancelled 60 to 89 days before: 50% refunded. Cancelled less than 60 days before travel, no-show, or after the yatra starts: no refund. Refunds are paid after 30 days of cancellation.")
+T = [CANCEL if a == "Cancellation by yatri" else (a, b) for a, b in TERMS[:3]] + extra + TERMS[3:]
+assert CANCEL in T
 tt = "".join(f'<div class="term"><b>{E(a)}</b><p>{E(b.format(**CONTACT))}</p></div>' for a, b in T)
 page("Terms & Conditions", f'''{head("Terms","& Conditions")}<div class="terms">{tt}</div>''')
 

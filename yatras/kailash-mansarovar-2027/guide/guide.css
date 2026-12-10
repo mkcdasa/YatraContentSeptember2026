@@ -181,3 +181,26 @@ table.btbl td{border-bottom:.6mm solid #fff}
 .note{background:#FFF8E1;border-left-color:#FF6F00}
 .cv-band .dur{background:linear-gradient(90deg,#D81B60,#FF6F00,#FFB300)}
 .cover .cv-title .kick{background:linear-gradient(90deg,#00897B,#1E88E5)}
+
+/* ---- shloka page ---- */
+@font-face{font-family:'Noto Serif Devanagari';font-weight:600;src:url(fonts/indic/noto-serif-devanagari-600.woff2) format('woff2')}
+.sls{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:3mm}
+.sl{position:relative;border-radius:4mm;padding:4mm 4.5mm 3.5mm;color:#fff;box-shadow:0 1.5mm 4mm rgba(40,10,60,.25);overflow:hidden}
+.sl::after{content:"ॐ";position:absolute;right:2mm;bottom:-6mm;font-family:'Noto Serif Devanagari';font-size:40pt;opacity:.12}
+.sl.s0{background:linear-gradient(135deg,#FF6F00,#E91E63)}
+.sl.s1{background:linear-gradient(135deg,#0277BD,#00ACC1)}
+.sl.s2{background:linear-gradient(135deg,#6A1B9A,#AB47BC)}
+.sl.s3{background:linear-gradient(135deg,#00695C,#43A047)}
+.sl.s4{background:linear-gradient(135deg,#C62828,#FF8F00)}
+.sl.s5{background:linear-gradient(135deg,#283593,#7E57C2)}
+.sl .sln{position:absolute;top:3mm;right:4mm;width:7mm;height:7mm;border-radius:50%;background:rgba(255,255,255,.22);font-size:9pt;font-weight:700;display:flex;align-items:center;justify-content:center}
+.sl h3{font-family:'Playfair Display',serif;font-size:12.5pt;margin:0 9mm 2mm 0;color:#FFF3C4;line-height:1.15}
+.sl .dev{font-family:'Noto Serif Devanagari',serif;font-weight:600;font-size:10.6pt;line-height:1.55;background:rgba(255,255,255,.16);border-radius:2mm;padding:2mm 2.5mm;margin-bottom:1.8mm}
+.sl .tr{font-style:italic;font-size:7.6pt;line-height:1.4;opacity:.92;margin-bottom:1.6mm}
+.sl p{font-size:8.6pt;line-height:1.45;margin:0}
+.sl .src{font-size:7.4pt;font-weight:700;margin-top:1.6mm;color:#FFF3C4;letter-spacing:.02em}
+.slcta{margin-top:5mm;display:flex;align-items:center;justify-content:space-between;gap:4mm;border-radius:4mm;padding:4mm 6mm;color:#fff;background:linear-gradient(90deg,#E65100,#C2185B 45%,#6A1B9A)}
+.slcta b{display:block;font-family:'Playfair Display',serif;font-size:14pt;color:#FFF3C4}
+.slcta span{font-size:8.4pt}
+.slcta .slph{font-size:15pt;font-weight:800;white-space:nowrap;background:rgba(255,255,255,.18);border-radius:10mm;padding:2mm 5mm}
+.slcta{margin-top:3.5mm;padding:2.8mm 5mm}.slcta b{font-size:12.5pt}.sls{gap:3.2mm}.sl{padding:3.4mm 4mm 3mm}.sl .dev{margin-bottom:1.4mm}
