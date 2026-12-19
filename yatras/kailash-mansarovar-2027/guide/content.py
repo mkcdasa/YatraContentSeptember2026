@@ -12,9 +12,9 @@ HELI = dict(
  price="₹3,59,000", start_city="Lucknow",
  route="Lucknow · Nepalgunj · Simikot · Hilsa · Purang · Mansarovar · Darchen · Kailash Parikrama",
  hero="kailash2", hero_pos="50% 45%", circles=["mansarovar2","dolma","chortens"],
- batches="05-16 05-17 05-21 05-24 05-31 06-03 06-10 06-14 06-16 06-22 06-29 07-04 07-11 07-14 08-06 08-12 08-25 09-03 09-09 09-11 09-14 09-20 09-24",
- nri="05-16 05-21 05-31 06-10 06-14 06-22 07-11 07-14 08-06 08-12 09-11 09-14",
- full="05-16 06-14 07-14 08-12 09-11",
+ batches="05-13 05-17 05-21 05-24 05-31 06-03 06-10 06-12 06-16 06-22 06-29 07-04 07-11 07-14 08-06 08-12 08-25 09-03 09-09 09-11 09-14 09-20 09-24",
+ nri="05-13 05-21 05-31 06-10 06-12 06-22 07-11 07-14 08-06 08-12 09-11 09-14",
+ full="05-13 06-12 07-14 08-12 09-11",
  place={1:"Lucknow",2:"Nepalgunj",3:"Simikot / Hilsa",4:"Purang",5:"Lake Mansarovar",6:"Darchen",7:"Parikrama · Dirapuk",
         8:"Parikrama · Dolma La – Zutulpuk",9:"Parikrama · Purang",10:"Return to Lucknow",11:"Buffer day · Ayodhya",12:"Departure"},
  intro=("Mount Kailash, the eternal abode of Lord Shiva, and Lake Mansarovar, born from the mind of Lord Brahma, call every pilgrim once in a lifetime. "
@@ -41,7 +41,7 @@ HELI = dict(
   stay="4-star hotel, Lucknow · twin sharing",meals="Lunch · Dinner"),
  dict(n=2,t="Lucknow – Nepalgunj",meta="180 km · 4–5 hrs by road · 540 ft",img=["nepalgunj"],
   pts=["After breakfast, drive about 4–5 hours by MUV / XUV across the border to Nepalgunj.",
-       "Darshan at the <b>Bageshwari Shakti Peeth</b> in the free time.",
+       "Darshan at the <b>Bageshwari Shakti Peeth</b> with a <b>special puja, sankalpa and archana</b>.",
        "Detailed yatra briefing in the evening.",
        "Please carry your <b>Voter ID card</b> along with your passport."],
   stay="Hotel Siddhartha or similar, Nepalgunj · twin sharing",meals="Breakfast · Lunch · Dinner"),
@@ -122,9 +122,9 @@ OVERLAND = dict(
  price="₹2,99,000", start_city="Kathmandu",
  route="Kathmandu · Kodari · Nyalam · Saga · Mansarovar · Darchen · Kailash Parikrama",
  hero="southface", hero_pos="50% 40%", circles=["pashupatinath","mansarovar","dolma"],
- batches="05-15 05-18 05-22 05-26 05-30 06-04 06-09 06-13 06-15 06-18 06-28 07-13 08-11 09-06 09-10 09-13 09-20",
- nri="05-15 05-22 05-30 06-09 06-13 06-18 07-13 08-11 09-06 09-10",
- full="05-15 06-13 07-13 08-11 09-10",
+ batches="05-14 05-18 05-22 05-26 05-30 06-04 06-09 06-13 06-15 06-18 06-28 07-13 08-11 09-06 09-10 09-13 09-20",
+ nri="05-14 05-22 05-30 06-09 06-13 06-18 07-13 08-11 09-06 09-10",
+ full="05-14 06-13 07-13 08-11 09-10",
  place={1:"Kathmandu",2:"Kathmandu",3:"Nyalam",4:"Saga",5:"Saga",6:"Lake Mansarovar",7:"Darchen",8:"Parikrama · Dirapuk",
         9:"Parikrama · Dolma La – Zutulpuk",10:"Parikrama · Saga",11:"Nyalam",12:"Kathmandu",13:"Kathmandu"},
  intro=("Mount Kailash, the eternal abode of Lord Shiva, and Lake Mansarovar, born from the mind of Lord Brahma, call every pilgrim once in a lifetime. "
@@ -132,7 +132,7 @@ OVERLAND = dict(
         "Budhanilkantha and ISKCON Kathmandu – and then crosses the Himalaya by road via Kodari, with two acclimatisation nights at Saga before the "
         "Mansarovar and Kailash parikramas, all in the association of ISKCON Hare Krishna devotees."),
  stats=[("13","Days"),("12","Nights"),("13","Batches"),("18,600 ft","Dolma La"),("3","Parikrama days")],
- stays=[("Kathmandu","5-star hotel","3 nights"),("Nyalam","Guest house / hotel","2 nights"),
+ stays=[("Kathmandu","5-star hotel · 2 nights onward + 1 night on return","3 nights"),("Nyalam","Guest house / hotel","2 nights"),
         ("Saga","Guest house / hotel","3 nights"),("Lake Mansarovar","Guest house","1 night"),("Darchen","Hotel","1 night"),
         ("Dirapuk · Zutulpuk","Parikrama guest houses","2 nights")],
  stops=[("Kathmandu",4590,"Temple darshan","Road · 164 km"),("Nyalam",12300,"Border via Kodari","Road · 230 km"),
@@ -152,7 +152,8 @@ OVERLAND = dict(
        "Luggage: only the duffle bag and backpack go with you to Tibet; the rest is kept safely at the Kathmandu hotel."],
   stay="5-star hotel, Kathmandu · twin sharing",meals="Lunch · Dinner"),
  dict(n=2,t="Kathmandu Temple Darshan · Yatra Briefing",meta="About 1,400 m (4,590 ft)",img=["pashupatinath","guhyeshwari","iskconktm"],
-  pts=["<b>Rudra Abhishekam Puja at Pashupatinath</b>, the sacred Jyotirlinga on the banks of the holy Bagmati river.",
+  pts=["<b>Special Rudrabhishekam and Rudra Homa at Pashupatinath</b>, the sacred Jyotirlinga on the banks of the holy Bagmati river.",
+       "<b>Special puja, sankalpa and archana</b> at every temple we visit.",
        "Special darshan at <b>Guhyeshwari Shakti Peeth</b>, close to Pashupatinath.",
        "Darshan of <b>Budhanilkantha – Jal Narayan</b>: Lord Vishnu reclining on Sesha Naga in a sacred pond.",
        "Darshan at <b>Sri Radha Krishna Temple, ISKCON Kathmandu</b> in Budhanilkantha.",
@@ -222,7 +223,7 @@ OVERLAND = dict(
  incl_route=["Accommodation for 12 nights: 5-star hotel in Kathmandu, hotels and guest houses / dormitories in Tibet, as per the itinerary",
    "Kathmandu airport pick-up and drop",
    "All road transport by private AC bus as per the itinerary",
-   "Rudra Abhishekam Puja at Pashupatinath and Kathmandu temple darshan",
+   "Special Rudrabhishekam and Rudra Homa at Pashupatinath; puja, sankalpa and archana at the Kathmandu temples",
    "Bathing tent and portable changing tents at Mansarovar (if permitted)"],
  excl_route=["Air / rail fare from your home city to Kathmandu and back",
    "Extra stay, food or transport caused by bad weather, road closures, landslides or any other reason"],
@@ -247,8 +248,8 @@ HIGHLIGHTS_COMMON=[
  "Carefully planned acclimatisation and safety-focused itinerary",
  "Ecstatic kirtans and delicious prasadam throughout the yatra",
 ]
-HIGHLIGHTS={"heli":["Helicopter Simikot ⇄ Hilsa – the shortest route to Kailash","Darshan at Bageshwari Shakti Peeth, Nepalgunj"]+HIGHLIGHTS_COMMON,
- "overland":["Rudra Abhishekam at the Pashupatinath Jyotirlinga","Special darshan at Guhyeshwari Shakti Peeth",
+HIGHLIGHTS={"heli":["Helicopter Simikot ⇄ Hilsa – the shortest route to Kailash","Special puja, sankalpa and archana at Bageshwari Shakti Peeth, Nepalgunj"]+HIGHLIGHTS_COMMON,
+ "overland":["Special Rudrabhishekam and Rudra Homa at the Pashupatinath Jyotirlinga","Special puja, sankalpa and archana at every Kathmandu temple","5-star hotel in Kathmandu – 2 nights onward and 1 night on return","Special darshan at Guhyeshwari Shakti Peeth",
              "Budhanilkantha (Jal Narayan) and Sri Radha Krishna Temple, ISKCON Kathmandu","Scenic drive across the Tibetan plateau along the Brahmaputra"]+HIGHLIGHTS_COMMON}
 
 INCL_COMMON=["Visa and Kailash Yatra Permit",
@@ -264,7 +265,7 @@ INCL_COMMON=["Visa and Kailash Yatra Permit",
  "Online yoga preparation sessions with a yoga instructor for 2 months before the yatra",
  "“I am Kailashi” certificate, presented at the award ceremony on the last day",
  "Bhajans, kirtans, Vedic games and sthala purana narrations in Telugu, Hindi and English"]
-EXCL_COMMON=["Pony / horse on the Kailash parikrama – approx. 4,615 Yuan (about ₹60,000), paid directly during the yatra",
+EXCL_COMMON=["Pony / horse for the complete 3-day Kailash parikrama – approx. 4,615 Yuan (about ₹60,000), paid directly during the yatra; the pony owner also carries your luggage bag",
  "Optional Ashtapad darshan – approx. 500 Yuan (about ₹6,500), paid directly during the yatra",
  "Stay at Darchen for yatris not doing the parikrama – approx. 500 Yuan (about ₹6,500)",
  "Optional add-ons: Muktinath, Lumbini, Janakpur and the Mount Everest flight",
@@ -332,24 +333,37 @@ PRICES = {
                   ("NRI · group of 13–15 yatris", "₹2,75,000", "No GST · No TCS"), ("NRI · group of 16 or more", "₹2,49,000", "No GST · No TCS")],
 }
 ADDONS_TIBET = [("Ashtapad", "Closest view of Mount Kailash; you can see Nandi Parvat from here. The place where the Jain Tirthankara stepped in.", "500", "6,500"),
- ("Pony / horse", "For the 3-day Kailash parikrama", "4,615", "60,000"),
+ ("Pony / horse", "For the complete 3-day Kailash parikrama; the pony / horse owner also carries your luggage bag", "4,615", "60,000"),
  ("Stay at Darchen", "For yatris not doing the parikrama, who stay at Darchen and rejoin the group", "500", "6,500")]
 ADDONS_NEPAL = [("Muktinath", "Darshan at the sacred Muktinath (Mukti Kshetra) temple, Nepal"),
  ("Lumbini", "Birthplace of Lord Buddha, Nepal"),
  ("Janakpur", "Birthplace of Sita Devi – Janaki Mandir, Nepal"),
  ("Mount Everest aerial darshan", "1-hour mountain flight from Kathmandu for aerial darshan of Mount Everest")]
 TRUST = ("Kailash Manasa Sarovar is one of the toughest yatras in the Himalayan terrain – high altitude, remote roads, permits and border crossings. "
-         "For such a yatra you need a very trusted partner. ISKCON brings a legacy of many decades of serving pilgrims, and has already led "
-         "multiple Kailash batches for thousands of yatris.")
-USPS = [("Led by ISKCON leaders", "Monks, senior Swamijis and devotees lead every batch"),
+         "For such a yatra you need a very trusted partner. Srila Prabhupada's ISKCON Global is a 70-year legacy organisation serving pilgrims "
+         "across the world, and has already led multiple Kailash batches for thousands of yatris.")
+ORIENT = ("We are happy to give a complete end-to-end orientation with a detailed explanation to anyone interested in the yatra – on a Zoom or "
+          "Google Meet call, or in a personal meeting. You can decide afterwards whether you would like to join.")
+EARLY = "Early bird offer for the first 20 registrations – call 95053 88886 for details"
+EMAIL = "connect@hkmhyderabad.org"
+# Central Government gazetted holidays 2027 (DoPT O.M. 16 Jul 2026), May–Oct. Bakrid / Muharram / Milad-un-Nabi subject to moon sighting.
+HOLIDAYS = {"2027-05-17": "Bakrid", "2027-05-20": "Buddha Purnima", "2027-06-16": "Muharram", "2027-08-15": "Independence Day · Milad-un-Nabi",
+            "2027-08-25": "Janmashtami", "2027-10-02": "Gandhi Jayanti"}
+VISA_FREE = ["Albania","Andorra","Antigua and Barbuda","Armenia","Australia","Austria","Bahamas","Barbados","Belarus","Belgium",
+ "Bosnia and Herzegovina","Brunei","Bulgaria","Croatia","Cyprus","Denmark","Dominica","Ecuador","Estonia","Fiji","Finland","France",
+ "Georgia","Germany","Greece","Grenada","Hungary","Iceland","Ireland","Italy","Japan","Kazakhstan","Latvia","Liechtenstein","Luxembourg",
+ "Maldives","Malaysia","Malta","Mauritius","Monaco","Montenegro","Netherlands","New Zealand","North Macedonia","Norway","Poland",
+ "Portugal","Qatar","Romania","San Marino","Serbia","Seychelles","Singapore","Slovakia","Slovenia","Solomon Islands","South Korea",
+ "Spain","Suriname","Switzerland","Thailand","Tonga","United Arab Emirates"]
+USPS = [("ISKCON Global · 70 years", "Led by ISKCON leaders – monks, senior Swamijis and devotees"),
  ("Kirtan, satsang &amp; katha", "Bhajans, pastime narrations, storytelling, katha and sadhu sanga every day"),
  ("Havan &amp; Rudrabhishekam", "Special mantras, special havan and Rudrabhishekam at Kailash Manasarovar"),
- ("Full-moon batches", "Be at Lake Mansarovar on Purnima, the full-moon day{FM}"),
+ ("Full-moon batches", "The full moon (Purnima) falls during your days at Kailash Manasarovar{FM}"),
  ("Almost 20 goodies", "Winter jacket worth ₹5,000, duffle bag, backpack, Kailash crystal and a Rudraksha locket with holy dust from Kailash Manasarovar"),
  ("20+ varieties of snacks", "Plus ready-to-eat sattvic food, besides breakfast, lunch, dinner, tea and coffee"),
  ("“I am Kailashi” certificate", "Presented at the award ceremony on the last day of the yatra"),
  ("Yoga preparation online", "Sessions with a yoga instructor for 2 months before the yatra"),
  ("Doctor with the group", "We try to arrange a doctor to travel with every batch"),
  ("Portable toilets on parikrama", "We try to provide them, subject to permission from the Chinese authorities"),
- ("Oxygen &amp; health checks", "Oxygen support and daily health monitoring throughout"),
+ ("Free orientation", "Zoom, Google Meet or in-person meeting with the full yatra details before you decide"),
  ("Nepal add-ons", "Muktinath, Lumbini, Janakpur and a 1-hour Mount Everest aerial darshan flight from Kathmandu")]

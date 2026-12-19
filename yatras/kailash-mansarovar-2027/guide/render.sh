@@ -38,3 +38,7 @@ if [ "${NOPRICE:-0}" != 1 ]; then
   node "$ENG/rposter.js" master.html "$OD/$N.png" "$OD/$N.pdf" 1240 1754
   python3 -c "from PIL import Image;Image.open('$OD/$N.png').convert('RGB').save('$OD/$N.jpg',quality=90)"; rm "$OD/$N.png"
 fi
+# Pictures poster: photo mosaic, months only, no dates or prices (both builds) -> out/[no-price/]*-Pictures-Poster.{jpg,pdf}
+cd "$B"; python3 "$G/make_gallery.py"; N=Kailash-Manasa-Sarovar-Yatra-2027-Pictures-Poster
+node "$ENG/rposter.js" gallery.html "$OD/$N.png" "$OD/$N.pdf"
+python3 -c "from PIL import Image;Image.open('$OD/$N.png').convert('RGB').save('$OD/$N.jpg',quality=90)"; rm "$OD/$N.png"

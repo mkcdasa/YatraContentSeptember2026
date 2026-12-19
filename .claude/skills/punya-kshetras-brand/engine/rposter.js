@@ -8,6 +8,7 @@ const path = require('path');
   await p.goto('file://' + path.resolve(html));
   await p.evaluate(() => document.fonts.ready); await p.evaluate(() => window.__fit); await p.waitForTimeout(300);
   await p.screenshot({ path: png });
-  await p.pdf({ path: pdf, width: W + 'px', height: H + 'px', printBackground: true, pageRanges: '1' });
+  await p.addStyleTag({ content: `@page{size:${W}px ${H}px;margin:0} html,body{margin:0}` }); await p.emulateMedia({ media: 'screen' });
+  await p.pdf({ path: pdf, width: W + 'px', height: H + 'px', printBackground: true, pageRanges: '1', preferCSSPageSize: true });
   await b.close();
 })();

@@ -43,6 +43,21 @@ def trust_html(cls):
     return f'''<div class="{cls}"><b>A trusted partner for one of the toughest yatras</b><span>{E(TRUST)}</span></div>'''
 f_long = lambda d: d.strftime("%a, %d %b %Y")
 f_short = lambda d: d.strftime("%a %d %b")
+HOL = {D.date.fromisoformat(k): v for k, v in HOLIDAYS.items()}
+PURN = [d for d, n in FEST.items() if "Purnima" in n]
+def offinfo(st, en):
+    "weekend days and Central Govt holidays between st and en (inclusive)"
+    days = [st + D.timedelta(i) for i in range((en - st).days + 1)]
+    wk = sum(1 for d in days if d.weekday() >= 5)
+    hol = [f"{HOL[d]} ({d:%a %d %b})" for d in days if d in HOL]
+    return wk, hol
+def offline(st, en):
+    wk, hol = offinfo(st, en)
+    return f"{wk} Sat/Sun" + (f" · Holidays: {', '.join(hol)}" if hol else "")
+def purn(st):
+    for i in range(P["days"]):
+        d = st + D.timedelta(i)
+        if d in PURN: return d, i + 1, P["place"][i + 1]
 
 def specials(st):
     out = []
@@ -57,12 +72,16 @@ def img(k, cls="ph", style=""):
 TITLE = f"Kailash Manasa Sarovar 2027 · {P['mode']} · NRI" if NRIV else f"Kailash Manasa Sarovar Yatra 2027 · {P['mode']}"
 P["stats"] = [(str(len(BATCH)), ("NRI batches" if NRIV else b)) if b == "Batches" else (a, b) for a, b in P["stats"]]
 pages = []
+THEME = {"Welcome": "t1", "Why Yatra with ISKCON": "t1", "Glories of Kailash": "t1", "Highlights": "t1",
+         "Package Price": "t2", "Package Details": "t2", "Add-on Services": "t2", "Batch Dates & Special Days": "t2",
+         "Journey at a Glance": "t3", "Day-wise Itinerary": "t3", "Kailash Parikrama": "t3",
+         "Spiritual Programme": "t4", "Inclusions & Exclusions": "t4", "Yatra Goodies": "t4"}
 def page(title, inner, sub=None):
-    pages.append(f'''<div class="page"><div class="hdr"><div class="logo"><img src="brand/hkgt_logo.png"></div>
+    pages.append(f'''<div class="page {THEME.get(title, "t5")}"><div class="hdr"><div class="logo"><img src="brand/hkgt_logo.png"></div>
 <div class="ttl">{E(title)}<small>{E(sub or TITLE)}</small></div><div class="logo"><img src="brand/pk_logo.png"></div></div>
 <div class="body">{inner}</div>
 <div class="ftr"><span><b>Book Now</b> · {PHONE_SVG.format(w="8pt",c="#F6D58B",s="vertical-align:-1px")} <b>{CONTACT["phone"]}</b></span>
-<span>{CONTACT["web1"]} · {CONTACT["web2"]}</span><span>{CONTACT["social"]}</span></div></div>''')
+<span>{CONTACT["web1"]} · {CONTACT["web2"]}</span><span>✉ <b>{EMAIL}</b></span></div></div>''')
 
 def head(t, s=""):
     return f'<h2 class="sec-title">{E(t)}{f"<span class=script>{E(s)}</span>" if s else ""}</h2><div class="orn left"><span></span></div>'
@@ -70,14 +89,15 @@ def head(t, s=""):
 # ---------- 1 cover ----------
 circ = "".join(f'<div class="circ">{img(k)}</div>' for k in P["circles"])
 pages.append(f'''<div class="page cover"><div class="cv-bg">{img(P["hero"],"ph",f"object-position:{P['hero_pos']}")}</div><div class="cv-shade"></div>
-<div class="cv-top"><div class="logo"><img src="brand/hkgt_logo.png"></div><img class="seal" src="brand/seal.png"><div class="logo"><img src="brand/pk_logo.png"></div></div>
+<div class="cv-top"><div class="logo"><img src="brand/hkgt_logo.png"></div><div class="logo ig"><img src="img/iskcon_global.png"></div><div class="logo"><img src="brand/pk_logo.png"></div></div>
 <div class="cv-title"><div class="kick mont">{HELI_SVG if P["key"]=="heli" else ""}{E(P["mode"])} · 2027</div>
 <h1>Kailash</h1><div class="t2 script">Manasa Sarovar Yatra</div>
 <div class="pill with">{E(brand.WITH_LINE)}</div><div class="guide mont">Travel Guide{" for NRIs" if NRIV else ""} · All {len(BATCH)} {"NRI " if NRIV else ""}batches · May – September 2027</div></div>
 <div class="circs">{circ}</div>{trust_html("cv-trust")}
 <div class="cv-band"><div class="dur mont">{E(P["duration"])}</div><div class="route">{E(P["route"])}</div>
 {'<div class="price"><span class="amt" style="font-size:22pt">Limited Seats</span><span class="pn">Call us for package details<br>Excluding flight tickets</span></div>' if NP else (f'<div class="price"><span class="amt">{PR[0][1]}</span><span class="pn">{TAX} · per person · {E(PR[0][0].split(" · ")[1])}<br>excluding flight ticket charges</span></div>' if len(PR) == 1 else f'<div class="price"><span class="pn" style="text-align:center"><b class="amt2">{E(PRICE_SHORT)}</b><br>{TAX} · per person · excluding flight ticket charges</span></div>')}</div>
-<div class="cv-foot"><span class="book mont">{E(brand.CTA)}</span><span class="phn mont">{PHONE_SVG.format(w="17pt",c="#3A1452",s="vertical-align:-0.12em;margin-right:2mm")}{CONTACT["phone"]}</span><span class="web">{CONTACT["web1"]}<br>{CONTACT["web2"]}</span></div></div>''')
+<div class="cv-foot"><span class="book mont">{E(brand.CTA)}</span><span class="phn mont">{PHONE_SVG.format(w="17pt",c="#3A1452",s="vertical-align:-0.12em;margin-right:2mm")}{CONTACT["phone"]}</span><span class="web"><b class="em">✉ {EMAIL}</b><br>{CONTACT["web1"]} · {CONTACT["web2"]}</span></div>
+<div class="cv-early mont">★ {E(EARLY)}</div></div>''')
 
 # ---------- 2 welcome ----------
 stats = "".join(f'<div class="stat"><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in P["stats"])
@@ -116,7 +136,8 @@ nfm = len([b for b in BATCH if b in FULL])
 PRICER = "".join(f'<div class="mont">{x}</div>' for x in [
     ("No GST or TCS is charged on NRI package prices." if NRIV else "5% GST and 2% TCS apply; TCS can be claimed in your Income Tax Return.") if not NP or not NRIV else "Taxes as applicable.",
     ("NRI Overland bookings need a group of at least 4 yatris." if V == "overland_nri" else ("Ex Kathmandu: join the group from Kathmandu." if V == "heli_nri" else "Limited seats on every batch – permits, flights and stays are booked per group.")),
-    f"{MOON} <b>{nfm} full-moon batches</b> – at Lake Mansarovar on Purnima" + ("" if NP else f": +{FULL_MOON_EXTRA} per person."),
+    f"{MOON} <b>{nfm} full-moon batches</b> – Purnima during the yatra at Kailash Manasarovar" + ("" if NP else f": +{FULL_MOON_EXTRA} per person."),
+    f"★ <b>{E(EARLY)}</b>",
     f"{len(BATCH)} batches from {f_short(BATCH[0])} to {f_short(BATCH[-1])} 2027."] + ([f"<b>{BUF}</b> – stay, food and travel free." ] if HELIB else []))
 stays = "".join(f"<tr><td><b>{E(a)}</b></td><td>{E(b)}</td><td>{E(c)}</td></tr>" for a, b, c in P["stays"])
 page("Package Details" if NP else "Package Price", f'''{head("Package","Details" if NP else "Price")}
@@ -126,13 +147,17 @@ page("Package Details" if NP else "Package Price", f'''{head("Package","Details"
 <h3 class="h3">Before you book your tickets</h3><ul class="tick"><li>{E(P["day1_note"])}</li>
 <li>Mountain flights, border crossings and road conditions depend on weather and on Nepal and China authorities, so dates can shift by a day or two.</li>
 <li>Book travel to {E(P["start_city"])} only after we confirm your seat, visa and permit.</li>
-<li><b>Please book flexi tickets</b> that can be rescheduled, so your flights can be changed if weather delays the yatra.</li></ul>''')
+<li><b>Please book flexi tickets</b> that can be rescheduled, so your flights can be changed if weather delays the yatra.</li></ul>
+<div class="orient"><b>Free orientation before you decide</b><span>{E(ORIENT)} Call {CONTACT["phone"]} or write to {EMAIL}.</span></div>''')
 
 # ---------- add-ons & full moon ----------
 at = "".join(f'<tr><td><b>{E(a)}</b><br><span class="muted">{E(b)}</span></td><td class="r">{c}</td><td class="r">₹{d}</td></tr>' for a, b, c, d in ADDONS_TIBET)
 an = "".join(f'<div class="addn"><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in ADDONS_NEPAL)
-fmd = "".join(f'<div class="fmd">{MOON}<b>{b:%d %b}</b><span>to {b + D.timedelta(P["days"] - 1):%d %b}</span></div>' for b in BATCH if b in FULL)
-page("Add-on Services", f'''{head("Full-moon","Batches")}<div class="fmbox"><p>On these batches the group is at <b>Lake Mansarovar on Purnima</b>, the full-moon day – a most auspicious time for snan, puja and darshan of Kailash in the moonlight.{"" if NP else f" Full-moon batches cost <b>{FULL_MOON_EXTRA} extra per person</b>."}</p><div class="fmds">{fmd}</div></div>
+def fmchip(b):
+    en = b + D.timedelta(P["days"] - 1); pd, k, pl = purn(b)
+    return f'<div class="fmd">{MOON}<b>{b:%a %d %b}</b><span>to {en:%a %d %b}</span><em>Purnima {pd:%d %b} · Day {k}, {E(pl)}</em><i>{E(offline(b, en))}</i></div>'
+fmd = "".join(fmchip(b) for b in BATCH if b in FULL)
+page("Add-on Services", f'''{head("Full-moon","Batches")}<div class="fmbox"><p>On these batches the <b>full moon (Purnima)</b> falls while the group is at Kailash Manasarovar – a most auspicious time for puja and darshan of Kailash in the moonlight. The day and place of the Purnima are shown for each batch.{"" if NP else f" Full-moon batches cost <b>{FULL_MOON_EXTRA} extra per person</b>."}</p><div class="fmds">{fmd}</div></div>
 {head("Add-on","Services")}<h3 class="h3">In Tibet · pay directly during the yatra</h3>
 <table class="tbl adt"><tr><th>Add-on service</th><th class="r">Chinese Yuan (approx.)</th><th class="r">INR (approx.)</th></tr>{at}</table>
 <h3 class="h3">In Nepal · add to your yatra</h3><div class="addns">{an}</div>
@@ -144,14 +169,16 @@ for i, st in enumerate(BATCH, 1):
     en = st + D.timedelta(P["days"] - 1)
     sp = specials(st)
     spt = "".join(f'<div class="sp"><span class="sd">{f_short(d)}</span><span><b>{E(n)}</b> <span class="sl">· Day {k}, {E(pl)}</span></span></div>' for d, n, k, pl in sp) or '<span class="muted">—</span>'
-    fm = f'<br><span class="fmtag">{MOON} Full-moon batch{"" if NP else " · +" + FULL_MOON_EXTRA}</span>' if st in FULL else ""
-    rows.append(f'<tr class="m{st.month}{" fm" if st in FULL else ""}"><td class="no">{i}</td><td class="bd"><b>{f_long(st)}</b><br><span class="to">to</span> {f_long(en)}<br><span class="dur">{E(P["duration"])}</span>{f'<br><span class="buf">Buffer day {st + D.timedelta(10):%a %d %b} · depart {en:%a %d %b}</span>' if HELIB else ""}{fm}</td><td>{spt}</td></tr>')
-PER = 6 if HELIB else 7
+    fm = (f'<br><span class="fmtag">{MOON} Full-moon batch{"" if NP else " · +" + FULL_MOON_EXTRA}</span>'
+          f'<br><span class="fmp">Purnima {purn(st)[0]:%a %d %b} · Day {purn(st)[1]}, {E(purn(st)[2])}</span>') if st in FULL else ""
+    off = f'<br><span class="off">{E(offline(st, en))}</span>'
+    rows.append(f'<tr class="m{st.month}{" fm" if st in FULL else ""}"><td class="no">{i}</td><td class="bd"><b>{f_long(st)}</b><br><span class="to">to</span> {f_long(en)}<br><span class="dur">{E(P["duration"])}</span>{f'<br><span class="buf">Buffer day {st + D.timedelta(10):%a %d %b} · depart {en:%a %d %b}</span>' if HELIB else ""}{off}{fm}</td><td>{spt}</td></tr>')
+PER = 5 if HELIB else 6
 chunks = [rows[i:i+PER] for i in range(0, len(rows), PER)]
 for ci, ch in enumerate(chunks):
     intro = ""
     if ci == 0:
-        intro = f'''<p class="small">All {len(BATCH)} {"NRI " if NRIV else ""}batches of the {"helicopter" if P["key"]=="heli" else "overland"} yatra with the special days (festivals, Ekadashi, Purnima, Amavasya, Pradosh, Sankranti) that fall during each yatra, and where the group will be that day. Dates as per Drik Panchang 2027 (Bengaluru, Amanta). Day 1 is the arrival day in {E(P["start_city"])}.{" Day 11 is the complimentary buffer day and Day 12 the departure day – book your return for Day 12." if HELIB else ""}</p>'''
+        intro = f'''<p class="small">All {len(BATCH)} {"NRI " if NRIV else ""}batches of the {"helicopter" if P["key"]=="heli" else "overland"} yatra with the special days (festivals, Ekadashi, Purnima, Amavasya, Pradosh, Sankranti) that fall during each yatra, and where the group will be that day. Dates as per Drik Panchang 2027 (Bengaluru, Amanta). Day 1 is the arrival day in {E(P["start_city"])}. Under each batch you can see how many Saturdays / Sundays and Central Government holidays fall within it, to help plan your leave.{" Day 11 is the complimentary buffer day and Day 12 the departure day – book your return for Day 12." if HELIB else ""}</p>'''
     foot = ""
     if ci == len(chunks) - 1:
         foot = f'''<p class="small" style="margin-top:3mm">The place shown for each special day follows the planned itinerary and may change with weather or flights.</p>'''
@@ -217,7 +244,7 @@ page("Kailash Parikrama", f'''{head("Kailash","Parikrama")}<p class="lead">The o
 # ---------- spiritual programme & why us ----------
 exp = "".join(f'<div class="exp"><div class="ic">{ICONS[i]}</div><span>{E(x)}</span></div>' for i, x in enumerate(EXPERIENCES))
 why = "".join(f'<div class="why"><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in WHY)
-sp_extra = ("<li><b>Rudra Abhishekam at Pashupatinath</b> Jyotirlinga, Kathmandu</li><li>Darshan at <b>Sri Radha Krishna Temple, ISKCON Kathmandu</b></li>" if P["key"]=="overland" else "<li>Darshan at <b>Bageshwari Shakti Peeth</b>, Nepalgunj</li>")
+sp_extra = ("<li><b>Special Rudrabhishekam and Rudra Homa at Pashupatinath</b>; special puja, sankalpa and archana at every temple, incl. ISKCON Kathmandu</li>" if P["key"]=="overland" else "<li><b>Special puja, sankalpa and archana</b> at <b>Bageshwari Shakti Peeth</b>, Nepalgunj</li>")
 page("Spiritual Programme", f'''{head("Curated Special","Experiences")}
 <div class="grid2"><div class="card"><h3 class="h3s">Our spiritual programme</h3><ul class="tick star sp2">
 <li><b>Sankalpa – Archana – Puja</b> for all your family members</li>{sp_extra}
@@ -250,7 +277,7 @@ page("Registration & Documents", f'''{head("Registration","& Documents")}
 <li>Fill in the Kailash Manasa Sarovar Yatra registration form and sign every page.</li>
 <li>Attach the first and last pages of your valid passport, 2 colour passport-size photographs{"" if NRIV else " and your PAN card copy"}.</li>
 <li>Pay the registration amount and mention the transaction number on the form.</li>
-<li>E-mail the form, passport scan and transaction number to <b>{CONTACT["email"]}</b>, and hand over self-attested hard copies.</li></ol></div>
+<li>E-mail the form, passport scan and transaction number to <b>{EMAIL}</b>, and hand over self-attested hard copies.</li></ol></div>
 <div class="card"><h3 class="h3s">Documents at registration</h3><ul class="tick">
 <li>Registration form (signed on all pages)</li><li>Passport copy – first and last pages, clear and self-attested</li>
 {"" if NRIV else "<li>Voter ID and PAN card (self-attested)</li>"}<li>Recent photo 35 × 45 mm, white background (354 × 472 pixels)</li><li>Registration amount</li></ul>
@@ -264,6 +291,18 @@ page("Registration & Documents", f'''{head("Registration","& Documents")}
 <li>Size 35 × 45 mm · 354 × 472 pixels</li><li>White background, no borders</li><li>JPEG / JPG file, 40 KB to 120 KB</li>
 <li>Full rules and examples on page {{VISAPAGE}}</li></ul></div></div>''')
 
+
+# ---------- visa & permit for foreign passport holders ----------
+vf = "".join(f"<li>{E(c)}</li>" for c in VISA_FREE)
+page("Visa & Permit", f'''{head("Visa & Permit","for Foreign Passport Holders")}
+<div class="vgrid"><div class="vbox vin"><b>Indian passport holders</b><span>Both the Kailash Yatra permit and the Chinese visa are mandatory. We process both for you.</span></div>
+<div class="vbox vok"><b>Passport from a country listed below</b><span>No visa is required – your Kailash yatra is processed on a permit basis. <b>No early arrival needed.</b></span></div>
+<div class="vbox vno"><b>Passport from a country NOT listed below</b><span>{"Please call us before booking for visa arrangements on the helicopter route – " + CONTACT["phone"] + " · " + EMAIL + "." if P["key"]=="heli" else "Please arrive in Kathmandu <b>3–4 working days before the departure date</b> for visa processing."}</span></div></div>
+<h3 class="h3">Kailash Manasarovar Yatra is visa free for these {len(VISA_FREE)} countries</h3>
+<ol class="vlist">{vf}</ol>
+<p class="small" style="margin-top:3mm">This applies only to foreign passport holders. Rules are set by the Chinese authorities and may change; we confirm the current rules for your passport at registration.</p>
+<div class="igbox"><img src="img/iskcon_global.png"><div><b>Travel with Srila Prabhupada's ISKCON Global</b><span>A 70-year legacy organisation with temples and devotees across the world. For NRI and foreign yatris, ISKCON's worldwide family means trusted care at every step – from your first call to your return home. ISKCON has already led multiple Kailash batches for thousands of yatris.</span></div></div>
+<div class="orient"><b>Free orientation before you decide</b><span>{E(ORIENT)} Call {CONTACT["phone"]} or write to {EMAIL}.</span></div>''')
 # ---------- health & season ----------
 page("Season, Health & Preparation", f'''{head("Season, Health","& Preparation")}
 <div class="hs"><div class="hsi">{img("kora")}</div><div class="card"><h3 class="h3s">Best season &amp; climate</h3><p>The best time for Mount Kailash is May to September, when the weather is favourable for travel and parikrama: clear skies, excellent visibility and day temperatures of 10°C to 18°C, while nights can drop to 0°C to –5°C. Snow melts in this period and the parikrama routes become more accessible and safer.</p></div></div>
@@ -315,10 +354,10 @@ page("Terms & Conditions", f'''{head("Terms","& Conditions")}<div class="terms">
 
 # ---------- back ----------
 pages.append(f'''<div class="page back"><div class="cv-bg">{img("kailash","ph","object-position:50% 40%")}</div><div class="bk-shade"></div>
-<div class="bk"><div class="cv-top" style="position:static;justify-content:center;gap:8mm"><div class="logo"><img src="brand/hkgt_logo.png"></div><img class="seal" src="brand/seal.png"><div class="logo"><img src="brand/pk_logo.png"></div></div>
+<div class="bk"><div class="cv-top" style="position:static;justify-content:center;gap:8mm"><div class="logo"><img src="brand/hkgt_logo.png"></div><div class="logo ig"><img src="img/iskcon_global.png"></div><div class="logo"><img src="brand/pk_logo.png"></div></div>
 <div class="script tg">{E(brand.BACK_TAGLINE)}</div><p class="bl">For details &amp; registration – please contact any temple devotee you are in touch with, or</p>
 <div class="bph mont">{PHONE_SVG.format(w="24pt",c="#F6D58B",s="vertical-align:-0.15em;margin-right:3mm")}{CONTACT["phone"]}</div>
-<p class="bl">{CONTACT["web1"]} · {CONTACT["web2"]}<br>{E(CONTACT["social_line"])}<br>{CONTACT["email"]}</p>
+<p class="bl">{CONTACT["web1"]} · {CONTACT["web2"]}<br>{E(CONTACT["social_line"])}<br>{EMAIL}</p>
 <p class="addr">{E(CONTACT["address"])}</p><div class="script tg2">Har Har Mahadev! Hare Krishna!</div></div></div>''')
 
 doc = "\n".join(pages).replace("{MEDPAGE}", str(MED)).replace("{VISAPAGE}", str(VIS))
