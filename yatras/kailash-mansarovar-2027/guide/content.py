@@ -8,19 +8,20 @@ def ft(m): return f"{round(m*3.281/10)*10:,}"
 HELI = dict(
  key="heli", slug="Kailash-Manasa-Sarovar-Yatra-2027-Helicopter-Batches",
  mode="By Helicopter", kicker="Helicopter Route · via Lucknow – Nepalgunj – Simikot – Hilsa",
- duration="10 Nights / 11 Days", days=11, nights=10,
- price="₹3,49,000", start_city="Lucknow",
+ duration="11 Nights / 12 Days", days=12, nights=11,
+ price="₹3,59,000", start_city="Lucknow",
  route="Lucknow · Nepalgunj · Simikot · Hilsa · Purang · Mansarovar · Darchen · Kailash Parikrama",
  hero="kailash2", hero_pos="50% 45%", circles=["mansarovar2","dolma","chortens"],
- batches="05-17 05-21 05-24 05-31 06-03 06-10 06-16 06-22 06-29 07-04 07-11 07-14 08-06 08-12 08-25 09-03 09-09 09-14 09-20 09-24",
- nri="05-21 05-31 06-10 06-22 07-11 08-06 09-14",
+ batches="05-16 05-17 05-21 05-24 05-31 06-03 06-10 06-14 06-16 06-22 06-29 07-04 07-11 07-14 08-06 08-12 08-25 09-03 09-09 09-11 09-14 09-20 09-24",
+ nri="05-16 05-21 05-31 06-10 06-14 06-22 07-11 07-14 08-06 08-12 09-11 09-14",
+ full="05-16 06-14 07-14 08-12 09-11",
  place={1:"Lucknow",2:"Nepalgunj",3:"Simikot / Hilsa",4:"Purang",5:"Lake Mansarovar",6:"Darchen",7:"Parikrama · Dirapuk",
-        8:"Parikrama · Dolma La – Zutulpuk",9:"Parikrama · Purang",10:"Return to Lucknow",11:"Lucknow"},
+        8:"Parikrama · Dolma La – Zutulpuk",9:"Parikrama · Purang",10:"Return to Lucknow",11:"Buffer day · Ayodhya",12:"Departure"},
  intro=("Mount Kailash, the eternal abode of Lord Shiva, and Lake Mansarovar, born from the mind of Lord Brahma, call every pilgrim once in a lifetime. "
         "This helicopter route is the shortest and gentlest way to Kailash: by road from Lucknow to Nepalgunj, a short flight to Simikot and a helicopter "
         "ride to Hilsa on the Tibet border, with rest days for acclimatisation before the Mansarovar and Kailash parikramas – all in the association of "
         "ISKCON Hare Krishna devotees."),
- stats=[("11","Days"),("10","Nights"),("20","Batches"),("18,600 ft","Dolma La"),("3","Parikrama days")],
+ stats=[("12","Days"),("11","Nights"),("20","Batches"),("18,600 ft","Dolma La"),("3","Parikrama days")],
  stays=[("Lucknow","4-star hotel","2 nights"),("Nepalgunj","Hotel Siddhartha or similar","1 night"),("Simikot / Hilsa","Guest house","1 night"),
         ("Purang (Taklakot)","Hotel","2 nights"),("Lake Mansarovar","Guest house","1 night"),("Darchen","Hotel","1 night"),
         ("Dirapuk · Zutulpuk","Parikrama guest houses","2 nights")],
@@ -28,9 +29,9 @@ HELI = dict(
         ("Hilsa",11940,"Nepal–Tibet border","Road · 30 km"),("Purang",12800,"Acclimatisation","Road · 80 km"),
         ("Lake Mansarovar",15060,"90 km parikrama","Road · 40 km"),("Darchen",15320,"Parikrama base","Road 12 km + trek 14 km"),
         ("Dirapuk",16670,"North Face","Trek · 22 km"),("Dolma La",18600,"Highest point",""),("Zutulpuk",15860,"","Trek 8 km + road"),
-        ("Purang",12800,"","Road · heli · flight · road"),("Lucknow",404,"Departure","")],
+        ("Purang",12800,"","Road · heli · flight · road"),("Lucknow / Ayodhya",404,"Buffer day","Road"),("Lucknow",404,"Departure","")],
  profile=[(1,"Lucknow",404),(2,"Nepalgunj",540),(3,"Hilsa",11940),(4,"Purang",12800),(5,"Mansarovar",15060),(6,"Darchen",15320),
-          (7,"Dirapuk",16670),(8,"Dolma La",18600),(8.6,"Zutulpuk",15860),(9,"Purang",12800),(10,"Lucknow",404),(11,"Lucknow",404)],
+          (7,"Dirapuk",16670),(8,"Dolma La",18600),(8.6,"Zutulpuk",15860),(9,"Purang",12800),(10,"Lucknow",404),(11,"Ayodhya",305),(12,"Lucknow",404)],
  days_=[
  dict(n=1,t="Arrival in Lucknow",meta="Altitude 404 ft",img=["lucknow"],
   pts=["Arrive in Lucknow and check in at a 4-star hotel (check-in after 1:00 pm).",
@@ -89,17 +90,23 @@ HELI = dict(
  dict(n=10,t="Purang – Hilsa – Simikot – Nepalgunj – Lucknow",meta="Road · helicopter · flight · road",img=["karnali"],
   pts=["Drive to Hilsa, fly by helicopter to Simikot, take the flight to Nepalgunj and drive on to Lucknow.",
        "The number of flights and helicopter sorties is decided by the local airport and helipad authorities.",
-       "If flights are held up, the night is spent at the guest house in Simikot / Hilsa; otherwise at the hotel in Lucknow."],
+       "If flights are held up, the night is spent at the guest house in Simikot / Hilsa; otherwise at the hotel in Lucknow (or Ayodhya, when the buffer day is used for Ayodhya darshan)."],
   stay="Hotel, Lucknow (or guest house at Simikot / Hilsa) · triple / multiple sharing",meals="Breakfast · Lunch · Dinner"),
- dict(n=11,t="Lucknow – Departure",meta="Hotel check-out 11:00 am",img=["kailash"],
+ dict(n=11,t="Complimentary Buffer Day · Ayodhya Darshan",meta="Stay, food and travel complimentary",img=["kailash"],
+  pts=["Helicopter sorties and flights around Simikot and Hilsa are often held up by weather, so <b>one extra buffer day</b> is kept on the return for every helicopter batch.",
+       "If we return on schedule, this day is used for darshan at the <b>Shri Ram Janmabhoomi Mandir</b> and other temples of <b>Ayodhya</b> – Nepalgunj to Ayodhya is about the same distance and travel time as Nepalgunj to Lucknow.",
+       "If the yatra is delayed, the day is used to complete the return journey.",
+       "Stay, food and travel for this day are <b>complimentary</b> (Lucknow or Ayodhya), subject to the group reaching Nepalgunj after completing the yatra."],
+  stay="Hotel, Lucknow / Ayodhya · complimentary",meals="Breakfast · Lunch · Dinner"),
+ dict(n=12,t="Lucknow – Departure",meta="Book your return travel for this day",img=["lucknow"],
   pts=["After breakfast, proceed home with the blessings of Lord Shiva.",
-       "This day is kept as a buffer for weather delays, which are common around Simikot and Hilsa; if we return on time, it is a day of rest in Lucknow.",
        "Please book your return only after our confirmation, preferably a flexi fare."],
   stay="—",meals="Breakfast"),
  ],
- day1_note="Arrive Lucknow on the batch start date (hotel check-in after 1:00 pm). Book return travel from Lucknow for Day 11 or later, preferably a flexi fare.",
- incl_route=["Accommodation for 10 nights: 5–6 nights in hotels and 4–5 nights in guest houses / dormitories, as per the itinerary",
+ day1_note="Arrive Lucknow on the batch start date (hotel check-in after 1:00 pm). Book return travel from Lucknow for Day 12 (the last day) or later – Day 11 is the complimentary buffer day – preferably a flexi fare.",
+ incl_route=["Accommodation for 11 nights: 6–7 nights in hotels (including the complimentary buffer night) and 4–5 nights in guest houses / dormitories, as per the itinerary",
    "Road transfers Lucknow ⇄ Nepalgunj, flights Nepalgunj ⇄ Simikot and helicopter Simikot ⇄ Hilsa",
+   "One complimentary buffer day on the return (stay, food and travel) – used for Ayodhya temple darshan if we return on time",
    "Up to 2 extra days caused by weather delays on the Nepal side, at no extra charge",
    "Portable toilet with toilet tent at the Mansarovar guest house (if permitted)"],
  excl_route=["Air / rail fare from your home city to Lucknow and back",
@@ -112,11 +119,12 @@ OVERLAND = dict(
  key="overland", slug="Kailash-Manasa-Sarovar-Yatra-2027-Overland-Batches",
  mode="Overland by Road", kicker="Overland Route · via Kathmandu – Kodari – Nyalam – Saga",
  duration="12 Nights / 13 Days", days=13, nights=12,
- price="₹2,95,000", start_city="Kathmandu",
+ price="₹2,99,000", start_city="Kathmandu",
  route="Kathmandu · Kodari · Nyalam · Saga · Mansarovar · Darchen · Kailash Parikrama",
  hero="southface", hero_pos="50% 40%", circles=["pashupatinath","mansarovar","dolma"],
- batches="05-15 05-18 05-22 05-26 05-30 06-04 06-09 06-15 06-18 06-28 09-06 09-13 09-20",
- nri="05-22 05-30 06-09 06-18 09-06",
+ batches="05-15 05-18 05-22 05-26 05-30 06-04 06-09 06-13 06-15 06-18 06-28 07-13 08-11 09-06 09-10 09-13 09-20",
+ nri="05-15 05-22 05-30 06-09 06-13 06-18 07-13 08-11 09-06 09-10",
+ full="05-15 06-13 07-13 08-11 09-10",
  place={1:"Kathmandu",2:"Kathmandu",3:"Nyalam",4:"Saga",5:"Saga",6:"Lake Mansarovar",7:"Darchen",8:"Parikrama · Dirapuk",
         9:"Parikrama · Dolma La – Zutulpuk",10:"Parikrama · Saga",11:"Nyalam",12:"Kathmandu",13:"Kathmandu"},
  intro=("Mount Kailash, the eternal abode of Lord Shiva, and Lake Mansarovar, born from the mind of Lord Brahma, call every pilgrim once in a lifetime. "
@@ -250,13 +258,16 @@ INCL_COMMON=["Visa and Kailash Yatra Permit",
  "90 km Mansarovar parikrama by bus",
  "Group Hawan / Homam, Puja and Rudrabhishekam at Mansarovar, with puja samagri",
  "Oxygen cylinder and oximeter with the team for emergencies",
- "Yatra goodies kit (jacket, backpack, duffle bag, Shivalinga, Rudraksha mala, puja samagri, 2 portable oxygen cylinders, snacks and more)",
- "ISKCON Hare Krishna Temple senior devotees leading the yatra",
- "Melodious bhajans and kirtans; sthala purana narrations in Telugu, Hindi and English",
- "Vedic games, and stories connected to each holy place from the Puranas"]
-EXCL_COMMON=["Pony / porter on the Kailash parikrama (approx. 500 Yuan for the parikrama)",
- "Optional Ashtapad darshan – ₹6,500 per person (payable directly to the Tibetan guide)",
- "Extra stay at Darchen for yatris not doing the parikrama – ₹6,500 per person",
+ "Yatra goodies kit of almost 20 items, including a winter jacket worth ₹5,000 (see Yatra Goodies)",
+ "More than 20 varieties of snacks and ready-to-eat sattvic food, besides breakfast, lunch, dinner, tea and coffee",
+ "Yatra led by ISKCON leaders – monks, senior Swamijis and devotees",
+ "Online yoga preparation sessions with a yoga instructor for 2 months before the yatra",
+ "“I am Kailashi” certificate, presented at the award ceremony on the last day",
+ "Bhajans, kirtans, Vedic games and sthala purana narrations in Telugu, Hindi and English"]
+EXCL_COMMON=["Pony / horse on the Kailash parikrama – approx. 4,615 Yuan (about ₹60,000), paid directly during the yatra",
+ "Optional Ashtapad darshan – approx. 500 Yuan (about ₹6,500), paid directly during the yatra",
+ "Stay at Darchen for yatris not doing the parikrama – approx. 500 Yuan (about ₹6,500)",
+ "Optional add-ons: Muktinath, Lumbini, Janakpur and the Mount Everest flight",
  "Transport used to return midway from the parikrama; ambulance charges",
  "Any insurance, medical expenses or medical emergency",
  "Visa splitting and transport charges for leaving Tibet early",
@@ -265,10 +276,10 @@ EXCL_COMMON=["Pony / porter on the Kailash parikrama (approx. 500 Yuan for the p
  "GST 5% and TCS 2% (TCS can be claimed in your Income Tax Return)",
  "Anything not mentioned under inclusions"]
 
-GOODIES=["Sling bag","Jacket","Duffle bag","T-shirt","Cap","Pouch","Luggage tag","Key chain","Kailash crystal","Haldi box",
+GOODIES=["Sling bag","Winter jacket worth ₹5,000","Duffle bag","T-shirt","Cap","Pouch","Luggage tag","Key chain","Kailash crystal","Rudraksha locket with holy dust from Kailash Manasarovar","Haldi box",
  "Chandan box","Akshata (rice) box","Portable oxygen cylinders – 2 per person","Kumkum box","Holy water bottles",
  "Shivalinga for your own Abhishekam","Rudraksha mala","Backpack","Complete puja samagri kit",
- "Ready-to-eat food packets for the parikrama (in addition to fresh cooked meals)","More than 15 varieties of snacks"]
+ "Ready-to-eat sattvic food packets for the parikrama (in addition to fresh cooked meals)","More than 20 varieties of snacks"]
 
 CLOTHING=[("Sling bag","Provided in the yatra goodies kit","1"),("Duffle bag","Provided in the yatra goodies kit","1"),
  ("Heavy jacket","Provided in the yatra goodies kit","1"),("Balaclava (monkey cap)","—","1"),("Bed sheet","Light-weight, single bed (not essential)","1"),
@@ -310,3 +321,35 @@ SHLOKAS=[
   "pāda-cāreṇa kailāsaṁ parikramya suduṣkaram | jitaṁ tena jagat sarvaṁ yasya citte sthitaḥ śivaḥ ||",
   "One who walks the difficult parikrama of Kailash on foot conquers the whole world, and Lord Shiva is established in that person's heart.","Skanda Purana"),
 ]
+
+# ---- 2027 final prices (ISKCON price sheet) ----
+FULL_MOON_EXTRA = "₹10,000"
+PRICES = {
+ "heli": [("Indian yatris · Ex Lucknow (LKO)", "₹3,59,000", "+ 5% GST + 2% TCS")],
+ "heli_nri": [("NRI · Ex Lucknow (LKO)", "₹3,95,000", "No GST · No TCS"), ("NRI · Ex Kathmandu (KTM)", "₹3,99,000", "No GST · No TCS")],
+ "overland": [("Indian yatris · Ex Kathmandu (KTM)", "₹2,99,000", "+ 5% GST + 2% TCS")],
+ "overland_nri": [("NRI · group of 4–8 yatris", "₹2,99,000", "No GST · No TCS"), ("NRI · group of 9–12 yatris", "₹2,89,000", "No GST · No TCS"),
+                  ("NRI · group of 13–15 yatris", "₹2,75,000", "No GST · No TCS"), ("NRI · group of 16 or more", "₹2,49,000", "No GST · No TCS")],
+}
+ADDONS_TIBET = [("Ashtapad", "Closest view of Mount Kailash; you can see Nandi Parvat from here. The place where the Jain Tirthankara stepped in.", "500", "6,500"),
+ ("Pony / horse", "For the 3-day Kailash parikrama", "4,615", "60,000"),
+ ("Stay at Darchen", "For yatris not doing the parikrama, who stay at Darchen and rejoin the group", "500", "6,500")]
+ADDONS_NEPAL = [("Muktinath", "Darshan at the sacred Muktinath (Mukti Kshetra) temple, Nepal"),
+ ("Lumbini", "Birthplace of Lord Buddha, Nepal"),
+ ("Janakpur", "Birthplace of Sita Devi – Janaki Mandir, Nepal"),
+ ("Mount Everest aerial darshan", "1-hour mountain flight from Kathmandu for aerial darshan of Mount Everest")]
+TRUST = ("Kailash Manasa Sarovar is one of the toughest yatras in the Himalayan terrain – high altitude, remote roads, permits and border crossings. "
+         "For such a yatra you need a very trusted partner. ISKCON brings a legacy of many decades of serving pilgrims, and has already led "
+         "multiple Kailash batches for thousands of yatris.")
+USPS = [("Led by ISKCON leaders", "Monks, senior Swamijis and devotees lead every batch"),
+ ("Kirtan, satsang &amp; katha", "Bhajans, pastime narrations, storytelling, katha and sadhu sanga every day"),
+ ("Havan &amp; Rudrabhishekam", "Special mantras, special havan and Rudrabhishekam at Kailash Manasarovar"),
+ ("Full-moon batches", "Be at Lake Mansarovar on Purnima, the full-moon day{FM}"),
+ ("Almost 20 goodies", "Winter jacket worth ₹5,000, duffle bag, backpack, Kailash crystal and a Rudraksha locket with holy dust from Kailash Manasarovar"),
+ ("20+ varieties of snacks", "Plus ready-to-eat sattvic food, besides breakfast, lunch, dinner, tea and coffee"),
+ ("“I am Kailashi” certificate", "Presented at the award ceremony on the last day of the yatra"),
+ ("Yoga preparation online", "Sessions with a yoga instructor for 2 months before the yatra"),
+ ("Doctor with the group", "We try to arrange a doctor to travel with every batch"),
+ ("Portable toilets on parikrama", "We try to provide them, subject to permission from the Chinese authorities"),
+ ("Oxygen &amp; health checks", "Oxygen support and daily health monitoring throughout"),
+ ("Nepal add-ons", "Muktinath, Lumbini, Janakpur and a 1-hour Mount Everest aerial darshan flight from Kathmandu")]

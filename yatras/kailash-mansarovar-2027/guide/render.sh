@@ -21,14 +21,20 @@ for k in heli overland heli_nri overland_nri; do
   node "$ENG/render.js" "$S" "$OD/$N.pdf" "prev_$k$NP"
 done
 ls -la "$G/out"
-# Batch posters (no package price) -> out/no-price/*-Poster.{png,jpg,pdf}
-if [ "${NOPRICE:-0}" = 1 ]; then
+# Batch posters -> out/[no-price/]*-Poster.{jpg,pdf}
+if true; then
   cd "$B"
   for k in heli overland heli_nri overland_nri; do
-    python3 "$G/make_poster.py" $k
+    python3 "$G/make_poster.py" $k $NP
     case $k in heli) N=Kailash-Manasa-Sarovar-Yatra-2027-Helicopter-Batches;; overland) N=Kailash-Manasa-Sarovar-Yatra-2027-Overland-Batches;;
       heli_nri) N=Kailash-Manasa-Sarovar-Yatra-2027-Helicopter-NRI-Batches;; overland_nri) N=Kailash-Manasa-Sarovar-Yatra-2027-Overland-NRI-Batches;; esac
     node "$ENG/rposter.js" "poster_$k.html" "$OD/$N-Poster.png" "$OD/$N-Poster.pdf"
     python3 -c "from PIL import Image;Image.open('$OD/$N-Poster.png').convert('RGB').save('$OD/$N-Poster.jpg',quality=90)"; rm "$OD/$N-Poster.png"
   done
+fi
+# Master poster: all batches, dates and prices on one page (priced build only) -> out/*-All-Batches-Master-Poster.{jpg,pdf}
+if [ "${NOPRICE:-0}" != 1 ]; then
+  cd "$B"; python3 "$G/make_master.py"; N=Kailash-Manasa-Sarovar-Yatra-2027-All-Batches-Master-Poster
+  node "$ENG/rposter.js" master.html "$OD/$N.png" "$OD/$N.pdf" 1240 1754
+  python3 -c "from PIL import Image;Image.open('$OD/$N.png').convert('RGB').save('$OD/$N.jpg',quality=90)"; rm "$OD/$N.png"
 fi

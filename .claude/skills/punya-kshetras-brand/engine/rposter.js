@@ -1,13 +1,13 @@
-// Poster HTML -> PNG (2x) + PDF. Usage: node rposter.js poster.html out.png out.pdf
+// Poster HTML -> PNG (2x) + PDF. Usage: node rposter.js poster.html out.png out.pdf [width height]
 const { chromium } = require('./pw');
 const path = require('path');
 (async () => {
-  const [,, html, png, pdf] = process.argv;
+  const [,, html, png, pdf, w = '1080', h = '1350'] = process.argv; const W = +w, H = +h;
   const b = await chromium.launch();
-  const p = await b.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 2 });
+  const p = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 2 });
   await p.goto('file://' + path.resolve(html));
   await p.evaluate(() => document.fonts.ready); await p.evaluate(() => window.__fit); await p.waitForTimeout(300);
   await p.screenshot({ path: png });
-  await p.pdf({ path: pdf, width: '1080px', height: '1350px', printBackground: true, pageRanges: '1' });
+  await p.pdf({ path: pdf, width: W + 'px', height: H + 'px', printBackground: true, pageRanges: '1' });
   await b.close();
 })();

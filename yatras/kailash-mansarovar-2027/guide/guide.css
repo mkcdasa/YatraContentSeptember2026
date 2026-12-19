@@ -204,3 +204,40 @@ table.btbl td{border-bottom:.6mm solid #fff}
 .slcta span{font-size:8.4pt}
 .slcta .slph{font-size:15pt;font-weight:800;white-space:nowrap;background:rgba(255,255,255,.18);border-radius:10mm;padding:2mm 5mm}
 .slcta{margin-top:3.5mm;padding:2.8mm 5mm}.slcta b{font-size:12.5pt}.sls{gap:3.2mm}.sl{padding:3.4mm 4mm 3mm}.sl .dev{margin-bottom:1.4mm}
+/* 2027 final: trust, USPs, full moon, add-ons */
+.circs{top:122mm}.circ{width:40mm;height:40mm}
+.cv-trust{position:absolute;left:14mm;right:14mm;top:168mm;background:rgba(42,13,61,.78);border:.4mm solid var(--gold2);border-radius:4mm;padding:2.6mm 5mm;color:#fff;text-align:center}
+.cv-trust b{display:block;font-family:'Montserrat';font-weight:800;font-size:10pt;color:var(--gold2);letter-spacing:.2mm}
+.cv-trust span{display:block;font-size:7.9pt;line-height:1.4;margin-top:.8mm}
+.cv-band{top:200mm}
+.cv-band .amt2{font-family:'Playfair Display';font-weight:800;font-size:15pt;color:var(--gold2)}
+.trustbox{background:linear-gradient(135deg,var(--plum3),var(--plum2));color:#fff;border-radius:5mm;padding:5mm 6mm;margin-bottom:5mm;border-left:2mm solid var(--gold2)}
+.trustbox b{display:block;font-family:'Playfair Display';font-size:15pt;color:var(--gold2);margin-bottom:1.5mm}
+.trustbox span{font-size:9.6pt;line-height:1.55}
+.usps{display:grid;grid-template-columns:repeat(3,1fr);gap:3.5mm}
+.usp{border-radius:4mm;padding:3.6mm 3.8mm;color:#fff;min-height:30mm}
+.usp b{display:block;font-family:'Montserrat';font-weight:800;font-size:9.6pt;margin-bottom:1.4mm;line-height:1.25}
+.usp span{font-size:8.3pt;line-height:1.45;display:block}
+.usp.u0{background:linear-gradient(135deg,#E65100,#FF8F00)}.usp.u1{background:linear-gradient(135deg,#C2185B,#EC407A)}
+.usp.u2{background:linear-gradient(135deg,#6A1B9A,#8E24AA)}.usp.u3{background:linear-gradient(135deg,#00838F,#00ACC1)}
+.usp.u4{background:linear-gradient(135deg,#2E7D32,#43A047)}.usp.u5{background:linear-gradient(135deg,#1565C0,#1E88E5)}
+svg.moon{width:1em;height:1em;vertical-align:-.12em;margin-right:.25em}svg.moon circle{fill:#FFF3C4;stroke:#F6D58B;stroke-width:.8}
+.ptab{border-collapse:collapse;margin:1mm 0 1.5mm}.ptab td{padding:.8mm 0;font-size:9.4pt;font-weight:600;border-bottom:.2mm solid rgba(246,213,139,.35)}
+.ptab td.pa{font-family:'Playfair Display';font-weight:800;font-size:17pt;color:var(--gold2);text-align:right;padding-left:6mm}
+.fmbox{background:linear-gradient(135deg,#1A0A2E,#3A1452);color:#fff;border-radius:5mm;padding:5mm 6mm;margin-bottom:4mm}
+.fmbox p{font-size:9.6pt;line-height:1.55}
+.fmds{display:flex;gap:3mm;margin-top:3.5mm;flex-wrap:wrap}
+.fmd{flex:1;min-width:26mm;background:rgba(255,243,196,.12);border:.4mm solid var(--gold2);border-radius:3mm;padding:2.5mm;text-align:center}
+.fmd b{display:block;font-family:'Montserrat';font-weight:800;font-size:12pt;color:var(--gold2)}.fmd span{font-size:8pt}.fmd svg.moon{width:5mm;height:5mm;margin:0 0 1mm}
+table.adt td.r,table.adt th.r{text-align:right;white-space:nowrap}
+.addns{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.addn{background:#fff;border-left:1.5mm solid var(--orange);border-radius:3mm;padding:3mm 4mm;box-shadow:0 .5mm 2mm rgba(0,0,0,.08)}
+.addn b{display:block;font-family:'Montserrat';font-weight:800;color:var(--plum);font-size:9.6pt}.addn span{font-size:8.6pt;color:var(--muted)}
+.fmtag{display:inline-block;margin-top:1mm;background:linear-gradient(90deg,#3A1452,#6A1B9A);color:#F6D58B;border-radius:3mm;padding:.5mm 2mm;font-size:7.4pt;font-weight:700;font-family:'Montserrat'}
+tr.fm td{box-shadow:inset 0 0 0 .4mm rgba(246,213,139,.9)}
+.btbl .buf{display:inline-block;margin-top:1mm;font-size:6.6pt;font-weight:700;color:#0E7C66}
+.ie ul.tick li{font-size:8.6pt;line-height:1.36;margin-bottom:1.3mm}
+.day.bufday{box-shadow:0 0 0 1.2mm #12A37F,0 1mm 4mm rgba(58,20,82,.15)}
+.day.bufday .dh{background:linear-gradient(90deg,#0E7C66,#12A37F 60%,#F6B93B)!important;position:relative}
+.day.bufday .dh::after{content:"COMPLIMENTARY BUFFER DAY";position:absolute;right:4mm;top:50%;transform:translateY(-50%);background:#F6D58B;color:#3A1452;font:800 7pt Montserrat,sans-serif;letter-spacing:.08em;padding:1.2mm 2.5mm;border-radius:10mm}
+.btbl .buf{background:#E3F7F0;border-radius:2mm;padding:.4mm 1.5mm}
