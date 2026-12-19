@@ -51,7 +51,7 @@ def poster(pk):
 <div class="top"><div class="lg"><img src="brand/hkgt_logo.png"></div>{'<div class="lg">'+__import__('brand').iskcon_logo(80)+'</div>' if pk.get('center_logo')=='iskcon' else '<img class="seal" src="brand/seal.png">'}<div class="lg"><img src="brand/pk_logo.png"></div></div>
 <div class="tt"><div class="kick">{HELI if pk["show_heli_icon"] else ""}{E(c["kicker"])}</div><h1>{E(pk["title"])}</h1><div class="t2">{E(pk["title2"])}</div><div class="with">{E(WITH_LINE)}</div></div>
 {circ}
-<div class="when"><span class="dates">{E(pk["dates"])}</span><span class="dur">{E(pk["duration"])}</span><div class="route">{E(pk["tagline"])}</div><div><span class="price">{E(pk["price"])} <small>{E(c["price_small"])}</small></span>{f'<span class="reg">{c["reg"]}</span>' if c["reg"] else ""}</div></div>
+<div class="when"><span class="dates">{E(pk["dates"])}</span><span class="dur">{E(pk["duration"])}</span><div class="route">{E(pk["tagline"])}</div><div>{'<span class="price" style="font-size:34px;line-height:1.05;padding:6px 24px 8px">Limited Seats <small style="display:block;font-size:17px">Call for package details</small></span>' if __import__("os").environ.get("NOPRICE")=="1" else f'<span class="price">{E(pk["price"])} <small>{E(c["price_small"])}</small></span>'}{f'<span class="reg">{c["reg"]}</span>' if c["reg"] else ""}</div></div>
 <div class="hl">{hl}</div>
 <div class="ex">{ex}</div>
 <div class="bar"><span class="book">{E(CTA)}</span><span class="ph" style="flex-direction:row;align-items:center;gap:14px">{PHONE_SVG.format(w="46",c="#3A1452",s="")}{CONTACT["phone"]}</span><span class="web">{CONTACT["web1"]}<br>{CONTACT["web2"]}<br>{CONTACT["social"]}</span></div>

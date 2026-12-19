@@ -30,6 +30,7 @@ Everything brand-related is fixed here, so every yatra looks and reads the same.
    ```bash
    bash .claude/skills/punya-kshetras-brand/engine/build.sh <workdir>            # English
    bash .claude/skills/punya-kshetras-brand/engine/build.sh <workdir> te hi kn ta # + languages
+   NOPRICE=1 bash .claude/skills/punya-kshetras-brand/engine/build.sh <workdir> ... # no package amount: price box becomes "Limited Seats · Call for package details"
    ```
    Outputs go to `<workdir>/out/`: `<slug>-Brochure.pdf`, `-Poster.jpg/.png/.pdf`, `-Yatri-Itinerary.pdf`, and `out/<Language>/…`.
 7. **Check:** the build reports overflowing pages. Fix them by shortening text. Look at the cover, the price page and the poster PNG (`build/prev_brochure-NN.png`, `out/*Poster.png`). Grep the text for banned payment words and for places the team removed.

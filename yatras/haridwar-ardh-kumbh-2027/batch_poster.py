@@ -79,7 +79,7 @@ body{{font-family:Poppins,sans-serif;color:#fff;background:#0A1F3C}}
 <div class="bs">
 {rows}
 </div>
-<div class="pr"><div class="a">₹29,000</div><div class="t"><b>+ 5% GST</b><br>per person · excluding flight ticket charges</div></div>
+{{PRICE}}
 <div class="pl"><b>Places to visit:</b> Haridwar, Har Ki Pauri, Kankhal, Pancha Tirthas & local temples</div>
 </div>
 <div class="ftr"><div class="w">www.punyakshetras.com<br>www.hkmhyderabad.org<br>@punyakshetras</div><div class="bk">Book Now →</div><div class="ph">☎ 95053 88886</div></div>
@@ -90,5 +90,6 @@ let k=0,sc=1;const shrink=()=>{sc-=.03;q('.b .d,.b .f,.ft1,.cd .k,.cd .s,.cd .n,
 while(m.scrollHeight>m.clientHeight+1&&k++<12)shrink();
 if(m.scrollHeight>m.clientHeight+1)document.title+=' OVERFLOW';});"""
 html = html.replace("FITJS", FIT)
+html = html.replace("{PRICE}", '<div class="pr"><div class="a" style="font-size:50px">Limited Seats</div><div class="t"><b>Call us</b><br>for package details and booking.</div></div>' if os.environ.get("NOPRICE") == "1" else '<div class="pr"><div class="a">₹29,000</div><div class="t"><b>+ 5% GST</b><br>per person · excluding flight ticket charges</div></div>')
 open(os.path.join(HERE, "build", "batches.html"), "w").write(html)
 print("build/batches.html")

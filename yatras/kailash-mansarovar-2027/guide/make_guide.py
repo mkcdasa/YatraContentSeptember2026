@@ -9,7 +9,7 @@ E = html.escape
 here = os.path.dirname(os.path.abspath(__file__))
 exec(open(os.path.join(here, "fest.py")).read())          # -> FEST {date: name}
 
-V = sys.argv[1]; NRIV = V.endswith("_nri")
+V = sys.argv[1]; NRIV = V.endswith("_nri"); NP = len(sys.argv) > 2 and sys.argv[2] == "np"   # np = no package price
 P = dict({"heli": HELI, "overland": OVERLAND}[V.replace("_nri", "")])
 TAX = "+ 5% GST + 2% TCS"
 if NRIV:
@@ -57,7 +57,7 @@ pages.append(f'''<div class="page cover"><div class="cv-bg">{img(P["hero"],"ph",
 <div class="pill with">{E(brand.WITH_LINE)}</div><div class="guide mont">Travel Guide{" for NRIs" if NRIV else ""} · All {len(BATCH)} {"NRI " if NRIV else ""}batches · May – September 2027</div></div>
 <div class="circs">{circ}</div>
 <div class="cv-band"><div class="dur mont">{E(P["duration"])}</div><div class="route">{E(P["route"])}</div>
-<div class="price"><span class="amt">{P["price"]}</span><span class="pn">{TAX} · per person<br>excluding flight ticket charges</span></div></div>
+{'<div class="price"><span class="amt" style="font-size:22pt">Limited Seats</span><span class="pn">Call us for package details<br>Excluding flight tickets</span></div>' if NP else f'<div class="price"><span class="amt">{P["price"]}</span><span class="pn">{TAX} · per person<br>excluding flight ticket charges</span></div>'}</div>
 <div class="cv-foot"><span class="book mont">{E(brand.CTA)}</span><span class="phn mont">{PHONE_SVG.format(w="17pt",c="#3A1452",s="vertical-align:-0.12em;margin-right:2mm")}{CONTACT["phone"]}</span><span class="web">{CONTACT["web1"]}<br>{CONTACT["web2"]}</span></div></div>''')
 
 # ---------- 2 welcome ----------
@@ -84,10 +84,9 @@ page("Highlights", f'''{head("Yatra","Highlights")}<div class="hlwrap"><ul class
 
 # ---------- 4 price & key facts ----------
 stays = "".join(f"<tr><td><b>{E(a)}</b></td><td>{E(b)}</td><td>{E(c)}</td></tr>" for a, b, c in P["stays"])
-page("Package Price", f'''{head("Package","Price")}
-<div class="pricebox"><div class="l"><div class="lbl mont">{E(P["mode"])} · {E(P["duration"])}</div><div class="amt">{P["price"]}</div>
-<div class="pn">{TAX} · per person · Indian Rupees</div><div class="pn2">Excluding flight ticket charges to and from {E(P["start_city"])}</div></div>
-<div class="r"><div class="mont">{"Package price for NRI yatris. Taxes are charged extra as applicable." if NRIV else "TCS of 2% can be claimed in your Income Tax Return."}</div><div class="mont">Limited seats on every batch – permits, flights and stays are booked per group.</div><div class="mont">{len(BATCH)} batches from {f_short(BATCH[0])} to {f_short(BATCH[-1])} 2027.</div></div></div>
+page("Package Details" if NP else "Package Price", f'''{head("Package","Details" if NP else "Price")}
+<div class="pricebox"><div class="l"><div class="lbl mont">{E(P["mode"])} · {E(P["duration"])}</div>{f'<div class="amt" style="font-size:20pt;line-height:1.2">Call {CONTACT["phone"]}</div><div class="pn">for package details and booking</div>' if NP else f'<div class="amt">{P["price"]}</div><div class="pn">{TAX} · per person · Indian Rupees</div>'}<div class="pn2">Excluding flight ticket charges to and from {E(P["start_city"])}</div></div>
+<div class="r"><div class="mont">{("Taxes are charged extra as applicable." if NP else "Package price for NRI yatris. Taxes are charged extra as applicable.") if NRIV else ("5% GST and 2% TCS apply; TCS can be claimed in your Income Tax Return." if NP else "TCS of 2% can be claimed in your Income Tax Return.")}</div><div class="mont">Limited seats on every batch – permits, flights and stays are booked per group.</div><div class="mont">{len(BATCH)} batches from {f_short(BATCH[0])} to {f_short(BATCH[-1])} 2027.</div></div></div>
 <h3 class="h3">Where you stay</h3><table class="tbl"><tr><th>Place</th><th>Stay</th><th>Nights</th></tr>{stays}</table>
 <h3 class="h3">Before you book your tickets</h3><ul class="tick"><li>{E(P["day1_note"])}</li>
 <li>Mountain flights, border crossings and road conditions depend on weather and on Nepal and China authorities, so dates can shift by a day or two.</li>
@@ -112,7 +111,7 @@ for ci, ch in enumerate(chunks):
         foot = f'''<p class="small" style="margin-top:3mm">The place shown for each special day follows the planned itinerary and may change with weather or flights.</p>'''
     page("Batch Dates & Special Days", f'''{head("Batch Dates","& Special Days") if ci==0 else ""}{intro}
 <table class="btbl"><tr><th>#</th><th>Yatra dates · {E(P["duration"])}</th><th>Special days during the yatra</th></tr>{"".join(ch)}</table>{foot}''',
-         sub=f"{P['mode']} · {P['price']} {TAX} per person")
+         sub=f"{P['mode']} · {P['duration']}" if NP else f"{P['mode']} · {P['price']} {TAX} per person")
 
 # ---------- journey at a glance ----------
 stops = "".join(f'<div class="stop"><div class="dot"></div><div class="sn"><b>{E(n)}</b> <span>{a:,} ft</span>{f"<em>{E(x)}</em>" if x else ""}</div>{f"<div class=leg>{E(l)}</div>" if l else ""}</div>' for n, a, x, l in P["stops"])

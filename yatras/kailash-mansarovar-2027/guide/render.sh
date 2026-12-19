@@ -12,10 +12,23 @@ for f in glob.glob('img/*.jpg'):
   im=Image.open(f)
   if max(im.size)>1400: im.thumbnail((1400,1400)); im.convert('RGB').save(f,quality=82)
 "
+# NOPRICE=1 bash render.sh -> out/no-price/ (package price left out)
+NP=""; OD="$G/out"; [ "${NOPRICE:-0}" = 1 ] && { NP=np; OD="$G/out/no-price"; mkdir -p "$OD"; }
 for k in heli overland heli_nri overland_nri; do
-  python3 "$G/make_guide.py" $k
+  python3 "$G/make_guide.py" $k $NP
   S=$(ls -t "$B"/*.html | head -1); N=$(basename "$S" .html)
   node "$ENG/chk.js" "$S" || echo "WARNING: overflowing pages in $N"
-  node "$ENG/render.js" "$S" "$G/out/$N.pdf" "prev_$k"
+  node "$ENG/render.js" "$S" "$OD/$N.pdf" "prev_$k$NP"
 done
 ls -la "$G/out"
+# Batch posters (no package price) -> out/no-price/*-Poster.{png,jpg,pdf}
+if [ "${NOPRICE:-0}" = 1 ]; then
+  cd "$B"
+  for k in heli overland heli_nri overland_nri; do
+    python3 "$G/make_poster.py" $k
+    case $k in heli) N=Kailash-Manasa-Sarovar-Yatra-2027-Helicopter-Batches;; overland) N=Kailash-Manasa-Sarovar-Yatra-2027-Overland-Batches;;
+      heli_nri) N=Kailash-Manasa-Sarovar-Yatra-2027-Helicopter-NRI-Batches;; overland_nri) N=Kailash-Manasa-Sarovar-Yatra-2027-Overland-NRI-Batches;; esac
+    node "$ENG/rposter.js" "poster_$k.html" "$OD/$N-Poster.png" "$OD/$N-Poster.pdf"
+    python3 -c "from PIL import Image;Image.open('$OD/$N-Poster.png').convert('RGB').save('$OD/$N-Poster.jpg',quality=90)"; rm "$OD/$N-Poster.png"
+  done
+fi

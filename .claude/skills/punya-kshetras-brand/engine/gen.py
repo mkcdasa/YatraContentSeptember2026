@@ -162,6 +162,15 @@ def flights_card(pk):
     if not pk["flights"]: return ""
     li="".join(f"<li>{E(x)}</li>" for x in pk["flights"])
     return f'<div class="card" style="margin-top:4mm;padding:4mm"><h3 class="sub" style="margin-bottom:1.5mm">{E(pk["flights_title"])}</h3><ul class="tick" style="font-size:8.4pt">{li}</ul></div>'
+NOPRICE=os.environ.get("NOPRICE")=="1"
+def pricecard(pk):
+    if NOPRICE:
+        return f'''<div class="mont" style="font-size:8pt;letter-spacing:.6mm;color:var(--gold2);font-weight:700">DATES &amp; BOOKING</div>
+<div style="font-family:'Playfair Display';font-size:14pt;margin:1mm 0">{E(pk["dates_long"])}</div>
+<div style="font-family:Montserrat;font-weight:800;font-size:18pt;color:var(--gold2);line-height:1.1">Limited Seats</div><div style="font-size:8.4pt">{f'<b style="color:var(--gold2)">Registrations close {E(pk["reg_close"])}.</b><br>' if pk.get("reg_close") else ""}Call <b style="color:var(--gold2)">{CONTACT["phone"]}</b> for package details and booking.</div></div>'''
+    return f'''<div class="mont" style="font-size:8pt;letter-spacing:.6mm;color:var(--gold2);font-weight:700">PACKAGE PRICE &amp; DATES</div>
+<div style="font-family:'Playfair Display';font-size:14pt;margin:1mm 0">{E(pk["dates_long"])}</div>
+<div style="font-family:Montserrat;font-weight:800;font-size:20pt;color:var(--gold2);line-height:1.1">{E(pk["price"])} <span style="font-size:10pt">{E(pk["gst_note"])}</span></div><div style="font-size:8.4pt">{E(pk["price_note"])}<br>{f'<b style="color:var(--gold2)">Registrations close {E(pk["reg_close"])}.</b> ' if pk.get("reg_close") else ""}{E(pk["seats_note"])}<br>Call <b style="color:var(--gold2)">{CONTACT["phone"]}</b> to book.</div></div>'''
 def incl(pk,rows,n,T):
     meals=[r for r in rows if r[3] in ("Breakfast","Lunch","Dinner")]
     rowsh=[f'<tr><td class="t">Day {r[0]}</td><td><span class="tag {r[3]}">{r[3]}</span></td><td style="white-space:nowrap">{r[1]}–{r[2]}</td><td>{E(r[4])}</td></tr>' for r in meals]
@@ -174,9 +183,7 @@ def incl(pk,rows,n,T):
 <div class="card"><h3 class="sub">Package includes</h3><ul class="tick" style="font-size:{"7.9pt" if len(pk["incl"])>9 or len(pk["flights"])>2 else "8.6pt"}">{"".join(f"<li>{E(x)}</li>" for x in pk["incl"])}</ul></div>
 <div><div class="card"><h3 class="sub">Not included</h3><ul class="tick cross" style="font-size:{"7.9pt" if len(pk["flights"])>2 else "8.6pt"}">{"".join(f"<li>{E(x)}</li>" for x in pk["excl"])}</ul></div>
 <div class="card" style="margin-top:4mm;background:linear-gradient(135deg,var(--plum3),var(--plum2));color:#fff;text-align:center">
-<div class="mont" style="font-size:8pt;letter-spacing:.6mm;color:var(--gold2);font-weight:700">PACKAGE PRICE &amp; DATES</div>
-<div style="font-family:'Playfair Display';font-size:14pt;margin:1mm 0">{E(pk["dates_long"])}</div>
-<div style="font-family:Montserrat;font-weight:800;font-size:20pt;color:var(--gold2);line-height:1.1">{E(pk["price"])} <span style="font-size:10pt">{E(pk["gst_note"])}</span></div><div style="font-size:8.4pt">{E(pk["price_note"])}<br>{f'<b style="color:var(--gold2)">Registrations close {E(pk["reg_close"])}.</b> ' if pk.get("reg_close") else ""}{E(pk["seats_note"])}<br>Call <b style="color:var(--gold2)">{CONTACT["phone"]}</b> to book.</div></div>
+{pricecard(pk)}
 {flights_card(pk)}</div></div>
 {"" if len(meals)>12 else f'<h3 class="sub" style="margin-top:4mm">Meal plan · pure vegetarian</h3><table class="tl ml" style="font-size:8pt">{mt}</table>'}
 </div></div>'''
