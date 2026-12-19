@@ -74,7 +74,7 @@ children.push(
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 400 }, children: [t('Detailed itinerary and yatri information', { font: 'Georgia', italics: true, size: 30, color: MUTED })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 100 }, children: [t('17 April – 2 May 2027 · 15 nights / 16 days', { bold: true, size: 30, color: SAFFRON })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 600 }, children: [t(D.yatra.countries.join(' · '), { size: 22 })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 60 }, children: [t(`${D.price.base} per person, including international flights`, { bold: true, size: 32, color: MAROON })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 60 }, children: [t(BHAKTI ? `${D.price.base} per person, including international flights` : `${D.price.base} per person, including UK & Schengen visas`, { bold: true, size: 32, color: MAROON })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 900 }, children: [t('+ 5% GST + 2% TCS (TCS refunded or credited through your income-tax return)', { size: 20, color: MUTED })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 60 }, children: [t(D.yatra.organiser, { size: 20 })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, children: [t(D.yatra.contact, { size: 20, bold: true })] }),
@@ -95,10 +95,10 @@ children.push(h1('1. The yatra at a glance'),
   kv([
     ['Dates', '17 April – 2 May 2027 (15 nights / 16 days)'],
     ['Countries', D.yatra.countries.join(', ')],
-    ['Route', 'London (3 nights) → Eurostar → Paris (2) → Brussels → Amsterdam → Cologne → Black Forest (Titisee) → Zurich → Interlaken → Milan → Venice-Mestre → Rome (by high-speed train) → Pisa → Milan Malpensa.'],
-    BHAKTI ? ['Flights', 'International flights included (into London Heathrow; home from Milan Malpensa)'] : ['Departure cities', 'Hyderabad and Bangalore (flights into London Heathrow; home from Milan Malpensa)'],
+    ['Route', 'London (3 nights) → coach across the Channel → Paris (2) → Brussels → Amsterdam → Cologne → Black Forest (Titisee) → Zurich → Interlaken → Milan → Venice-Mestre → Rome → Pisa → Milan Malpensa. The whole tour is by our private coach.'],
+    BHAKTI ? ['Flights', 'International flights included (into London Heathrow; home from Milan Malpensa)'] : ['Flights', 'Join from anywhere in the world: reach London Heathrow before 18:30 on 17 April 2027; fly home from Milan Malpensa after 11:00 on 2 May 2027. Flights are not included; we can book them for you at the actual fare.'],
     ['Temples', D.temples.join(', ')],
-    ['Yatra amount', `${D.price.base} per person, including international flights, + 5% GST + 2% TCS`],
+    ['Yatra amount', BHAKTI ? `${D.price.base} per person, including international flights, + 5% GST + 2% TCS` : `${D.price.base} per person, including UK & Schengen visas, + 5% GST + 2% TCS (international flights extra)`],
     ['Meals', 'Breakfast, lunch and dinner every day: Satvik prasadam, no onion or garlic. Ekadasi meals on 17 April and 2 May.'],
     ['Organiser', `${D.yatra.organiser}. ${D.yatra.contact}`],
   ]),
@@ -106,7 +106,7 @@ children.push(h1('1. The yatra at a glance'),
 
 // ---------------------------------------------------------------- 2. price
 children.push(h1('2. Yatra amount, inclusions and exclusions'),
-  p([t(`${D.price.base} per person, including international flights`, { bold: true }), t(', plus 5% GST and 2% TCS.')]),
+  p([t(BHAKTI ? `${D.price.base} per person, including international flights` : `${D.price.base} per person, including UK & Schengen visas`, { bold: true }), t(BHAKTI ? ', plus 5% GST and 2% TCS.' : ', plus 5% GST and 2% TCS. International flights are extra.')]),
   table([6000, W - 6000], ['What you pay (per person)', 'Amount'], [
     ['Yatra amount', D.price.base], ['GST 5%', D.price.gst], ['Sub-total', D.price.subtotal],
     ['TCS 2% (refunded or credited through your income-tax return)', D.price.tcs],
@@ -121,7 +121,8 @@ children.push(h1('2. Yatra amount, inclusions and exclusions'),
 const flightRows = [];
 for (const d of [D.days[0], D.days[15]]) for (const r of d.rows) if (r.what.startsWith('Flight') || /EY 82|EY 232|EK 102|EK 524/.test(r.detail)) flightRows.push([dayDate(d), r.time, r.detail]);
 children.push(h1('3. Flights'),
-  p(BHAKTI ? 'International flights are included in the yatra amount (economy, group fares). Flight details are shared at booking.' : 'Shortlisted 2027 schedules. Flight numbers and times may change before ticketing. Times are local.'),
+  p(BHAKTI ? 'International flights are included in the yatra amount (economy, group fares). Flight details are shared at booking.' : 'International flights are not included, so you can join from anywhere in the world. Arrive at London Heathrow before 18:30 on Saturday 17 April 2027, and book your return from Milan Malpensa for after 11:00 on Sunday 2 May 2027.'),
+  ...(BHAKTI ? [] : [p('Need help with flights? We book them at the actual fare on the day you ask. Onward and return together were about ₹80,000 as of November 2026, but fares change every day, so the price is whatever the airline charges on your booking day. The suggested group flights below fit the timings; flight numbers and times may change. Times are local.')]),
   table([2000, 1500, W - 3500], ['Date', 'Time', 'Flight'], flightRows),
 );
 
@@ -137,7 +138,7 @@ children.push(h1('4. Day-by-day summary'),
   bullet(`09:00 coach leaves the hotel; sightseeing and temple darshan with narration in ${BHAKTI ? 'Hindi and English' : 'Telugu, Hindi and English'}`),
   bullet('Lunch at an Indian restaurant or a temple near the sightseeing'),
   bullet('Evening arati at a temple where possible; dinner at the hotel; next-day briefing'),
-  p('Exceptions: Day 4 starts at 05:00 for the 08:00 Eurostar (packed breakfast), Day 14 at 05:00 for the train to Rome, Day 15 at 07:00, and Day 16 at 04:00 for the drive from Pisa to Malpensa.'),
+  p('Exceptions: Day 4 starts at 05:00 for the coach to the Channel crossing (packed breakfast), Day 14 at 05:00 for the coach to Rome, Day 15 at 07:00, and Day 16 at 04:00 for the drive from Pisa to Malpensa.'),
   brk(),
 );
 

@@ -3,9 +3,9 @@
   "title": "London Europe Yatra",
   "subtitle": "with Hare Krishna Devotees — 8 countries",
   "dates": "17 April – 2 May 2027 (15 nights / 16 days)",
-  "organiser": "Bhakti Yatra by Hare Krishna Movement Indore · ISKCON Vijay Nagar, Indore, Madhya Pradesh",
-  "contact": "+91 72248 64316 · +91 92570 45200 · Facebook · Instagram · YouTube: Bhaktiyatra",
-  "price": "₹5,49,000 per person (including international flights) + 5% GST + 2% TCS (TCS refunded/credited through your income-tax return)",
+  "organiser": "Hare Krishna Golden Temple, Banjara Hills, Hyderabad (Punya Kshetras)",
+  "contact": "+91 95053 88886 · www.punyakshetras.com · www.hkmhyderabad.org",
+  "price": "₹4,60,000 per person (including UK and Schengen visas; international flights extra) + 5% GST + 2% TCS (TCS refunded/credited through your income-tax return)",
   "countries": [
    "United Kingdom",
    "France",
@@ -18,74 +18,144 @@
   ]
  },
  "price": {
-  "base": "₹5,49,000",
-  "gst": "₹27,450",
-  "subtotal": "₹5,76,450",
-  "tcs": "₹11,529",
-  "total": "₹5,87,979"
+  "base": "₹4,60,000",
+  "gst": "₹23,000",
+  "subtotal": "₹4,83,000",
+  "tcs": "₹9,660",
+  "total": "₹4,92,660"
  },
  "days": [
   {
    "day": 1,
    "date": "2027-04-17",
    "dow": "Sat",
-   "title": "Fly to London Heathrow · Kamada Ekadasi",
+   "title": "Hyderabad & Bangalore → London Heathrow · Kamada Ekadasi",
    "overnight": "London (Wembley)",
    "tz": "BST",
-   "summary": "International flight to London Heathrow (included), arriving in the afternoon or evening. Kamada Ekadasi: fruit meals on board. Welcome kirtan and dinner at an Indian restaurant in Wembley.",
+   "summary": "Bangalore group flies Etihad via Abu Dhabi (dep 04:35, arrive Heathrow 12:45); Hyderabad group flies Emirates via Dubai (dep 10:15, arrive 18:40). Kamada Ekadasi: fruit meals on board. Welcome kirtan and dinner at an Indian restaurant in Wembley.",
    "short": "Fly to London",
-   "coach_km": 25,
+   "coach_km": 76,
    "walk_km": 0,
    "rows": [
     {
-     "time": "As per flight",
+     "time": "01:35–04:00",
      "what": "Reporting",
-     "where": "Departure airport in India",
-     "link": "",
-     "meal": false,
-     "move": false,
+     "where": "Kempegowda International Airport (BLR), T2",
+     "link": "https://www.google.com/maps/search/?api=1&query=Kempegowda+International+Airport+Terminal+2+Bengaluru",
+     "detail": "BANGALORE GROUP: report at Kempegowda T2 (3 h before). Tour manager hands over tickets, insurance, kit (cap, bag, ID card, name badge). Group check-in on Etihad; confirm bags are checked through to London. Today is Kamada Ekadasi: fruit meals (FPML) pre-ordered on both flights.",
      "note": "",
-     "detail": "Report 3 hours before the flight. Group check-in; the tour manager hands over the kit (cap, bag, ID card, name badge). Today is Kamada Ekadasi: fruit meals are pre-ordered on the flight."
+     "meal": false,
+     "move": false
     },
     {
-     "time": "Sat 17 April",
-     "what": "Flight",
-     "where": "International flight to London Heathrow (included)",
-     "link": "https://www.google.com/maps/search/?api=1&query=Heathrow+Airport+London",
+     "time": "04:35–12:45",
+     "what": "Flight · 8000 km",
+     "where": "Kempegowda International Airport (BLR), T2 → Heathrow Terminal 4",
+     "link": "https://www.google.com/maps/search/?api=1&query=Heathrow+Terminal+4",
+     "detail": "BANGALORE GROUP: Etihad EY 233 Bengaluru 04:35 → Abu Dhabi 07:00; 1 h 10 m layover; EY 63 Abu Dhabi 08:10 → Heathrow 12:45. Ekadasi: fruit meals on board; carry dry fruits, nuts, makhana.",
+     "note": "Suggested flight; booked on request at the actual fare.",
      "meal": false,
-     "move": true,
-     "note": "",
-     "detail": "Economy group fare; flight details are shared at booking. Arrive at Heathrow in the afternoon or evening. Ekadasi: fruit meals on board; carry dry fruits and nuts."
+     "move": true
     },
     {
-     "time": "On arrival",
+     "time": "07:15–09:30",
+     "what": "Reporting",
+     "where": "Rajiv Gandhi International Airport (HYD)",
+     "link": "https://www.google.com/maps/search/?api=1&query=Rajiv+Gandhi+International+Airport+Hyderabad",
+     "detail": "HYDERABAD GROUP: report at RGIA departures (3 h before). Tour manager hands over tickets, insurance and kit. Group check-in on Emirates; bag drop. Ekadasi fruit meals pre-ordered.",
+     "note": "",
+     "meal": false,
+     "move": false
+    },
+    {
+     "time": "10:15–18:40",
+     "what": "Flight · 7700 km",
+     "where": "Rajiv Gandhi International Airport (HYD) → Heathrow Terminal 3",
+     "link": "https://www.google.com/maps/search/?api=1&query=Heathrow+Terminal+3",
+     "detail": "HYDERABAD GROUP: Emirates EK 527 Hyderabad 10:15 → Dubai 12:25; 1 h 50 m layover; EK 3 Dubai 14:15 → Heathrow T3 18:40. Ekadasi: fruit meals on board.",
+     "note": "Suggested flight; booked on request at the actual fare.",
+     "meal": false,
+     "move": true
+    },
+    {
+     "time": "12:45–14:00",
      "what": "Arrival",
-     "where": "London Heathrow",
-     "link": "https://www.google.com/maps/search/?api=1&query=Heathrow+Airport+London",
-     "meal": false,
-     "move": false,
+     "where": "Heathrow Terminal 4",
+     "link": "https://www.google.com/maps/search/?api=1&query=Heathrow+Terminal+4",
+     "detail": "BANGALORE GROUP: UK Border (eVisa linked to passport), baggage claim, meet the tour manager at the T4 coach park. Headcount.",
      "note": "",
-     "detail": "UK Border (eVisa linked to the passport), baggage claim, meet the tour manager. Headcount."
+     "meal": false,
+     "move": false
     },
     {
-     "time": "After arrival",
+     "time": "14:00–14:45",
      "what": "Coach · 25 km",
-     "where": "London Heathrow → Hotel, Wembley area (TBC)",
-     "link": "https://www.google.com/maps/dir/?api=1&origin=Heathrow+Airport+London&destination=Wembley%2C+London&travelmode=driving",
-     "meal": false,
-     "move": true,
+     "where": "Heathrow Terminal 4 → Hotel, Wembley area (TBC)",
+     "link": "https://www.google.com/maps/dir/?api=1&origin=Heathrow+Terminal+4&destination=Wembley%2C+London&travelmode=driving",
+     "detail": "Coach run 1: Bangalore group to the hotel. Welcome talk, group rules, WhatsApp group, SIM/eSIM help.",
      "note": "",
-     "detail": "Coach to the hotel. Welcome talk, group rules, WhatsApp group, SIM/eSIM help. Check-in and rest."
+     "meal": false,
+     "move": true
     },
     {
-     "time": "Evening",
-     "what": "Dinner",
+     "time": "14:45–17:30",
+     "what": "Hotel check-in",
      "where": "Hotel, Wembley area (TBC)",
      "link": "https://www.google.com/maps/search/?api=1&query=Wembley%2C+London",
-     "meal": true,
-     "move": false,
+     "detail": "Bangalore group: early check-in (requested in advance) and rest after the overnight flight.",
      "note": "",
-     "detail": "Hotel / Indian caterer – Ekadasi (grain-free) menu: fruit, potato, sabudana, paneer, nuts, milk."
+     "meal": false,
+     "move": false
+    },
+    {
+     "time": "17:45–18:30",
+     "what": "Coach · 25 km",
+     "where": "Hotel, Wembley area (TBC) → Heathrow Terminal 3",
+     "link": "https://www.google.com/maps/dir/?api=1&origin=Wembley%2C+London&destination=Heathrow+Terminal+3&travelmode=driving",
+     "detail": "Coach run 2 (empty) to Heathrow T3 for the Hyderabad group.",
+     "note": "",
+     "meal": false,
+     "move": true
+    },
+    {
+     "time": "18:40–20:00",
+     "what": "Arrival",
+     "where": "Heathrow Terminal 3",
+     "link": "https://www.google.com/maps/search/?api=1&query=Heathrow+Terminal+3",
+     "detail": "HYDERABAD GROUP: UK Border, baggage claim, meet the coach at the T3 coach park. Headcount.",
+     "note": "",
+     "meal": false,
+     "move": false
+    },
+    {
+     "time": "20:00–20:45",
+     "what": "Coach · 25 km",
+     "where": "Heathrow Terminal 3 → Indian vegetarian restaurant, Wembley (TBC)",
+     "link": "https://www.google.com/maps/dir/?api=1&origin=Heathrow+Terminal+3&destination=Indian+vegetarian+restaurant+Wembley+London&travelmode=driving",
+     "detail": "Coach run 2: Hyderabad group to the Indian restaurant in Wembley; the Bangalore group walks over from the hotel.",
+     "note": "",
+     "meal": false,
+     "move": true
+    },
+    {
+     "time": "20:45–21:45",
+     "what": "Dinner",
+     "where": "Indian vegetarian restaurant, Wembley (TBC)",
+     "link": "https://www.google.com/maps/search/?api=1&query=Indian+vegetarian+restaurant+Wembley+London",
+     "detail": "Indian vegetarian restaurant, Wembley – Ekadasi (grain-free) menu pre-ordered. Both groups. No grains, beans, onion or garlic: fruit, potato, sabudana, paneer, nuts, milk.",
+     "note": "",
+     "meal": true,
+     "move": false
+    },
+    {
+     "time": "21:45–22:00",
+     "what": "Coach · 1 km",
+     "where": "Indian vegetarian restaurant, Wembley (TBC) → Hotel, Wembley area (TBC)",
+     "link": "https://www.google.com/maps/dir/?api=1&origin=Indian+vegetarian+restaurant+Wembley+London&destination=Wembley%2C+London&travelmode=driving",
+     "detail": "Short coach hop to the hotel with the Hyderabad group's luggage; Hyderabad group check-in.",
+     "note": "",
+     "meal": false,
+     "move": true
     },
     {
      "time": "22:00–22:30",
@@ -101,7 +171,7 @@
    "meals": {
     "Breakfast": "On the flight",
     "Lunch": "On the flight",
-    "Dinner": "Evening · Hotel, Wembley · Ekadasi (grain-free) menu"
+    "Dinner": "20:45 · Indian vegetarian restaurant, Wembley (TBC) · Indian vegetarian restaurant, Wembley – Ekadasi (grain-free) menu pre-ordered"
    }
   },
   {
@@ -141,7 +211,7 @@
      "what": "Coach · 12 km",
      "where": "Hotel, Wembley area (TBC) → Madame Tussauds London",
      "link": "https://www.google.com/maps/dir/?api=1&origin=Wembley%2C+London&destination=Madame+Tussauds+London%2C+Marylebone+Road&travelmode=driving",
-     "detail": "Coach via A40/Marylebone Road. Set-down at the attraction; the coach then parks in a booked bay. Order agreed with Vina World on 16 Nov: Tussauds first, then Soho and the British Museum, then Watford in the evening.",
+     "detail": "Coach via A40/Marylebone Road. Set-down at the attraction; the coach then parks in a booked bay.",
      "note": "",
      "meal": false,
      "move": true
@@ -191,7 +261,7 @@
      "what": "Lunch",
      "where": "Radha-Krishna Temple, ISKCON Soho (10 Soho Street)",
      "link": "https://www.google.com/maps/search/?api=1&query=Radha+Krishna+Temple+ISKCON%2C+10+Soho+Street%2C+London",
-     "detail": "ISKCON Soho / Govinda's – prasadam lunch (group booking). Lunch at the temple, as agreed on 16 Nov.",
+     "detail": "ISKCON Soho / Govinda's – prasadam lunch (group booking).",
      "note": "",
      "meal": true,
      "move": false
@@ -212,7 +282,7 @@
      "where": "British Museum",
      "link": "https://www.google.com/maps/search/?api=1&query=British+Museum%2C+Great+Russell+Street%2C+London",
      "detail": "INSIDE VISIT – British Museum (about 2 h, free entry): Rosetta Stone, Egyptian mummies, the Parthenon sculptures, and the South Asia gallery with Amaravati stupa carvings and bronze Natarajas.",
-     "note": "New on 16 Nov. Group visits must be booked (free; groups of 10+ book a slot). Vina World to confirm the slot and whether it fits Day 2 within the 12-hour driver limit.",
+     "note": "Group visits must be booked (free; groups of 10+ book a slot).",
      "meal": false,
      "move": false
     },
@@ -361,7 +431,7 @@
      "where": "Buckingham Palace – Changing of the Guard",
      "link": "https://www.google.com/maps/search/?api=1&query=Victoria+Memorial%2C+Buckingham+Palace%2C+London",
      "detail": "PHOTO STOP – Buckingham Palace and the Changing of the Guard (King's Guard), 11:00–11:45: Foot Guards in red tunics and bearskins, the band, the handover of the keys. Best spots: Victoria Memorial steps or the palace railings.",
-     "note": "King's Guard changes Mon/Wed/Fri at 11:00. Free. Cancelled in very wet weather: check householddivision.org.uk the evening before. The King's Gallery was dropped on 16 Nov.",
+     "note": "King's Guard changes Mon/Wed/Fri at 11:00. Free. Cancelled in very wet weather: check householddivision.org.uk the evening before.",
      "meal": false,
      "move": false
     },
@@ -420,7 +490,7 @@
      "what": "Walk · 1.2 km",
      "where": "Tower of London – Crown Jewels (Kohinoor) → Tower Bridge",
      "link": "https://www.google.com/maps/dir/?api=1&origin=Tower+of+London&destination=Tower+Bridge%2C+London&travelmode=walking",
-     "detail": "PHOTO STOP – walk onto Tower Bridge and back: photos, HMS Belfast, the Shard. The Thames cruise was dropped on 16 Nov to save time.",
+     "detail": "PHOTO STOP – walk onto Tower Bridge and back: photos, HMS Belfast, the Shard.",
      "note": "",
      "meal": false,
      "move": true
@@ -450,7 +520,7 @@
      "what": "Photo stop",
      "where": "Trafalgar Square",
      "link": "https://www.google.com/maps/search/?api=1&query=Trafalgar+Square%2C+London",
-     "detail": "PHOTO STOP – Trafalgar Square (new on 16 Nov): Nelson's Column, the lions, the National Gallery front and the fountains.",
+     "detail": "PHOTO STOP – Trafalgar Square: Nelson's Column, the lions, the National Gallery front and the fountains.",
      "note": "",
      "meal": false,
      "move": false
@@ -471,7 +541,7 @@
      "where": "London Eye",
      "link": "https://www.google.com/maps/search/?api=1&query=London+Eye%2C+London",
      "detail": "INSIDE VISIT – London Eye: 30-minute rotation in evening light (timed group slot 18:00): Parliament, Buckingham Palace, St Paul's, the Shard. Step-free.",
-     "note": "Timed-slot tickets agreed with Vina World. Group rate 10+.",
+     "note": "Group rate 10+.",
      "meal": false,
      "move": false
     },
@@ -540,7 +610,7 @@
      "what": "Packing",
      "where": "Hotel, Wembley area (TBC)",
      "link": "https://www.google.com/maps/search/?api=1&query=Wembley%2C+London",
-     "detail": "Pack tonight: luggage in the lobby at 05:00. Tomorrow is a 05:30 start for the 08:00 Eurostar. Passports in hand luggage: UK exit and French entry happen at St Pancras.",
+     "detail": "Pack tonight: luggage in the lobby at 05:00 for the 05:30 coach to the Channel crossing. Passports in hand luggage: UK exit and French entry happen at the port.",
      "note": "",
      "meal": false,
      "move": false
@@ -556,12 +626,12 @@
    "day": 4,
    "date": "2027-04-20",
    "dow": "Tue",
-   "title": "Eurostar to Paris · Paris orientation · Notre-Dame · Seine cruise · ISKCON Paris · Balarama Rasayatra",
+   "title": "Coach to Paris across the Channel · Paris orientation · Arc de Triomphe · Notre-Dame · Balarama Rasayatra",
    "overnight": "Paris",
    "tz": "BST→CEST",
-   "summary": "The 08:00 Eurostar under the English Channel to Paris (packed breakfast). Paris orientation: the Arc de Triomphe, the Champs-Élysées, Notre-Dame and the Île de la Cité; a Seine cruise; evening arati and dinner at ISKCON Paris. Balarama Rasayatra.",
-   "short": "Eurostar → Paris · Notre-Dame · Seine · ISKCON Paris",
-   "coach_km": 79,
+   "summary": "An early coach from London to the Channel, across to France with our coach on board, and on to Paris for an Indian lunch. Paris orientation: the Arc de Triomphe, the Champs-Élysées, Notre-Dame and the Île de la Cité. Balarama Rasayatra.",
+   "short": "Coach to Paris · Arc de Triomphe · Notre-Dame",
+   "coach_km": 443,
    "walk_km": 0,
    "rows": [
     {
@@ -569,7 +639,7 @@
      "what": "Breakfast",
      "where": "Hotel, Wembley area (TBC)",
      "link": "https://www.google.com/maps/search/?api=1&query=Wembley%2C+London",
-     "detail": "Packed breakfast from the hotel: one fruit, one juice and a bread roll or sandwich (thepla to be added if possible). EXCEPTION to the 08:00–09:00 breakfast: the 08:00 Eurostar needs a 05:30 departure.",
+     "detail": "Packed breakfast from the hotel: one fruit, one juice and a bread roll or sandwich (thepla to be added if possible). EXCEPTION to the 08:00–09:00 breakfast: 05:30 coach departure.",
      "note": "",
      "meal": true,
      "move": false
@@ -585,67 +655,67 @@
      "move": false
     },
     {
-     "time": "05:30–06:15",
-     "what": "Coach · 14 km",
-     "where": "Hotel, Wembley area (TBC) → London St Pancras International (Eurostar)",
-     "link": "https://www.google.com/maps/dir/?api=1&origin=Wembley%2C+London&destination=St+Pancras+International%2C+London&travelmode=driving",
-     "detail": "Coach to St Pancras International (the UK coach's last run). Today is Balarama Rasayatra: kirtan on the train.",
+     "time": "05:30–07:30",
+     "what": "Coach · 130 km",
+     "where": "Hotel, Wembley area (TBC) → Port of Dover – P&O / DFDS ferry",
+     "link": "https://www.google.com/maps/dir/?api=1&origin=Wembley%2C+London&destination=Port+of+Dover+Eastern+Docks&travelmode=driving",
+     "detail": "Coach via M25/M20 to the Port of Dover. Today is Balarama Rasayatra: kirtan and the pastime narrated on the coach.",
      "note": "",
      "meal": false,
      "move": true
     },
     {
-     "time": "06:15–07:30",
+     "time": "07:30–08:30",
      "what": "Border check",
-     "where": "London St Pancras International (Eurostar)",
-     "link": "https://www.google.com/maps/search/?api=1&query=St+Pancras+International%2C+London",
-     "detail": "St Pancras: group check-in, security, UK exit and French entry. First entry into Schengen: the EU Entry/Exit System (EES) takes fingerprints and a face photo. Station trolleys £1 a bag.",
-     "note": "Eurostar asks groups to arrive 90 minutes before departure. Keep passports and visa copies in hand.",
+     "where": "Port of Dover – P&O / DFDS ferry",
+     "link": "https://www.google.com/maps/search/?api=1&query=Port+of+Dover+Eastern+Docks",
+     "detail": "UK exit and French entry at the port. First entry into Schengen: the EU Entry/Exit System (EES) takes fingerprints and a face photo. Coach and passengers are checked together.",
+     "note": "Allow up to 2 h; a later crossing is the fallback.",
      "meal": false,
      "move": false
     },
     {
-     "time": "08:01–11:20",
-     "what": "Train · 492 km",
-     "where": "London St Pancras International (Eurostar) → Paris Gare du Nord (Eurostar)",
-     "link": "https://www.google.com/maps/dir/?api=1&origin=St+Pancras+International%2C+London&destination=Gare+du+Nord%2C+Paris&travelmode=transit",
-     "detail": "Eurostar London St Pancras → Paris Gare du Nord (2 h 16 m; clocks go forward 1 h). 50 km under the English Channel through the Channel Tunnel. Replaces the Dover ferry (agreed 16 Nov).",
-     "note": "Group booking for the 08:01 departure (the '08:00 train'); about £1 a bag for trolleys in London, €1 in Paris.",
-     "meal": false,
-     "move": true
-    },
-    {
-     "time": "11:20–11:35",
-     "what": "Coach · 1 km",
-     "where": "Paris Gare du Nord (Eurostar) → Saravanaa Bhavan Paris (Rue du Faubourg Saint-Denis)",
-     "link": "https://www.google.com/maps/dir/?api=1&origin=Gare+du+Nord%2C+Paris&destination=Saravanaa+Bhavan%2C+170+Rue+du+Faubourg+Saint-Denis%2C+Paris&travelmode=driving",
-     "detail": "The continental coach meets the group at Gare du Nord; luggage loaded. Saravanaa Bhavan is 600 m away.",
+     "time": "08:30–10:45",
+     "what": "Ferry · 42 km",
+     "where": "Port of Dover – P&O / DFDS ferry → Port of Calais",
+     "link": "https://www.google.com/maps/dir/?api=1&origin=Port+of+Dover+Eastern+Docks&destination=Port+of+Calais&travelmode=transit",
+     "detail": "Channel crossing with our coach on board (about 1 h 15–30 m); clocks go forward 1 h. The White Cliffs of Dover.",
      "note": "",
      "meal": false,
      "move": true
     },
     {
-     "time": "11:35–12:30",
+     "time": "10:45–14:15",
+     "what": "Coach · 295 km",
+     "where": "Port of Calais → Saravanaa Bhavan Paris (Rue du Faubourg Saint-Denis)",
+     "link": "https://www.google.com/maps/dir/?api=1&origin=Port+of+Calais&destination=Saravanaa+Bhavan%2C+170+Rue+du+Faubourg+Saint-Denis%2C+Paris&travelmode=driving",
+     "detail": "Coach via A16/A26/A1 to Paris (3 h + 30 min break). Snacks on the coach.",
+     "note": "",
+     "meal": false,
+     "move": true
+    },
+    {
+     "time": "14:15–15:15",
      "what": "Lunch",
      "where": "Saravanaa Bhavan Paris (Rue du Faubourg Saint-Denis)",
      "link": "https://www.google.com/maps/search/?api=1&query=Saravanaa+Bhavan%2C+170+Rue+du+Faubourg+Saint-Denis%2C+Paris",
-     "detail": "Saravanaa Bhavan Paris – early lunch, group booking. South Indian vegetarian meals.",
+     "detail": "Saravanaa Bhavan Paris – group booking. South Indian vegetarian meals.",
      "note": "",
      "meal": true,
      "move": false
     },
     {
-     "time": "12:30–13:00",
+     "time": "15:15–15:45",
      "what": "Coach · 7 km",
      "where": "Saravanaa Bhavan Paris (Rue du Faubourg Saint-Denis) → Arc de Triomphe & Champs-Élysées",
      "link": "https://www.google.com/maps/dir/?api=1&origin=Saravanaa+Bhavan%2C+170+Rue+du+Faubourg+Saint-Denis%2C+Paris&destination=Arc+de+Triomphe%2C+Paris&travelmode=driving",
-     "detail": "PHOTO STOP drive – Paris orientation by coach: Opéra, Place de la Concorde, up the Champs-Élysées.",
+     "detail": "Paris orientation by coach: the Opéra, Place de la Concorde and up the Champs-Élysées.",
      "note": "",
      "meal": false,
      "move": true
     },
     {
-     "time": "13:00–13:40",
+     "time": "15:45–16:15",
      "what": "Photo stop",
      "where": "Arc de Triomphe & Champs-Élysées",
      "link": "https://www.google.com/maps/search/?api=1&query=Arc+de+Triomphe%2C+Paris",
@@ -655,113 +725,73 @@
      "move": false
     },
     {
-     "time": "13:40–14:10",
+     "time": "16:15–16:45",
      "what": "Coach · 6 km",
      "where": "Arc de Triomphe & Champs-Élysées → Notre-Dame Cathedral & Île de la Cité",
      "link": "https://www.google.com/maps/dir/?api=1&origin=Arc+de+Triomphe%2C+Paris&destination=Notre-Dame+de+Paris&travelmode=driving",
-     "detail": "Coach past Place de la Concorde and along the Seine to the Île de la Cité.",
+     "detail": "Along the Seine to the Île de la Cité.",
      "note": "",
      "meal": false,
      "move": true
     },
     {
-     "time": "14:10–15:10",
+     "time": "16:45–17:30",
      "what": "Photo stop",
      "where": "Notre-Dame Cathedral & Île de la Cité",
      "link": "https://www.google.com/maps/search/?api=1&query=Notre-Dame+de+Paris",
-     "detail": "PHOTO STOP – Notre-Dame Cathedral (outside; reopened December 2024) and the Île de la Cité, the historic heart of Paris.",
+     "detail": "PHOTO STOP – Notre-Dame Cathedral (outside) and the Île de la Cité, the historic heart of Paris.",
      "note": "",
      "meal": false,
      "move": false
     },
     {
-     "time": "15:10–15:45",
-     "what": "Coach · 6 km",
-     "where": "Notre-Dame Cathedral & Île de la Cité → Seine River Cruise – Bateaux Parisiens (Port de la Bourdonnais)",
-     "link": "https://www.google.com/maps/dir/?api=1&origin=Notre-Dame+de+Paris&destination=Bateaux+Parisiens%2C+Port+de+la+Bourdonnais%2C+Paris&travelmode=driving",
-     "detail": "Coach Notre-Dame Cathedral & Île de la Cité → Seine River Cruise – Bateaux Parisiens (Port de la Bourdonnais). Bhajans, japa and sthala-purana narration on board.",
+     "time": "17:30–17:50",
+     "what": "Coach · 5 km",
+     "where": "Notre-Dame Cathedral & Île de la Cité → Hotel, Gare du Nord / La Chapelle area (TBC)",
+     "link": "https://www.google.com/maps/dir/?api=1&origin=Notre-Dame+de+Paris&destination=Gare+du+Nord%2C+Paris&travelmode=driving",
+     "detail": "Coach Notre-Dame Cathedral & Île de la Cité → Hotel, Gare du Nord / La Chapelle area (TBC). Bhajans, japa and sthala-purana narration on board.",
      "note": "",
      "meal": false,
      "move": true
     },
     {
-     "time": "16:00–17:15",
-     "what": "Boat cruise",
-     "where": "Seine River Cruise – Bateaux Parisiens (Port de la Bourdonnais)",
-     "link": "https://www.google.com/maps/search/?api=1&query=Bateaux+Parisiens%2C+Port+de+la+Bourdonnais%2C+Paris",
-     "detail": "INSIDE VISIT – Seine river cruise (about 1 h 15 m) past Notre-Dame, the Louvre, the Musée d'Orsay and the Eiffel Tower.",
-     "note": "Daytime cruise so the group can reach ISKCON Paris for the evening arati and dinner.",
-     "meal": false,
-     "move": false
-    },
-    {
-     "time": "17:15–18:15",
-     "what": "Coach · 25 km",
-     "where": "Seine River Cruise – Bateaux Parisiens (Port de la Bourdonnais) → ISKCON Paris temple (Sevran)",
-     "link": "https://www.google.com/maps/dir/?api=1&origin=Bateaux+Parisiens%2C+Port+de+la+Bourdonnais%2C+Paris&destination=ISKCON+Paris%2C+230+Avenue+de+la+Division+Leclerc%2C+Sevran&travelmode=driving",
-     "detail": "Coach to Sevran in the north-east suburbs (evening traffic).",
-     "note": "",
-     "meal": false,
-     "move": true
-    },
-    {
-     "time": "18:15–19:30",
-     "what": "Temple darshan",
-     "where": "ISKCON Paris temple (Sevran)",
-     "link": "https://www.google.com/maps/search/?api=1&query=ISKCON+Paris%2C+230+Avenue+de+la+Division+Leclerc%2C+Sevran",
-     "detail": "INSIDE VISIT – ISKCON Paris: darshan, evening arati and kirtan; talk on Srila Prabhupada's visits to Paris.",
-     "note": "",
-     "meal": false,
-     "move": false
-    },
-    {
-     "time": "19:30–20:15",
-     "what": "Dinner",
-     "where": "ISKCON Paris temple (Sevran)",
-     "link": "https://www.google.com/maps/search/?api=1&query=ISKCON+Paris%2C+230+Avenue+de+la+Division+Leclerc%2C+Sevran",
-     "detail": "ISKCON Paris temple – prasadam dinner (pre-arranged; donation).",
-     "note": "",
-     "meal": true,
-     "move": false
-    },
-    {
-     "time": "20:15–20:55",
-     "what": "Coach · 20 km",
-     "where": "ISKCON Paris temple (Sevran) → Hotel, Gare du Nord / La Chapelle area (TBC)",
-     "link": "https://www.google.com/maps/dir/?api=1&origin=ISKCON+Paris%2C+230+Avenue+de+la+Division+Leclerc%2C+Sevran&destination=Gare+du+Nord%2C+Paris&travelmode=driving",
-     "detail": "Coach ISKCON Paris temple (Sevran) → Hotel, Gare du Nord / La Chapelle area (TBC). Bhajans, japa and sthala-purana narration on board.",
-     "note": "Driving hours to be checked by Vina World (the revised plan flags this).",
-     "meal": false,
-     "move": true
-    },
-    {
-     "time": "20:55–21:20",
+     "time": "17:50–18:15",
      "what": "Hotel check-in",
      "where": "Hotel, Gare du Nord / La Chapelle area (TBC)",
      "link": "https://www.google.com/maps/search/?api=1&query=Gare+du+Nord%2C+Paris",
-     "detail": "Check-in and rest. Long day: 05:00–21:20.",
+     "detail": "Check-in and rest.",
      "note": "",
      "meal": false,
+     "move": false
+    },
+    {
+     "time": "19:00–20:00",
+     "what": "Dinner",
+     "where": "Hotel, Gare du Nord / La Chapelle area (TBC)",
+     "link": "https://www.google.com/maps/search/?api=1&query=Gare+du+Nord%2C+Paris",
+     "detail": "Indian restaurant near the hotel – group booking (TBC); Satvik menu, no onion or garlic.",
+     "note": "",
+     "meal": true,
      "move": false
     }
    ],
    "meals": {
     "Breakfast": "05:00 · Hotel, Wembley area (TBC) · Packed breakfast from the hotel: one fruit, one juice and a bread roll or sandwich (thepla to be added if possible)",
-    "Lunch": "11:35 · Saravanaa Bhavan Paris (Rue du Faubourg Saint-Denis) · Saravanaa Bhavan Paris – early lunch, group booking",
-    "Dinner": "19:30 · ISKCON Paris temple (Sevran) · ISKCON Paris temple – prasadam dinner (pre-arranged; donation)"
+    "Lunch": "14:15 · Saravanaa Bhavan Paris (Rue du Faubourg Saint-Denis) · Saravanaa Bhavan Paris – group booking",
+    "Dinner": "19:00 · Hotel, Gare du Nord / La Chapelle area (TBC) · Indian restaurant near the hotel – group booking (TBC); Satvik menu, no onion or garlic"
    }
   },
   {
    "day": 5,
    "date": "2027-04-21",
    "dow": "Wed",
-   "title": "Paris: Louvre (Mona Lisa) · Eiffel Tower 2nd floor · Trocadéro",
+   "title": "Paris: Louvre (Mona Lisa) · Eiffel Tower 2nd floor · Trocadéro · Seine cruise · ISKCON Paris",
    "overnight": "Paris",
    "tz": "CEST",
-   "summary": "A guided morning at the Louvre (Mona Lisa, Venus de Milo, Winged Victory), then the Eiffel Tower to the 2nd floor and the classic photo from the Trocadéro.",
-   "short": "Paris: Louvre · Eiffel Tower · Trocadéro",
-   "coach_km": 24,
-   "walk_km": 0.8,
+   "summary": "A guided morning at the Louvre (Mona Lisa, Venus de Milo, Winged Victory), the Eiffel Tower to the 2nd floor, the classic photo from the Trocadéro, a Seine cruise, and evening arati and dinner at ISKCON Paris.",
+   "short": "Paris: Louvre · Eiffel Tower · Seine · ISKCON Paris",
+   "coach_km": 61,
+   "walk_km": 1.8,
    "rows": [
     {
      "time": "07:30–08:00",
@@ -834,7 +864,7 @@
      "move": true
     },
     {
-     "time": "14:30–17:00",
+     "time": "14:30–16:45",
      "what": "Sightseeing",
      "where": "Eiffel Tower (2nd floor)",
      "link": "https://www.google.com/maps/search/?api=1&query=Eiffel+Tower%2C+Paris",
@@ -844,7 +874,7 @@
      "move": false
     },
     {
-     "time": "17:00–17:15",
+     "time": "16:45–17:00",
      "what": "Walk · 0.8 km",
      "where": "Eiffel Tower (2nd floor) → Trocadéro – Eiffel Tower viewpoint",
      "link": "https://www.google.com/maps/dir/?api=1&origin=Eiffel+Tower%2C+Paris&destination=Trocad%C3%A9ro%2C+Paris&travelmode=walking",
@@ -854,7 +884,7 @@
      "move": true
     },
     {
-     "time": "17:15–17:45",
+     "time": "17:00–17:30",
      "what": "Photo stop",
      "where": "Trocadéro – Eiffel Tower viewpoint",
      "link": "https://www.google.com/maps/search/?api=1&query=Trocad%C3%A9ro%2C+Paris",
@@ -864,30 +894,70 @@
      "move": false
     },
     {
-     "time": "17:45–18:25",
-     "what": "Coach · 8 km",
-     "where": "Trocadéro – Eiffel Tower viewpoint → Hotel, Gare du Nord / La Chapelle area (TBC)",
-     "link": "https://www.google.com/maps/dir/?api=1&origin=Trocad%C3%A9ro%2C+Paris&destination=Gare+du+Nord%2C+Paris&travelmode=driving",
-     "detail": "Coach Trocadéro – Eiffel Tower viewpoint → Hotel, Gare du Nord / La Chapelle area (TBC). Bhajans, japa and sthala-purana narration on board.",
+     "time": "17:30–17:45",
+     "what": "Walk · 1 km",
+     "where": "Trocadéro – Eiffel Tower viewpoint → Seine River Cruise – Bateaux Parisiens (Port de la Bourdonnais)",
+     "link": "https://www.google.com/maps/dir/?api=1&origin=Trocad%C3%A9ro%2C+Paris&destination=Bateaux+Parisiens%2C+Port+de+la+Bourdonnais%2C+Paris&travelmode=walking",
+     "detail": "Back over the bridge to Port de la Bourdonnais.",
      "note": "",
      "meal": false,
      "move": true
     },
     {
-     "time": "19:15–20:15",
+     "time": "17:45–18:45",
+     "what": "Boat cruise",
+     "where": "Seine River Cruise – Bateaux Parisiens (Port de la Bourdonnais)",
+     "link": "https://www.google.com/maps/search/?api=1&query=Bateaux+Parisiens%2C+Port+de+la+Bourdonnais%2C+Paris",
+     "detail": "INSIDE VISIT – Seine river cruise (1 h) past Notre-Dame, the Louvre, the Musée d'Orsay and the Eiffel Tower.",
+     "note": "",
+     "meal": false,
+     "move": false
+    },
+    {
+     "time": "18:45–19:45",
+     "what": "Coach · 25 km",
+     "where": "Seine River Cruise – Bateaux Parisiens (Port de la Bourdonnais) → ISKCON Paris temple (Sevran)",
+     "link": "https://www.google.com/maps/dir/?api=1&origin=Bateaux+Parisiens%2C+Port+de+la+Bourdonnais%2C+Paris&destination=ISKCON+Paris%2C+230+Avenue+de+la+Division+Leclerc%2C+Sevran&travelmode=driving",
+     "detail": "Coach to Sevran in the north-east suburbs (evening traffic).",
+     "note": "",
+     "meal": false,
+     "move": true
+    },
+    {
+     "time": "19:45–20:30",
      "what": "Dinner",
-     "where": "Hotel, Gare du Nord / La Chapelle area (TBC)",
-     "link": "https://www.google.com/maps/search/?api=1&query=Gare+du+Nord%2C+Paris",
-     "detail": "Indian restaurant near the hotel – group booking (TBC); Satvik menu, no onion or garlic.",
+     "where": "ISKCON Paris temple (Sevran)",
+     "link": "https://www.google.com/maps/search/?api=1&query=ISKCON+Paris%2C+230+Avenue+de+la+Division+Leclerc%2C+Sevran",
+     "detail": "ISKCON Paris temple – prasadam dinner (pre-arranged; donation).",
      "note": "",
      "meal": true,
      "move": false
+    },
+    {
+     "time": "20:30–21:00",
+     "what": "Temple darshan",
+     "where": "ISKCON Paris temple (Sevran)",
+     "link": "https://www.google.com/maps/search/?api=1&query=ISKCON+Paris%2C+230+Avenue+de+la+Division+Leclerc%2C+Sevran",
+     "detail": "INSIDE VISIT – ISKCON Paris: darshan, evening arati and kirtan; talk on Srila Prabhupada's visits to Paris.",
+     "note": "",
+     "meal": false,
+     "move": false
+    },
+    {
+     "time": "21:00–21:35",
+     "what": "Coach · 20 km",
+     "where": "ISKCON Paris temple (Sevran) → Hotel, Gare du Nord / La Chapelle area (TBC)",
+     "link": "https://www.google.com/maps/dir/?api=1&origin=ISKCON+Paris%2C+230+Avenue+de+la+Division+Leclerc%2C+Sevran&destination=Gare+du+Nord%2C+Paris&travelmode=driving",
+     "detail": "Coach ISKCON Paris temple (Sevran) → Hotel, Gare du Nord / La Chapelle area (TBC). Bhajans, japa and sthala-purana narration on board.",
+     "note": "",
+     "meal": false,
+     "move": true
     }
    ],
    "meals": {
     "Breakfast": "08:00 · Hotel, Gare du Nord / La Chapelle area (TBC) · Hotel – complimentary buffet (08:00–09:00)",
     "Lunch": "12:50 · Krishna Bhavan, Rue Cail (South Indian vegetarian) · Krishna Bhavan, Rue Cail – group booking",
-    "Dinner": "19:15 · Hotel, Gare du Nord / La Chapelle area (TBC) · Indian restaurant near the hotel – group booking (TBC); Satvik menu, no onion or garlic"
+    "Dinner": "19:45 · ISKCON Paris temple (Sevran) · ISKCON Paris temple – prasadam dinner (pre-arranged; donation)"
    }
   },
   {
@@ -1157,7 +1227,7 @@
      "where": "Amsterdam canal cruise (Centraal Station piers)",
      "link": "https://www.google.com/maps/search/?api=1&query=Canal+cruise+Amsterdam+Centraal",
      "detail": "INSIDE VISIT – Amsterdam canal cruise, 75 min, covered glass boat: the UNESCO canal ring, the Skinny Bridge, houseboats, the canals lit up at night.",
-     "note": "If the group reaches Amsterdam late, the canal cruise is the item to drop (agreed 16 Nov).",
+     "note": "",
      "meal": false,
      "move": false
     },
@@ -1286,7 +1356,7 @@
      "where": "Cologne Cathedral & Hohenzollern Bridge",
      "link": "https://www.google.com/maps/search/?api=1&query=Cologne+Cathedral",
      "detail": "PHOTO STOP – Cologne Cathedral (UNESCO): the Gothic twin spires, the square and the Hohenzollern Bridge.",
-     "note": "If the group runs late, the cathedral moves to tomorrow morning (agreed 16 Nov).",
+     "note": "",
      "meal": false,
      "move": false
     },
@@ -1385,7 +1455,7 @@
      "where": "ISKCON Cologne temple (address to confirm)",
      "link": "https://www.google.com/maps/search/?api=1&query=ISKCON+Hare+Krishna+Tempel+K%C3%B6ln",
      "detail": "ISKCON Cologne: darshan and time with the local devotees.",
-     "note": "Confirm the temple address and opening time. On 16 Nov this was left 'only if it fits'.",
+     "note": "Confirm the temple address and opening time.",
      "meal": false,
      "move": false
     },
@@ -1584,7 +1654,7 @@
      "where": "ISKCON Zurich – Krishna Tempel (Bergstrasse 54)",
      "link": "https://www.google.com/maps/search/?api=1&query=Krishna+Tempel%2C+Bergstrasse+54%2C+8032+Z%C3%BCrich",
      "detail": "ISKCON Zurich Krishna Tempel: darshan, evening arati and kirtan (if time permits).",
-     "note": "Named in the revised plan's day title only; on 16 Nov it was 'skip or next morning'.",
+     "note": "",
      "meal": false,
      "move": false
     },
@@ -1629,10 +1699,10 @@
    "day": 11,
    "date": "2027-04-27",
    "dow": "Tue",
-   "title": "Mount Titlis (Rotair, Glacier Cave, Cliff Walk, Ice Flyer) · Lucerne · lake cruise → Luzern–Interlaken Express",
+   "title": "Mount Titlis (Rotair, Glacier Cave, Cliff Walk, Ice Flyer) · Lucerne · lake cruise → coach to Interlaken",
    "overnight": "Interlaken",
    "tz": "CEST",
-   "summary": "Snow on Mount Titlis by the rotating cable car: Glacier Cave, Cliff Walk and Ice Flyer; Lucerne's Lion Monument and Chapel Bridge; a lake cruise; the scenic Luzern–Interlaken Express.",
+   "summary": "Snow on Mount Titlis by the rotating cable car: Glacier Cave, Cliff Walk and Ice Flyer; Lucerne's Lion Monument and Chapel Bridge; a lake cruise; by coach over the Brünig Pass to Interlaken.",
    "short": "Mount Titlis · Lucerne → Interlaken",
    "coach_km": 190,
    "walk_km": 0,
@@ -1682,7 +1752,7 @@
      "what": "Cable car & snow",
      "where": "Mount Titlis – Engelberg valley station",
      "link": "https://www.google.com/maps/search/?api=1&query=Titlis+Talstation%2C+Engelberg",
-     "detail": "INSIDE VISIT – Titlis Xpress gondola and the Rotair revolving cable car to 3,020 m: Glacier Cave, Cliff Walk, Ice Flyer chairlift (new on 16 Nov), snow play and group photos at the summit.",
+     "detail": "INSIDE VISIT – Titlis Xpress gondola and the Rotair revolving cable car to 3,020 m: Glacier Cave, Cliff Walk, Ice Flyer chairlift, snow play and group photos at the summit.",
      "note": "Ice Flyer and Cliff Walk depend on weather and operation; pre-book the Ice Flyer. Summit station under construction until 2029.",
      "meal": false,
      "move": false
@@ -1758,31 +1828,21 @@
      "move": false
     },
     {
-     "time": "18:00–19:15",
+     "time": "18:45–20:00",
      "what": "Coach · 70 km",
-     "where": "Luzern railway station → Hotel, Interlaken (TBC)",
-     "link": "https://www.google.com/maps/dir/?api=1&origin=Luzern+Bahnhof&destination=H%C3%B6heweg%2C+Interlaken&travelmode=driving",
-     "detail": "Our coach drives empty with the group's luggage to the Interlaken hotel (no passengers).",
+     "where": "Indian restaurant, Lucerne (TBC) → Hotel, Interlaken (TBC)",
+     "link": "https://www.google.com/maps/dir/?api=1&origin=Indian+restaurant+Lucerne&destination=H%C3%B6heweg%2C+Interlaken&travelmode=driving",
+     "detail": "Our coach with the group and luggage over the Brünig Pass, past Lakes Lungern and Brienz.",
      "note": "",
      "meal": false,
      "move": true
     },
     {
-     "time": "19:05–20:55",
-     "what": "Train · 75 km",
-     "where": "Luzern railway station → Interlaken Ost station",
-     "link": "https://www.google.com/maps/dir/?api=1&origin=Luzern+Bahnhof&destination=Interlaken+Ost&travelmode=transit",
-     "detail": "Luzern–Interlaken Express (scenic, ~1 h 50 m over the Brünig Pass, past Lakes Lungern and Brienz). Group reservation.",
-     "note": "Kept in the 19 Nov plan (the 16 Nov meeting had dropped it). Group fare + compulsory seat reservation.",
-     "meal": false,
-     "move": true
-    },
-    {
-     "time": "20:55–21:20",
+     "time": "20:00–20:20",
      "what": "Hotel check-in",
      "where": "Hotel, Interlaken (TBC)",
      "link": "https://www.google.com/maps/search/?api=1&query=H%C3%B6heweg%2C+Interlaken",
-     "detail": "Walk or coach from Interlaken Ost to the hotel; luggage arrives with the coach.",
+     "detail": "Check-in.",
      "note": "",
      "meal": false,
      "move": false
@@ -1841,7 +1901,7 @@
      "what": "Coach · 265 km",
      "where": "Hotel, Interlaken (TBC) → Villaggio Hare Krishna (near Bergamo)",
      "link": "https://www.google.com/maps/dir/?api=1&origin=H%C3%B6heweg%2C+Interlaken&destination=Villaggio+Hare+Krishna%2C+Bergamo&travelmode=driving",
-     "detail": "Coach through the Swiss Alps via Lucerne and the Gotthard road tunnel, then Lugano and Como to Bergamo (4 h + 45 min break). Italy border check possible. Lake Como boat ride and Höhematte were dropped on 16 Nov.",
+     "detail": "Coach through the Swiss Alps via Lucerne and the Gotthard road tunnel, then Lugano and Como to Bergamo (4 h + 45 min break). Italy border check possible.",
      "note": "Gotthard tunnel queues: check TCS traffic info.",
      "meal": false,
      "move": true
@@ -1981,7 +2041,7 @@
      "where": "ISKCON Prabhupada Desh (Albettone, Vicenza)",
      "link": "https://www.google.com/maps/search/?api=1&query=Prabhupada+Desh%2C+Albettone",
      "detail": "ISKCON Prabhupada Desh: darshan, kirtan and time with the local devotees; goshala.",
-     "note": "Kept 'if possible' on 16 Nov; in the 19 Nov plan.",
+     "note": "",
      "meal": false,
      "move": false
     },
@@ -2096,12 +2156,12 @@
    "day": 14,
    "date": "2027-04-30",
    "dow": "Fri",
-   "title": "Frecciarossa to Rome · Vatican Museums · Sistine Chapel · St Peter's Basilica & Square",
+   "title": "Coach to Rome · Vatican Museums · Sistine Chapel · St Peter's Basilica & Square",
    "overnight": "Rome",
    "tz": "CEST",
-   "summary": "High-speed train to Rome: the Vatican Museums and the Sistine Chapel, St Peter's Basilica and St Peter's Square; overnight in Rome.",
-   "short": "Rome by high-speed train: Vatican",
-   "coach_km": 533,
+   "summary": "An early coach to Rome: the Vatican Museums and the Sistine Chapel, St Peter's Basilica and St Peter's Square; overnight in Rome.",
+   "short": "Coach to Rome: Vatican",
+   "coach_km": 536,
    "walk_km": 1.8,
    "rows": [
     {
@@ -2109,63 +2169,33 @@
      "what": "Breakfast",
      "where": "Hotel, Venice-Mestre (TBC)",
      "link": "https://www.google.com/maps/search/?api=1&query=Mestre%2C+Venezia",
-     "detail": "Hotel – early breakfast / breakfast boxes (ordered the evening before). EXCEPTION to the 08:00–09:00 breakfast: the early train. The Vatican must be visited on 30 April because it is closed on 1 May.",
+     "detail": "Hotel – early breakfast / breakfast boxes (ordered the evening before). EXCEPTION to the 08:00–09:00 breakfast: the long drive to Rome. The Vatican must be visited on 30 April because it is closed on 1 May.",
      "note": "",
      "meal": true,
      "move": false
     },
     {
-     "time": "05:40–06:00",
+     "time": "05:40–05:45",
      "what": "Check-out",
      "where": "Hotel, Venice-Mestre (TBC)",
      "link": "https://www.google.com/maps/search/?api=1&query=Mestre%2C+Venezia",
-     "detail": "Check-out. Big luggage on the coach, which drives empty to Rome (about 530 km).",
+     "detail": "Check-out; luggage loaded (packed the night before).",
      "note": "",
      "meal": false,
      "move": false
     },
     {
-     "time": "06:00–06:15",
-     "what": "Coach · 3 km",
-     "where": "Hotel, Venice-Mestre (TBC) → Venezia Mestre railway station",
-     "link": "https://www.google.com/maps/dir/?api=1&origin=Mestre%2C+Venezia&destination=Venezia+Mestre+station&travelmode=driving",
-     "detail": "Coach to Venezia Mestre station.",
-     "note": "",
-     "meal": false,
-     "move": true
-    },
-    {
-     "time": "06:15–13:30",
+     "time": "05:45–12:30",
      "what": "Coach · 530 km",
-     "where": "Hotel, Venice-Mestre (TBC) → Hotel, Rome (TBC)",
-     "link": "https://www.google.com/maps/dir/?api=1&origin=Mestre%2C+Venezia&destination=Roma+Termini&travelmode=driving",
-     "detail": "Our coach drives empty with the luggage to Rome (no passengers).",
+     "where": "Hotel, Venice-Mestre (TBC) → Indian restaurant near the Vatican (TBC)",
+     "link": "https://www.google.com/maps/dir/?api=1&origin=Mestre%2C+Venezia&destination=Indian+restaurant+near+Vatican+Rome&travelmode=driving",
+     "detail": "Coach via A13/A1 past Bologna and Florence (5 h 45 m driving + two breaks). Morning programme on board: japa, kirtan, class.",
      "note": "",
      "meal": false,
      "move": true
     },
     {
-     "time": "06:30–10:20",
-     "what": "Train · 530 km",
-     "where": "Venezia Mestre railway station → Roma Termini station",
-     "link": "https://www.google.com/maps/dir/?api=1&origin=Venezia+Mestre+station&destination=Roma+Termini&travelmode=transit",
-     "detail": "Frecciarossa high-speed train, reserved group coach (~3 h 50 m). Morning programme on board: japa, kirtan, class.",
-     "note": "The 16 Nov meeting talked of a 4½–5 h coach instead; the 19 Nov plan keeps the early start. Watch the Friday strike calendar.",
-     "meal": false,
-     "move": true
-    },
-    {
-     "time": "10:20–10:50",
-     "what": "Local coach · 6 km",
-     "where": "Roma Termini station → Indian restaurant near the Vatican (TBC)",
-     "link": "https://www.google.com/maps/dir/?api=1&origin=Roma+Termini&destination=Indian+restaurant+near+Vatican+Rome&travelmode=driving",
-     "detail": "Rome local coach with city permit (pre-booked).",
-     "note": "",
-     "meal": false,
-     "move": true
-    },
-    {
-     "time": "11:00–12:00",
+     "time": "12:30–13:30",
      "what": "Lunch",
      "where": "Indian restaurant near the Vatican (TBC)",
      "link": "https://www.google.com/maps/search/?api=1&query=Indian+restaurant+near+Vatican+Rome",
@@ -2175,7 +2205,7 @@
      "move": false
     },
     {
-     "time": "12:00–12:15",
+     "time": "13:30–13:45",
      "what": "Walk · 0.8 km",
      "where": "Indian restaurant near the Vatican (TBC) → Vatican Museums, Sistine Chapel & St Peter's Basilica",
      "link": "https://www.google.com/maps/dir/?api=1&origin=Indian+restaurant+near+Vatican+Rome&destination=Vatican+Museums%2C+Vatican+City&travelmode=walking",
@@ -2185,17 +2215,17 @@
      "move": true
     },
     {
-     "time": "12:15–15:00",
+     "time": "13:45–16:15",
      "what": "Sightseeing",
      "where": "Vatican Museums, Sistine Chapel & St Peter's Basilica",
      "link": "https://www.google.com/maps/search/?api=1&query=Vatican+Museums%2C+Vatican+City",
      "detail": "INSIDE VISIT – Vatican Museums with licensed guides (max 20 per guide; headsets): Raphael Rooms, Gallery of Maps and the Sistine Chapel (silence, no photos).",
-     "note": "Open Friday 30 April; CLOSED on 1 May. Book a 12:15 group slot. Dress code: knees and shoulders covered.",
+     "note": "Open Friday 30 April; CLOSED on 1 May. Group slot 13:45 (last entry 16:00). Dress code: knees and shoulders covered.",
      "meal": false,
      "move": false
     },
     {
-     "time": "15:00–16:00",
+     "time": "16:15–17:15",
      "what": "Sightseeing",
      "where": "Vatican Museums, Sistine Chapel & St Peter's Basilica",
      "link": "https://www.google.com/maps/search/?api=1&query=Vatican+Museums%2C+Vatican+City",
@@ -2205,17 +2235,17 @@
      "move": false
     },
     {
-     "time": "16:00–16:30",
-     "what": "Local coach · 6 km",
+     "time": "17:15–17:45",
+     "what": "Coach · 6 km",
      "where": "Vatican Museums, Sistine Chapel & St Peter's Basilica → Hotel, Rome (TBC)",
      "link": "https://www.google.com/maps/dir/?api=1&origin=Vatican+Museums%2C+Vatican+City&destination=Roma+Termini&travelmode=driving",
-     "detail": "Local coach Vatican Museums, Sistine Chapel & St Peter's Basilica → Hotel, Rome (TBC). Bhajans, japa and sthala-purana narration on board.",
+     "detail": "Coach Vatican Museums, Sistine Chapel & St Peter's Basilica → Hotel, Rome (TBC). Bhajans, japa and sthala-purana narration on board.",
      "note": "",
      "meal": false,
      "move": true
     },
     {
-     "time": "16:30–17:00",
+     "time": "17:45–18:15",
      "what": "Hotel check-in",
      "where": "Hotel, Rome (TBC)",
      "link": "https://www.google.com/maps/search/?api=1&query=Roma+Termini",
@@ -2247,7 +2277,7 @@
    ],
    "meals": {
     "Breakfast": "05:00 · Hotel, Venice-Mestre (TBC) · Hotel – early breakfast / breakfast boxes (ordered the evening before)",
-    "Lunch": "11:00 · Indian restaurant near the Vatican (TBC) · Indian restaurant near the Vatican (to be booked)",
+    "Lunch": "12:30 · Indian restaurant near the Vatican (TBC) · Indian restaurant near the Vatican (to be booked)",
     "Dinner": "19:00 · Indian restaurant near Termini (TBC) · Indian restaurant near Termini (group booking, TBC)"
    }
   },
@@ -2309,7 +2339,7 @@
      "where": "Colosseum & Roman Forum (outside)",
      "link": "https://www.google.com/maps/search/?api=1&query=Colosseum%2C+Rome",
      "detail": "PHOTO STOP – Colosseum from outside, the Arch of Constantine and views over the Roman Forum.",
-     "note": "The revised plan says 'inside (outside)': on 1 May the Colosseum is closed, so it is an outside visit.",
+     "note": "",
      "meal": false,
      "move": false
     },
@@ -2409,7 +2439,7 @@
      "where": "Hotel, Pisa (TBC)",
      "link": "https://www.google.com/maps/search/?api=1&query=Pisa+Centrale",
      "detail": "Check-in and farewell gathering. Final packing: 30 kg check-in + 7 kg cabin. Tomorrow is Varuthini Ekadasi and a 04:30 departure to Malpensa.",
-     "note": "Driver duty today ~08:00–20:05, at the 12-hour limit agreed with Vina World.",
+     "note": "",
      "meal": false,
      "move": false
     }
@@ -2424,10 +2454,10 @@
    "day": 16,
    "date": "2027-05-02",
    "dow": "Sun",
-   "title": "Varuthini Ekadasi · Pisa → Milan Malpensa → home",
+   "title": "Varuthini Ekadasi · Pisa → Milan Malpensa → Dubai / Abu Dhabi → Hyderabad / Bangalore",
    "overnight": "On flight (land 3 May)",
    "tz": "CEST",
-   "summary": "Early drive from Pisa to Milan Malpensa and the international flight home (included); arrive in India early on Monday 3 May. Varuthini Ekadasi: fruit meals on board.",
+   "summary": "Early drive from Pisa to Milan Malpensa. Hyderabad group: Emirates via Dubai, landing 03:05; Bangalore group: Etihad via Abu Dhabi, landing 03:15 on Monday 3 May. Varuthini Ekadasi: fruit meals on board.",
    "short": "Fly home",
    "coach_km": 335,
    "walk_km": 0,
@@ -2458,7 +2488,7 @@
      "where": "Hotel, Pisa (TBC) → Milan Malpensa Airport (MXP), T1",
      "link": "https://www.google.com/maps/dir/?api=1&origin=Pisa+Centrale&destination=Milano+Malpensa+Terminal+1&travelmode=driving",
      "detail": "Coach via A12/A26 along the coast past La Spezia and Genoa to Malpensa Terminal 1 (3 h 45 m + 30 min break).",
-     "note": "OPEN POINT: the 19 Nov plan puts the last night in Pisa but keeps the old 07:50 hotel-to-airport transfer. Pisa is ~335 km (about 4 h) from Malpensa. Either keep this 04:30 start, or sleep near Malpensa (would push Day 15 past the driver limit unless Villa Vrindavan or Pisa is shortened).",
+     "note": "Pisa is ~335 km (about 4 h) from Malpensa.",
      "meal": false,
      "move": true
     },
@@ -2467,20 +2497,50 @@
      "what": "Airport formalities",
      "where": "Milan Malpensa Airport (MXP), T1",
      "link": "https://www.google.com/maps/search/?api=1&query=Milano+Malpensa+Terminal+1",
-     "detail": "Group check-in, VAT refund at customs (before check-in for goods in checked bags), EES exit, security. Farewell and feedback forms. Tour concludes.",
+     "detail": "Group check-in on Emirates (Hyderabad group) and Etihad (Bangalore group), VAT refund at customs (before check-in for goods in checked bags), EES exit, security. Farewell and feedback forms. Tour concludes.",
      "note": "",
      "meal": false,
      "move": false
     },
     {
-     "time": "11:40",
-     "what": "Flight",
-     "where": "Milan Malpensa → India (included)",
-     "link": "https://www.google.com/maps/search/?api=1&query=Milano+Malpensa+Terminal+1",
-     "meal": false,
-     "move": true,
+     "time": "11:30–19:30",
+     "what": "Flight · 4600 km",
+     "where": "Milan Malpensa Airport (MXP), T1 → Dubai International Airport (DXB)",
+     "link": "https://www.google.com/maps/search/?api=1&query=Dubai+International+Airport",
+     "detail": "HYDERABAD GROUP: Emirates EK 102 Milan Malpensa 11:30 → Dubai 19:30 (6 h). Ekadasi fruit meals (FPML) pre-ordered.",
      "note": "",
-     "detail": "International flight home (economy group fare). Arrive in India early on Monday 3 May. Varuthini Ekadasi: fruit meals on board; break fast on 3 May after landing."
+     "meal": false,
+     "move": true
+    },
+    {
+     "time": "21:50–03:05",
+     "what": "Flight · 2600 km",
+     "where": "Dubai International Airport (DXB) → Rajiv Gandhi International Airport (HYD)",
+     "link": "https://www.google.com/maps/search/?api=1&query=Rajiv+Gandhi+International+Airport+Hyderabad",
+     "detail": "HYDERABAD GROUP: Emirates EK 524 Dubai 21:50 → Hyderabad 03:05 on Mon 3 May (2 h 20 m layover). Break fast on 3 May between 05:49 and 10:05 IST.",
+     "note": "Arrange airport pickups for seniors at 03:45.",
+     "meal": false,
+     "move": true
+    },
+    {
+     "time": "11:40–19:40",
+     "what": "Flight · 4900 km",
+     "where": "Milan Malpensa Airport (MXP), T1 → Abu Dhabi International Airport (AUH)",
+     "link": "https://www.google.com/maps/search/?api=1&query=Abu+Dhabi+International+Airport",
+     "detail": "BANGALORE GROUP: Etihad EY 82 Malpensa T1 11:40 → Abu Dhabi 19:40 (6 h). Ekadasi fruit meals (FPML) pre-ordered.",
+     "note": "",
+     "meal": false,
+     "move": true
+    },
+    {
+     "time": "21:35–03:15",
+     "what": "Flight · 2700 km",
+     "where": "Abu Dhabi International Airport (AUH) → Kempegowda International Airport (BLR), T2",
+     "link": "https://www.google.com/maps/search/?api=1&query=Kempegowda+International+Airport+Terminal+2+Bengaluru",
+     "detail": "BANGALORE GROUP: Etihad EY 232 Abu Dhabi 21:35 → Bangalore T2 03:15 on Mon 3 May (1 h 55 m layover). Break fast on 3 May between 05:58 and 10:11 IST.",
+     "note": "Hare Krishna! Yatra complete.",
+     "meal": false,
+     "move": true
     }
    ],
    "meals": {
@@ -2553,15 +2613,15 @@
   ]
  ],
  "inclusions": [
-  "All transfers by private coach",
+  "All transfers by private coach, including the Channel crossing",
   "All meals",
-  "International flights (economy, group fares)",
-  "All visa charges",
+  "UK and Schengen visa charges",
   "Services of a tour manager",
   "All sightseeing as in the itinerary",
   "All hotels"
  ],
  "exclusions": [
+  "International flights: join from anywhere; on request we book them at the actual fare on your booking day (about ₹80,000 return as of Nov 2026; fares change daily)",
   "Personal expenses"
  ],
  "visa": [
@@ -2655,7 +2715,7 @@
   ],
   [
    "Time zones",
-   "UK = IST − 4 h 30 m (BST). France to Italy = IST − 3 h 30 m (CEST)."
+   "UK = IST − 4 h 30 m (BST). France to Italy = IST − 3 h 30 m (CEST). Dubai and Abu Dhabi = IST − 1 h 30 m."
   ],
   [
    "Emergency numbers",
@@ -2681,13 +2741,13 @@
  "challenges": [
   [
    "Vatican day has no backup",
-   "Vatican Museums are closed on 1 May and on Sundays, so Fri 30 April is the only day. It depends on the early Frecciarossa from Venice-Mestre.",
-   "Book the group slot early. Watch the Italian strike register from mid-April (strikes are announced 10–12 days ahead). Backup: our coach Mestre → Rome (about 5 h)."
+   "Vatican Museums are closed on 1 May and on Sundays, so Fri 30 April is the only day. It depends on the 05:45 coach from Venice-Mestre reaching Rome by 12:30.",
+   "Book the group slot early; leave on time; a second driver if the day slips."
   ],
   [
-   "First EU biometric check (EES) at St Pancras",
-   "Every yatri gives fingerprints and a photo at first Schengen entry (live since 10 Apr 2026), done at St Pancras before the Eurostar.",
-   "Be at St Pancras 90 minutes before the 08:01 train; passports and visa copies in hand."
+   "First EU biometric check (EES) at the Channel port",
+   "Every yatri gives fingerprints and a photo at first Schengen entry (live since 10 Apr 2026), at the port before the coach crossing.",
+   "Allow up to 2 hours at the port; passports and visa copies in hand."
   ],
   [
    "Two Ekadasis on travel days",
@@ -2842,11 +2902,6 @@
    true
   ],
   [
-   11,
-   "Luzern–Interlaken Express 2nd class (group)",
-   true
-  ],
-  [
    13,
    "Milan Duomo cathedral + museum (optional)",
    false
@@ -2923,10 +2978,10 @@
   ],
   [
    4,
-   "Eurostar London → Paris (08:01)",
-   "https://www.eurostar.com/uk-en/travel-info/group-travel",
-   "Groups of 10+ book through the Eurostar groups desk; arrive 90 min before departure.",
-   "As soon as sales open (~6 months ahead)"
+   "Dover–Calais ferry with the coach",
+   "https://www.poferries.com/en/group-travel",
+   "Coach and group booked together by the coach operator (P&O or DFDS groups desk); Le Shuttle is the alternative.",
+   "As soon as April 2027 fares open"
   ],
   [
    3,
@@ -3006,13 +3061,6 @@
    "1 month before"
   ],
   [
-   11,
-   "Luzern–Interlaken Express",
-   "https://www.zentralbahn.ch/",
-   "Group fare through SBB/zb group desk; seat reservation compulsory (CHF 16).",
-   "2–3 months before"
-  ],
-  [
    13,
    "Venice vaporetto",
    "https://actv.avmspa.it/en",
@@ -3032,13 +3080,6 @@
    "https://cda.ve.it/en/",
    "The 2027 calendar has 72 fee days from 26 March. Guests staying overnight in the Venice municipality (our Mestre hotel) are exempt but must register for the exemption QR code.",
    "Register 1 week before"
-  ],
-  [
-   14,
-   "High-speed train Venice-Mestre → Rome",
-   "https://www.trenitalia.com/en.html",
-   "Trenitalia Frecciarossa (or Italo, italotreno.com): book through the group desk for 10+; named tickets.",
-   "As soon as sales open (~4 months ahead)"
   ],
   [
    14,
@@ -3070,17 +3111,14 @@
   ]
  ],
  "brand": {
-  "key": "bhakti",
-  "out": "out/bhakti-yatra",
-  "prefix": "Bhakti_Yatra_London_Europe_Yatra_2027",
-  "presenter": "Hare Krishna Movement Indore",
-  "org": "Bhakti Yatra by Hare Krishna Movement Indore · ISKCON Vijay Nagar, Indore, Madhya Pradesh",
-  "footer_org": "Bhakti Yatra by Hare Krishna Movement Indore",
-  "phone": "+91 72248 64316 · +91 92570 45200",
-  "web": "Facebook · Instagram · YouTube: Bhaktiyatra",
-  "logos": [
-   "brand/iskcon_indore.png",
-   "brand/bhakti_yatra.png"
-  ]
+  "key": "hkgt",
+  "out": "out",
+  "prefix": "London_Europe_Yatra_2027",
+  "presenter": "Hare Krishna Golden Temple · Hyderabad",
+  "org": "Hare Krishna Golden Temple, Banjara Hills, Hyderabad",
+  "footer_org": "Hare Krishna Golden Temple, Hyderabad",
+  "phone": "+91 95053 88886",
+  "web": "www.punyakshetras.com · www.hkmhyderabad.org",
+  "logos": null
  }
 }

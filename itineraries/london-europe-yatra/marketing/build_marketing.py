@@ -46,7 +46,7 @@ TEMPLES = ["Bhaktivedanta Manor, Watford", "ISKCON Soho, London", "ISKCON Paris"
            "Prabhupada Desh, Italy", "Villa Vrindavan, Florence"]
 
 WONDERS = ["Changing of the Guard & Tower of London (Koh-i-Noor)", "British Museum, Trafalgar Square & London Eye",
-           "Eurostar through the Channel Tunnel", "Eiffel Tower, Louvre & Seine cruise", "Keukenhof tulips & Dutch windmills",
+           "Coach across the English Channel", "Eiffel Tower, Louvre & Seine cruise", "Keukenhof tulips & Dutch windmills",
            "Mount Titlis snow, Ice Flyer & Lake Lucerne", "Rhine Falls & the Black Forest",
            "Venice gondola ride", "Vatican, Sistine Chapel, Colosseum & Trevi", "Leaning Tower of Pisa"]
 
@@ -55,17 +55,17 @@ DAY_TEXT = [
     (1, "Fly to London", "Bangalore group flies Etihad via Abu Dhabi (dep 04:35, arrive Heathrow 12:45); Hyderabad group flies Emirates via Dubai (dep 10:15, arrive 18:40). Kamada Ekadasi: fruit meals on board. Welcome kirtan and dinner at an Indian restaurant in Wembley."),
     (2, "Madame Tussauds · ISKCON Soho · British Museum · Bhaktivedanta Manor", "Morning at Madame Tussauds; darshan and prasadam lunch at ISKCON Soho, where Srila Prabhupada installed Radha-Londonishvara in 1969; the British Museum; a short stop at the Akshaya Patra kitchen in Watford; evening arati and dinner at Bhaktivedanta Manor."),
     (3, "Royal London: Guard · Tower & Koh-i-Noor · Trafalgar Square · London Eye", "Changing of the Guard at Buckingham Palace; the Tower of London with the Crown Jewels and the Koh-i-Noor; Tower Bridge; Trafalgar Square; the London Eye; Big Ben and the Houses of Parliament lit up at night."),
-    (4, "Eurostar → Paris · Notre-Dame · Seine · ISKCON Paris", "The 08:00 Eurostar under the English Channel to Paris (packed breakfast). Paris orientation: the Arc de Triomphe, the Champs-Élysées, Notre-Dame and the Île de la Cité; a Seine cruise; evening arati and dinner at ISKCON Paris. Balarama Rasayatra."),
-    (5, "Paris: Louvre · Eiffel Tower · Trocadéro", "A guided morning at the Louvre (Mona Lisa, Venus de Milo, Winged Victory), then the Eiffel Tower to the 2nd floor and the classic photo from the Trocadéro."),
+    (4, "Coach to Paris · Arc de Triomphe · Notre-Dame", "An early coach from London to the Channel, across to France with our coach on board, and on to Paris for an Indian lunch. Paris orientation: the Arc de Triomphe, the Champs-Élysées, Notre-Dame and the Île de la Cité. Balarama Rasayatra."),
+    (5, "Paris: Louvre · Eiffel Tower · Seine · ISKCON Paris", "A guided morning at the Louvre (Mona Lisa, Venus de Milo, Winged Victory), the Eiffel Tower to the 2nd floor, the classic photo from the Trocadéro, a Seine cruise, and evening arati and dinner at ISKCON Paris."),
     (6, "Paris → Brussels: Atomium · Grand Place", "Drive to Brussels: the Atomium, the Grand Place, Manneken Pis and the Galeries Royales Saint-Hubert, with time for waffles and chocolate."),
     (7, "Radhadesh → Amsterdam canal cruise", "Darshan, kirtan and prasadam at ISKCON Radhadesh, a castle temple in the Ardennes hills, with its Museum of Sacred Art; on to Amsterdam for an evening canal cruise."),
     (8, "Windmills · Keukenhof tulips → Cologne Cathedral", "The windmills, cheese and clog workshops of Zaanse Schans and the Keukenhof tulip gardens at peak bloom; drive to Cologne and its great cathedral."),
     (9, "ISKCON Cologne · Goloka Dham → Black Forest", "Darshan at ISKCON Cologne, then the Sunday programme at Goloka Dham; through the Black Forest to Lake Titisee."),
     (10, "Titisee · Rhine Falls → Zurich", "Lake Titisee and the cuckoo-clock shops, the thundering Rhine Falls, a Zurich city tour and darshan at ISKCON Zurich."),
-    (11, "Mount Titlis · Lucerne → Interlaken", "Snow on Mount Titlis by the rotating cable car: Glacier Cave, Cliff Walk and Ice Flyer; Lucerne's Lion Monument and Chapel Bridge; a lake cruise; the scenic Luzern–Interlaken Express."),
+    (11, "Mount Titlis · Lucerne → Interlaken", "Snow on Mount Titlis by the rotating cable car: Glacier Cave, Cliff Walk and Ice Flyer; Lucerne's Lion Monument and Chapel Bridge; a lake cruise; by coach over the Brünig Pass to Interlaken."),
     (12, "Gotthard → Villaggio Hare Krishna → Milan", "Through the Swiss Alps and the Gotthard to Italy: prasadam lunch at Villaggio Hare Krishna near Bergamo, then Milan Cathedral, the Galleria and La Scala in the evening."),
     (13, "Prabhupada Desh · Padova · Venice", "Darshan at ISKCON Prabhupada Desh, the Basilica of St Anthony in Padova and an evening in Venice: St Mark's Square, the Doge's Palace, the Rialto Bridge and a gondola ride."),
-    (14, "Rome by high-speed train: Vatican", "High-speed train to Rome: the Vatican Museums and the Sistine Chapel, St Peter's Basilica and St Peter's Square; overnight in Rome."),
+    (14, "Coach to Rome: Vatican", "An early coach to Rome: the Vatican Museums and the Sistine Chapel, St Peter's Basilica and St Peter's Square; overnight in Rome."),
     (15, "Colosseum · Trevi · Villa Vrindavan · Pisa", "The Colosseum and the Roman Forum, the Trevi Fountain and the Pantheon; prasadam at ISKCON Villa Vrindavan near Florence; the Leaning Tower of Pisa; farewell dinner in Pisa."),
     (16, "Fly home", "Early drive from Pisa to Milan Malpensa. Hyderabad group: Emirates via Dubai, landing 03:05; Bangalore group: Etihad via Abu Dhabi, landing 03:15 on Monday 3 May. Varuthini Ekadasi: fruit meals on board."),
 ]
@@ -79,7 +79,7 @@ CITIES = [("London", 51.51, -0.13, "l", 0, False), ("Paris", 48.86, 2.35, "l", 0
           ("Florence", 43.77, 11.25, "r", 0, True), ("Pisa", 43.72, 10.40, "l", 0, False), ("Malpensa", 45.63, 8.72, "l", 0, None)]
 ROUTE = ["London", "Paris", "Brussels", "Radhadesh", "Amsterdam", "Cologne", "Black Forest", "Zurich",
          "Lucerne", "Interlaken", "Bergamo", "Milan", "Venice", "Rome", "Florence", "Pisa", "Malpensa"]
-TRAIN_LEGS = {("London", "Paris"), ("Lucerne", "Interlaken"), ("Venice", "Rome")}
+TRAIN_LEGS = set()
 FERRY_LEGS = set()
 
 

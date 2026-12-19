@@ -7,6 +7,7 @@ feeds a document that is sent to people outside the team.
     python3 marketing/export_word_data.py && node marketing/build_word.cjs
 """
 import json
+import re
 import os
 import sys
 
@@ -19,6 +20,16 @@ import brand  # noqa: E402
 
 def place(key):
     return D.PLACES[key][0] if key else ""
+
+
+INTERNAL = re.compile(r"Vina World|Vina|\b(16|19|23) Nov\b|OPEN POINT|[Dd]river duty|driver limit|revised plan|agreed|dropped|only if it fits|if possible'|Kept '|Named in|Driving hours|to be arranged")
+
+
+def customer(text):
+    """Drop internal planning sentences (operator, meeting dates, driver hours, open points) from customer copies."""
+    text = re.sub(r"\s*\((?:new|agreed) on \d+ Nov\)", "", text)
+    parts = re.split(r"(?<=[.;])\s+", text)
+    return " ".join(x for x in parts if not INTERNAL.search(x)).strip()
 
 
 def row_out(r):
@@ -39,7 +50,7 @@ def row_out(r):
     if "₹" in note:  # internal fare notes
         note = ""
     return {"time": f"{r['start']}–{r['end']}", "what": what, "where": where, "link": r["link"],
-            "detail": strip_extras(detail.strip()), "note": strip_extras(note), "meal": r["kind"] in ("Breakfast", "Lunch", "Dinner"),
+            "detail": customer(strip_extras(detail.strip())), "note": customer(strip_extras(note)), "meal": r["kind"] in ("Breakfast", "Lunch", "Dinner"),
             "move": r["kind"] == "Transfer"}
 
 

@@ -8,13 +8,13 @@
   },
   {
    "n": 2,
-   "key": "ST_PANCRAS",
-   "name": "London St Pancras International"
+   "key": "DOVER",
+   "name": "Port of Dover"
   },
   {
    "n": 3,
-   "key": "GARE_NORD",
-   "name": "Paris Gare du Nord"
+   "key": "CALAIS",
+   "name": "Port of Calais"
   },
   {
    "n": 4,
@@ -33,16 +33,6 @@
   },
   {
    "n": 7,
-   "key": "SEINE",
-   "name": "Seine River Cruise"
-  },
-  {
-   "n": 8,
-   "key": "ISKCON_PAR",
-   "name": "ISKCON Paris temple"
-  },
-  {
-   "n": 9,
    "key": "H_PAR",
    "name": "Hotel, Gare du Nord / La Chapelle area"
   }
@@ -53,38 +43,38 @@
    "frm": 1,
    "to": 2,
    "from_name": "Hotel, Wembley area",
-   "to_name": "London St Pancras International",
+   "to_name": "Port of Dover",
    "mode": "Coach",
-   "km": 14,
-   "minutes": 45,
-   "duration": "45 min",
-   "time": "05:30–06:15",
+   "km": 130,
+   "minutes": 120,
+   "duration": "2 h 00 min",
+   "time": "05:30–07:30",
    "estimate": false
   },
   {
    "n": 2,
    "frm": 2,
    "to": 3,
-   "from_name": "London St Pancras International",
-   "to_name": "Paris Gare du Nord",
-   "mode": "Train",
-   "km": 492,
-   "minutes": 199,
-   "duration": "3 h 19 min",
-   "time": "08:01–11:20",
+   "from_name": "Port of Dover",
+   "to_name": "Port of Calais",
+   "mode": "Ferry",
+   "km": 42,
+   "minutes": 75,
+   "duration": "1 h 15 min",
+   "time": "08:30–10:45",
    "estimate": false
   },
   {
    "n": 3,
    "frm": 3,
    "to": 4,
-   "from_name": "Paris Gare du Nord",
+   "from_name": "Port of Calais",
    "to_name": "Saravanaa Bhavan Paris",
    "mode": "Coach",
-   "km": 1,
-   "minutes": 15,
-   "duration": "15 min",
-   "time": "11:20–11:35",
+   "km": 295,
+   "minutes": 210,
+   "duration": "3 h 30 min",
+   "time": "10:45–14:15",
    "estimate": false
   },
   {
@@ -97,7 +87,7 @@
    "km": 7,
    "minutes": 30,
    "duration": "30 min",
-   "time": "12:30–13:00",
+   "time": "15:15–15:45",
    "estimate": false
   },
   {
@@ -110,7 +100,7 @@
    "km": 6,
    "minutes": 30,
    "duration": "30 min",
-   "time": "13:40–14:10",
+   "time": "16:15–16:45",
    "estimate": false
   },
   {
@@ -118,41 +108,15 @@
    "frm": 6,
    "to": 7,
    "from_name": "Notre-Dame Cathedral & Île de la Cité",
-   "to_name": "Seine River Cruise",
-   "mode": "Coach",
-   "km": 6,
-   "minutes": 35,
-   "duration": "35 min",
-   "time": "15:10–15:45",
-   "estimate": false
-  },
-  {
-   "n": 7,
-   "frm": 7,
-   "to": 8,
-   "from_name": "Seine River Cruise",
-   "to_name": "ISKCON Paris temple",
-   "mode": "Coach",
-   "km": 25,
-   "minutes": 60,
-   "duration": "1 h 00 min",
-   "time": "17:15–18:15",
-   "estimate": false
-  },
-  {
-   "n": 8,
-   "frm": 8,
-   "to": 9,
-   "from_name": "ISKCON Paris temple",
    "to_name": "Hotel, Gare du Nord / La Chapelle area",
    "mode": "Coach",
-   "km": 20,
-   "minutes": 40,
-   "duration": "40 min",
-   "time": "20:15–20:55",
+   "km": 5,
+   "minutes": 20,
+   "duration": "20 min",
+   "time": "17:30–17:50",
    "estimate": false
   }
  ],
- "coach_km": 79,
+ "coach_km": 443,
  "walk_km": 0
 }
