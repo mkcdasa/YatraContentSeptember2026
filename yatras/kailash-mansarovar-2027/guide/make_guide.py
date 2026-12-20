@@ -112,6 +112,10 @@ page("Welcome", f'''{head("Hare Krishna!","Om Namah Shivaya")}
 # ---------- why ISKCON ----------
 us = "".join(f'<div class="usp u{i%6}"><b>{a}</b><span>{b.replace("{FM}", FMX)}</span></div>' for i, (a, b) in enumerate(USPS))
 page("Why Yatra with ISKCON", f'''{head("Why Yatra","with ISKCON")}{trust_html("trustbox")}<div class="usps">{us}</div>''')
+PC = ["#E65100", "#00897B", "#3949AB", "#C2185B"]
+pcards = "".join(f'<div class="pcard" style="background:{c}"><b>{E(t)}</b><ul>' + "".join(f"<li>{E(x)}</li>" for x in L) + "</ul></div>" for (t, L), c in zip(brand.PROMISE, PC))
+page("Our Promise to Every Yatri", f'''{head("Our Promise","to Every Yatri")}<div class="ptrust"><b>{E(brand.YATRIS)}</b><span>{E(brand.LEGACY_SHORT)}</span></div>
+<p class="pby">{E(brand.TRUSTED)}</p><div class="pgrid">{pcards}</div>''')
 
 # ---------- glories: shlokas ----------
 sl = "".join(f'''<div class="sl s{i}"><div class="sln mont">{i+1}</div><h3>{E(t)}</h3><div class="dev">{dv}</div><div class="tr">{E(tr)}</div>
@@ -138,6 +142,7 @@ PRICER = "".join(f'<div class="mont">{x}</div>' for x in [
     ("NRI Overland bookings need a group of at least 4 yatris." if V == "overland_nri" else ("Ex Kathmandu: join the group from Kathmandu." if V == "heli_nri" else "Limited seats on every batch – permits, flights and stays are booked per group.")),
     f"{MOON} <b>{nfm} full-moon batches</b> – Purnima during the yatra at Kailash Manasarovar" + ("" if NP else f": +{FULL_MOON_EXTRA} per person."),
     f"★ <b>{E(EARLY)}</b>",
+    E(brand.PAY_SHORT) + ".",
     f"{len(BATCH)} batches from {f_short(BATCH[0])} to {f_short(BATCH[-1])} 2027."] + ([f"<b>{BUF}</b> – stay, food and travel free." ] if HELIB else []))
 stays = "".join(f"<tr><td><b>{E(a)}</b></td><td>{E(b)}</td><td>{E(c)}</td></tr>" for a, b, c in P["stays"])
 page("Package Details" if NP else "Package Price", f'''{head("Package","Details" if NP else "Price")}
@@ -148,7 +153,7 @@ page("Package Details" if NP else "Package Price", f'''{head("Package","Details"
 <li>Mountain flights, border crossings and road conditions depend on weather and on Nepal and China authorities, so dates can shift by a day or two.</li>
 <li>Book travel to {E(P["start_city"])} only after we confirm your seat, visa and permit.</li>
 <li><b>Please book flexi tickets</b> that can be rescheduled, so your flights can be changed if weather delays the yatra.</li></ul>
-<div class="orient"><b>Free orientation before you decide</b><span>{E(ORIENT)} Call {CONTACT["phone"]} or write to {EMAIL}.</span></div>''')
+<div class="orient"><b>Free orientation before you decide</b><span>A complete end-to-end orientation on Zoom, Google Meet or in person – then decide. Call {CONTACT["phone"]} or write to {EMAIL}.</span></div>''')
 
 # ---------- add-ons & full moon ----------
 at = "".join(f'<tr><td><b>{E(a)}</b><br><span class="muted">{E(b)}</span></td><td class="r">{c}</td><td class="r">₹{d}</td></tr>' for a, b, c, d in ADDONS_TIBET)
@@ -243,7 +248,7 @@ page("Kailash Parikrama", f'''{head("Kailash","Parikrama")}<p class="lead">The o
 
 # ---------- spiritual programme & why us ----------
 exp = "".join(f'<div class="exp"><div class="ic">{ICONS[i]}</div><span>{E(x)}</span></div>' for i, x in enumerate(EXPERIENCES))
-why = "".join(f'<div class="why"><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in WHY)
+why = "".join(f'<div class="why"><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in WHY if a not in ("Free orientation", "Family-like yatra"))
 sp_extra = ("<li><b>Special Rudrabhishekam and Rudra Homa at Pashupatinath</b>; special puja, sankalpa and archana at every temple, incl. ISKCON Kathmandu</li>" if P["key"]=="overland" else "<li><b>Special puja, sankalpa and archana</b> at <b>Bageshwari Shakti Peeth</b>, Nepalgunj</li>")
 page("Spiritual Programme", f'''{head("Curated Special","Experiences")}
 <div class="grid2"><div class="card"><h3 class="h3s">Our spiritual programme</h3><ul class="tick star sp2">

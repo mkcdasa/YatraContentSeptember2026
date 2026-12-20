@@ -45,7 +45,7 @@ else:
         seat = ('<div class="pr grp">' + "".join(f'<div><span>{E(a.split(" · ")[-1])}</span><b>{b}</b></div>' for a, b, c in PR) +
                 f'</div><div class="pnote">NRI group rates per person · ex Kathmandu · min. 4 yatris · {tax}</div>')
 TRUSTL = ("One of the toughest yatras in the Himalayas – you need a very trusted partner. "
-          "Srila Prabhupada's ISKCON Global: many decades of legacy, thousands of Kailash yatris served.")
+          "Srila Prabhupada's ISKCON Global: many decades of legacy, " + brand.YATRIS + ".")
 BUFL = ("Day 11 = complimentary buffer day · Ayodhya darshan" + (" / Kathmandu temples (ex KTM)" if NRIV else "") + " if we return on time") if HELIB else \
        "5-star hotel in Kathmandu · 2 nights onward + 1 night on return"
 HL = {"heli": ["Special puja, sankalpa &amp; archana at Bageshwari Shakti Peeth", "Havan &amp; Rudrabhishekam at Kailash Manasarovar",
@@ -97,6 +97,7 @@ svg.mn{{fill:#FFFDE7;stroke:#F57F17;stroke-width:.8;filter:drop-shadow(0 0 4px #
 .pr b{{font-family:'Playfair Display';font-size:40px;color:#FFD54F;line-height:1}}.pr span{{font-family:Montserrat;font-weight:600;font-size:15px;line-height:1.25}}
 .pr.grp{{gap:8px;padding:6px 10px}}.pr.grp div{{text-align:center;background:rgba(255,255,255,.1);border-radius:12px;padding:4px 10px}}.pr.grp b{{font-size:28px;display:block}}.pr.grp span{{font-size:13px}}
 .pnote{{font-family:Montserrat;font-weight:600;font-size:14px;color:#FFE082}}
+.care{{font-family:Montserrat;font-weight:700;font-size:15px;color:#2A0D3D;background:#fff;border-radius:14px;padding:5px 14px;text-align:center}}
 .eb{{font-family:Montserrat;font-weight:800;font-size:17px;color:#2A0D3D;background:linear-gradient(90deg,#B9F6CA,#69F0AE);border-radius:30px;padding:5px 20px}}
 .bar{{position:absolute;left:0;right:0;bottom:0;height:112px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 30px}}
 .book{{background:linear-gradient(90deg,#E91E63,#FF6F00);color:#fff;border-radius:40px;padding:12px 22px;font-family:Montserrat;font-weight:800;font-size:23px;white-space:nowrap}}
@@ -117,6 +118,7 @@ open(f"poster_{V}.html", "w").write(f'''<!doctype html><html><head><meta charset
 <div class="hol">Govt holidays: {holl}</div></div>
 <div class="hl">{hl}</div>
 {seat}
+<div class="care">{E(brand.CARE_SHORT)}</div>
 <div class="eb">★ {E(EARLY)}</div>
 </div>
 <div class="bar"><span class="book">{E(brand.CTA)}</span><span class="ph">{PHONE_SVG.format(w="40",c="#3A1452",s="")}{CONTACT["phone"]}</span><span class="web"><b>✉&nbsp;{EMAIL}</b><br>{CONTACT["web1"]}<br>{CONTACT["social"]}</span></div>

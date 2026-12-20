@@ -170,6 +170,7 @@ def extras(pk):
     if pk.get("dates_off"): x+=f'<div style="font-size:7.4pt;margin-top:1mm;opacity:.9">{E(pk["dates_off"])}</div>'
     if pk["early"]: x+=f'<div class="mont" style="margin-top:2mm;background:linear-gradient(90deg,#B9F6CA,#69F0AE);color:var(--plum3);border-radius:2mm;padding:1.2mm 2mm;font-weight:800;font-size:8pt">★ {E(EARLY)}</div>'
     if pk["orientation"]: x+=f'<div style="margin-top:1.5mm;font-size:7.8pt;color:var(--gold2)">{E(ORIENT)}</div>'
+    x+=f'<div style="margin-top:1.2mm;font-size:7.8pt;color:#fff">{E(PAY_SHORT)}</div>'
     return x
 def pricecard(pk):
     if NOPRICE:
@@ -213,6 +214,24 @@ def why(pk,n,T):
 <div class="exps">{ex}</div>
 <div style="margin-top:7mm" class="grid2">{photo("moments1",ph,"Moments from our past yatras")}{photo("moments2",ph,"Devotees on yatra with Punya Kshetras")}</div>
 </div></div>'''
+def promise(pk,n,T):
+    cols=["var(--coral)","#00897B","#3949AB","#C2185B"]
+    g="".join(f'<div class="pcard" style="border-top-color:{cols[i]}"><h4 style="color:{cols[i]}">{E(t)}</h4><ul class="tick">{"".join(f"<li>{E(x)}</li>" for x in items)}</ul></div>' for i,(t,items) in enumerate(PROMISE))
+    return f'''<div class="page">{chrome(pk,"Our Promise to Every Yatri","Safety · comfort · easy booking · memories",n,T)}<div class="body">
+<h2 class="sec-title">Our promise<span class="script">to every yatri</span></h2><div class="orn left"><span></span></div>
+<div class="ptrust"><div><b>{E(YATRIS)}</b><span>{E(LEGACY_SHORT)}</span></div></div>
+<p class="pby">{E(TRUSTED)}</p>
+<div class="pgrid">{g}</div>
+<div style="margin-top:6mm" class="grid2">{photo("moments2","74mm","Devotees on yatra with Punya Kshetras")}{photo("moments1","74mm","Moments from our past yatras")}</div>
+</div></div>'''
+PCSS=""".ptrust{background:linear-gradient(90deg,var(--plum3),var(--plum2));color:#fff;border-radius:4mm;padding:5mm 6mm;text-align:center}
+.ptrust b{display:block;font-family:'Playfair Display';font-size:20pt;color:var(--gold2);line-height:1.15}.ptrust span{font-family:Montserrat;font-size:9pt;font-weight:600}
+.pby{text-align:center;font-family:Montserrat;font-size:9pt;font-weight:600;color:var(--plum);margin:3.5mm 6mm 4mm;line-height:1.45}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.pcard{background:#fff;border-radius:3mm;border-top:1.5mm solid;padding:3.5mm 4.5mm;box-shadow:0 1mm 3mm rgba(58,20,82,.1)}
+.pcard h4{font-family:Montserrat;font-size:10pt;text-transform:uppercase;letter-spacing:.4mm;margin-bottom:1.5mm}
+.pcard ul.tick{font-size:8.8pt}
+"""
 WCSS="""
 table.ml td.t{width:10mm}table.ml td:nth-child(2){width:17mm}table.ml td:nth-child(3){width:19mm}
 ul.tick li{font-size:inherit}
@@ -253,6 +272,7 @@ def back(pk,n,T,credits):
 <div style="position:absolute;top:24mm;left:0;right:0;text-align:center;color:#fff">
 <div style="display:inline-flex;gap:6mm;align-items:center"><div class="cvlogo"><img src="brand/hkgt_logo.png"></div>{center_logo(pk,'20mm','cvlogo') if pk.get('center_logo')!='seal' else ''}<div class="cvlogo"><img src="brand/pk_logo.png"></div></div>
 <div class="mont" style="font-size:10pt;font-weight:600;margin:6mm auto 0;width:160mm;line-height:1.5;color:#fff">{E(LEGACY_LINE)}</div>
+<div class="mont" style="font-size:11pt;font-weight:800;margin-top:2mm;color:var(--gold2)">{E(YATRIS)}</div>
 <div class="script" style="font-size:34pt;color:var(--gold2);margin-top:9mm">{E(BACK_TAGLINE)}</div>
 <div class="orn" style="width:120mm;margin:3mm auto"><span></span></div>
 <div class="mont" style="font-size:13pt;font-weight:700;margin-top:4mm">For details &amp; registration</div>
@@ -272,7 +292,7 @@ def brochure(pk):
     rows=load_rows(pk)
     pages=[]
     meals_n=len([r for r in rows if r[3] in ('Breakfast','Lunch','Dinner')])
-    T=6+len(pk["daypages"])+3+(1 if meals_n>12 else 0)
+    T=7+len(pk["daypages"])+3+(1 if meals_n>12 else 0)
     pages.append(cover(pk))
     pages.append(welcome(pk,2,T)); pages.append(journey(pk,3,T))
     n=4
@@ -281,12 +301,13 @@ def brochure(pk):
     pages.append(incl(pk,rows,n,T)); n+=1
     if meals_n>12: pages.append(mealpage(pk,rows,n,T)); n+=1
     pages.append(why(pk,n,T)); n+=1
+    pages.append(promise(pk,n,T)); n+=1
     pages.append(tips(pk,n,T)); n+=1
     pages.append(terms(pk,n,T)); n+=1
     html_so_far="".join(pages); used=set(k for k in IMG if IMG[k].get("credit") and IMG[k]["src"] in html_so_far)
     credits="; ".join(sorted(set(IMG[k]["credit"] for k in used)))
     pages.append(back(pk,n,T,credits))
-    css=open("style.css").read()+CSS_EXTRA+COVER_CSS+JCSS+WCSS+FCSS+TCSS+BCSS
+    css=open("style.css").read()+CSS_EXTRA+COVER_CSS+JCSS+WCSS+PCSS+FCSS+TCSS+BCSS
     return f'<!doctype html><html><head><meta charset="utf-8"><title>{E(pk["title"])} {E(pk["title2"])}</title><style>{css}</style></head><body>{"".join(pages)}{FIT}</body></html>'
 if __name__=="__main__":
     open("brochure.html","w").write(brochure(PK)); print("wrote brochure.html")

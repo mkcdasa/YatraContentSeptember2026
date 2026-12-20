@@ -48,7 +48,7 @@ addt = "".join(f'<tr><td><b>{E(a)}</b>{"<br><small>complete 3 days · owner carr
 addn = " · ".join(E(a) for a, b in ADDONS_NEPAL)
 USP = ["ISKCON Global · decades of legacy · led by ISKCON monks &amp; Swamijis", "Kirtan, satsang, katha &amp; sadhu sanga daily", "Special havan &amp; Rudrabhishekam at Kailash Manasarovar",
        "~20 goodies: ₹5,000 winter jacket, duffle bag, backpack, Kailash crystal, Rudraksha locket", "20+ sattvic snacks &amp; ready-to-eat food besides all meals",
-       "Online yoga prep for 2 months · doctor with the group (we try)", "Free orientation · Zoom, Google Meet or in person", "“I am Kailashi” certificate &amp; award ceremony"]
+       "Online yoga prep for 2 months · doctor, first aid &amp; oxygen with the group", "Free orientation · Zoom, Google Meet or in person", "“I am Kailashi” certificate &amp; award ceremony"]
 UC = ["#E65100", "#C2185B", "#6A1B9A", "#0277BD", "#00838F", "#2E7D32", "#5D4037", "#AD1457"]
 usps = "".join(f'<div style="background:{c}">{t}</div>' for t, c in zip(USP, UC))
 
@@ -63,8 +63,10 @@ html,body{background:#1A0A2E;margin:0}
 .tt .y{display:inline-block;font-family:Montserrat;font-weight:800;letter-spacing:3px;font-size:20px;background:linear-gradient(90deg,#E91E63,#FF6F00);border-radius:30px;padding:6px 22px;text-shadow:none}
 h1{font-size:86px;line-height:1;margin:6px 0 0;font-weight:800}.t2{font-family:'Great Vibes';font-size:62px;color:#FFD54F;margin-top:-10px}
 .with{display:inline-block;background:linear-gradient(90deg,#F6D58B,#FFB300);color:#2A0D3D;border-radius:30px;padding:5px 22px;font-family:Montserrat;font-weight:800;font-size:18px;text-shadow:none}
-.body{position:absolute;top:372px;left:28px;right:28px;bottom:110px;display:flex;flex-direction:column;justify-content:space-between}
-.trust{text-align:center;font-family:Montserrat;font-weight:700;font-size:17px;line-height:1.3;color:#2A0D3D;background:linear-gradient(90deg,#FFE082,#FFD54F,#FFB300);border-radius:16px;padding:9px 18px}
+.body{position:absolute;top:356px;left:28px;right:28px;bottom:110px;display:flex;flex-direction:column;justify-content:space-between}
+.care{text-align:center;font-family:Montserrat;font-weight:700;font-size:15px;line-height:1.3;color:#2A0D3D;background:#fff;border-radius:14px;padding:6px 14px;margin-top:8px}
+.trust{text-align:center;font-family:Montserrat;font-weight:700;font-size:15.5px;line-height:1.3;color:#2A0D3D;background:linear-gradient(90deg,#FFE082,#FFD54F,#FFB300);border-radius:16px;padding:6px 16px}
+.trust .cs{display:block;font-size:13px;font-weight:600;color:#4A148C;margin-top:2px}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .card{background:rgba(255,255,255,.07);border:2px solid rgba(255,213,79,.45);border-radius:22px;padding:14px 14px 12px}
 .ch1{display:flex;justify-content:space-between;align-items:center}
@@ -122,7 +124,7 @@ open("master.html", "w").write(f'''<!doctype html><html><head><meta charset="utf
 <div class="top"><div class="lg"><img src="brand/hkgt_logo.png"></div><div class="lg ig"><img src="img/iskcon_global.png"></div><div class="lg"><img src="brand/pk_logo.png"></div></div>
 <div class="tt"><span class="y">ALL BATCHES · ALL PRICES · MAY – SEPT 2027</span><h1>Kailash</h1><div class="t2">Manasa Sarovar Yatra</div><div class="with">{E(brand.WITH_LINE)}</div></div>
 <div class="body">
-<div class="trust">One of the toughest yatras in the Himalayan terrain – you need a very trusted partner. Srila Prabhupada's ISKCON Global – with many decades of legacy – has already taken thousands of yatris to Kailash.</div>
+<div class="trust">One of the toughest yatras in the Himalayan terrain – you need a very trusted partner. Srila Prabhupada's ISKCON Global – with many decades of legacy – has served 10,000+ yatris over more than a decade.<span class="cs">{E(brand.CARE_SHORT)} · Part payment &amp; instalments · Family, group &amp; referral offers</span></div>
 <div class="cols">{heli_card}{over_card}</div>
 <div class="lgd">{"".join(f'<span><i style="background:{MON[m]}"></i>{D.date(2027, m, 1):%B}</span>' for m in range(5, 10))}<span><i class="fmi"></i>Full-moon batch +{FULL_MOON_EXTRA}</span><span><u>NRI</u>Also open to NRIs</span></div>
 <div class="hol">Central Govt holidays in the season: {" · ".join(f"{v} {k:%a %d %b}" for k, v in HOL.items() if k.month <= 9)}</div>

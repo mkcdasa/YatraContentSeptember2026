@@ -6,7 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "../../.claude/skills/punya-kshetras-brand/engine"))
 from package import BATCHES
-from brand import iskcon_global, offline, EARLY, LEGACY_SHORT, ORIENT_SHORT
+from brand import iskcon_global, offline, EARLY, LEGACY_SHORT, ORIENT_SHORT, YATRIS, CARE_SHORT
 import re, datetime as _d
 MON = {m: i for i, m in enumerate(["January","February","March","April","May","June","July","August","September","October","November","December"], 1)}
 def wd(txt):
@@ -64,6 +64,7 @@ body{{font-family:Poppins,sans-serif;color:#fff;background:#0A1F3C}}
 .b .f{{font-size:16px;font-weight:500}}
 .b .o{{font-size:12.5px;font-weight:600;color:#6A1B9A}}
 .eb{{background:linear-gradient(90deg,#B9F6CA,#69F0AE);color:#0A1F3C;border-radius:30px;padding:5px 22px;font-family:Montserrat;font-weight:800;font-size:19px;text-align:center}}
+.cr{{background:#fff;color:#0A1F3C;border-radius:14px;padding:5px 16px;font-family:Montserrat;font-weight:700;font-size:16px;text-align:center;width:100%}}
 .tl{{background:linear-gradient(90deg,#FFE082,#FFD54F,#FFB300);color:#0A1F3C;border-radius:16px;padding:6px 18px;font-family:Montserrat;font-weight:700;font-size:17px;text-align:center;line-height:1.3;width:100%}}
 .bn{{font-size:17px;color:#E0E7FF;text-align:center;margin-top:-4px}}
 .pr{{display:flex;align-items:center;gap:22px;background:#fff;border-radius:22px;padding:8px 30px;border:4px solid #FFD54F}}
@@ -92,14 +93,15 @@ body{{font-family:Poppins,sans-serif;color:#fff;background:#0A1F3C}}
 </div>
 {{PRICE}}
 <div class="eb">★ {EARLY}</div>
-<div class="tl">{LEGACY_SHORT} · {ORIENT_SHORT}</div>
+<div class="tl">{LEGACY_SHORT} · {YATRIS} · {ORIENT_SHORT}</div>
+<div class="cr">{CARE_SHORT}</div>
 <div class="pl"><b>Places to visit:</b> Haridwar, Har Ki Pauri, Kankhal, Pancha Tirthas & local temples</div>
 </div>
 <div class="ftr"><div class="w">www.punyakshetras.com<br>www.hkmhyderabad.org<br>@punyakshetras</div><div class="bk">Book Now →</div><div class="ph">☎ 95053 88886</div></div>
 </div><script>FITJS</script></body></html>"""
 FIT = """window.__fit=document.fonts.ready.then(()=>{const m=document.querySelector('.main'),q=s=>[...document.querySelectorAll(s)],r=e=>e.getBoundingClientRect();
 q('.tt h1,.tt h2').forEach(e=>{let f=parseFloat(getComputedStyle(e).fontSize);while(r(e).width>1060&&f>24){f-=1;e.style.fontSize=f+'px';}});
-let k=0,sc=1;const shrink=()=>{sc-=.03;q('.b .d,.b .f,.b .o,.ft1,.cd .k,.cd .s,.cd .n,.sec,.pl,.eb,.tl').forEach(e=>{if(!e.dataset.f)e.dataset.f=parseFloat(getComputedStyle(e).fontSize);e.style.fontSize=(e.dataset.f*sc)+'px';});};
+let k=0,sc=1;const shrink=()=>{sc-=.03;q('.b .d,.b .f,.b .o,.ft1,.cd .k,.cd .s,.cd .n,.sec,.pl,.eb,.tl,.cr').forEach(e=>{if(!e.dataset.f)e.dataset.f=parseFloat(getComputedStyle(e).fontSize);e.style.fontSize=(e.dataset.f*sc)+'px';});};
 while(m.scrollHeight>m.clientHeight+1&&k++<12)shrink();
 if(m.scrollHeight>m.clientHeight+1)document.title+=' OVERFLOW';});"""
 html = html.replace("FITJS", FIT)

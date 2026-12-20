@@ -25,6 +25,15 @@ LEGACY_SHORT="Srila Prabhupada's ISKCON Global · many decades of legacy · led 
 EARLY="Early bird offer for the first 20 registrations – call 95053 88886 for details"
 ORIENT="Free orientation before you decide – on Zoom, Google Meet or in person, with the complete yatra details"
 ORIENT_SHORT="Free orientation · Zoom, Google Meet or in person"
+# Standard promise points (master template points 3-4, 13-14, 19-21, 25-28, 34-36). Shown on the brochure promise page.
+YATRIS="10,000+ yatris served over more than a decade"
+TRUSTED="Trusted by business leaders, doctors, lawyers, IAS officers, government officials, school founders, software engineers and senior citizens"
+PROMISE=[("Safety & support",["Doctor with the group – first-aid kit and oxygen cylinders","Travel insurance included","24×7 helpline throughout the yatra","WhatsApp group for each batch"]),
+("Comfort & care",["Pony, palki and porter arranged well in advance","Same-gender room sharing; single occupancy at extra cost","Escorted group flights from different cities","Welcome at the destination airport"]),
+("Easy booking",["Part payment and instalment plans","Special offers for families, groups and referrals","Early bird offer for the first 20 registrations","Free orientation before you decide"]),
+("Gifts & memories",["Welcome kit with lots of goodies","Take-home prasadam and goodies","Photo albums, videos, shorts and reels","Participation certificate"])]
+CARE_SHORT="Doctor & oxygen · Travel insurance · 24×7 helpline · Welcome kit & take-home prasadam"
+PAY_SHORT="Part payment & instalments · Family, group & referral offers · Travel insurance included"
 
 # Central Government gazetted holidays (DoPT O.M. 16 Jul 2026). Shown as a small line under batch dates.
 HOLIDAYS={"2027-01-26":"Republic Day","2027-03-10":"Id-ul-Fitr","2027-03-23":"Holi","2027-03-26":"Good Friday",

@@ -28,6 +28,7 @@ These rules come from the Hare Krishna Golden Temple yatra team. They apply to e
 - Put the yatra's strongest hook in the **kicker badge** on cover and poster (e.g. "Helicopter Yatra · Aarti at the Holy Cave").
 - Poster highlights: exactly 8 short lines, each under about 40 characters.
 - Every yatra carries the four standard marketing highlights: **ISKCON Global legacy** ("many decades of legacy" – never a year count), **led by ISKCON devotees**, **free orientation** (Zoom, Google Meet or in person) and the **early bird offer for the first 20 registrations** (call 95053 88886; no amount printed). The engine adds them; custom posters (batch posters, master posters) must add them by hand from `brand.py`.
+- Every yatra also carries the promise points from `brand.PROMISE` and the `YATRIS` line (10,000+ yatris over more than a decade). Posters show `CARE_SHORT`; price cards show `PAY_SHORT`. Inclusions must not contradict them (e.g. list travel insurance as included, never "any insurance" as excluded).
 - Always mention the spiritual programme: kirtans, bhajans, pastimes, sthala purana, interactive sessions, managed by temple devotees.
 
 ## Dates and booking

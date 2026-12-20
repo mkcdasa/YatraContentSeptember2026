@@ -46,9 +46,11 @@ POSTERFIT="""window.__fit=document.fonts.ready.then(()=>{
  const bar=q('.po .bar'),bk=q('.po .book'),ph=q('.po .ph'); ph.style.whiteSpace='nowrap';
  let g=0; const fs=e=>parseFloat(getComputedStyle(e).fontSize); const web=q('.po .web'); const tight=()=>bar.scrollWidth>bar.clientWidth+1||r(web).right>1080-34; while(tight()&&g++<60){ if(fs(bk)>19) bk.style.fontSize=(fs(bk)-1)+'px'; else if(fs(ph)>36) ph.style.fontSize=(fs(ph)-1)+'px'; else break; }
  const dt=q('.po .dates'),du=q('.po .dur'); if(dt&&du){let k=0;while(r(du).top>r(dt).bottom-12&&k++<30){dt.style.fontSize=(fs(dt)-1)+'px';du.style.fontSize=(fs(du)-1)+'px';}}
- const ex0=q('.po .ex'),eb=q('.po .ex .eb'),tr=q('.po .ex .trust'); if(eb&&tr){eb.style.whiteSpace='nowrap'; shrink(eb,()=>r(eb).width>1008,12); let j=0; while(r(ex0).bottom>r(bar).top-4&&j++<20){[tr,eb].forEach(e=>e.style.fontSize=(fs(e)-0.5)+'px');}}
+ const ex0=q('.po .ex'),eb=q('.po .ex .eb'),tr=q('.po .ex .trust'); if(eb&&tr){eb.style.whiteSpace='nowrap'; shrink(eb,()=>r(eb).width>1008,12);}
  const hl=q('.po .hl'),ex=q('.po .ex'); let f=19;
- while(r(hl).bottom>r(ex).top-6&&f>13){f-=0.5;hl.querySelectorAll('div').forEach(d=>d.style.fontSize=f+'px');}
+ while(r(hl).bottom>r(ex).top-6&&f>15){f-=0.5;hl.querySelectorAll('div').forEach(d=>d.style.fontSize=f+'px');}
+ const cr=q('.po .ex .care'); let j=0; while(r(hl).bottom>r(ex).top-6&&j++<24){[tr,eb,cr].forEach(e=>{if(e)e.style.fontSize=(fs(e)-0.5)+'px';});}
+ while(r(hl).bottom>r(ex).top-6&&f>12){f-=0.5;hl.querySelectorAll('div').forEach(d=>d.style.fontSize=f+'px');}
 });"""
 BRAND_I18N=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","assets","i18n")
 TOKRE=re.compile(r"[A-Za-z][A-Za-z/'’-]*")

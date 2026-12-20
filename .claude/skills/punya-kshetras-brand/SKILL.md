@@ -40,7 +40,7 @@ Everything brand-related is fixed here, so every yatra looks and reads the same.
 ## Rules that are easy to forget
 - Poster `hl` must have **exactly 8** short lines. Itinerary `special` takes 2 or 4 items; the 4 brand promise cards are added automatically.
 - The yatri itinerary never shows timings.
-- Every piece shows the ISKCON Global logo and the four marketing highlights (ISKCON Global legacy – "many decades", led by ISKCON devotees, free orientation, early bird for the first 20). The engine adds them; hand-made posters must include them too. Dates always carry weekdays; set `start_date` so Sat/Sun and holidays are shown.
+- Every piece shows the ISKCON Global logo and the four marketing highlights (ISKCON Global legacy – "many decades", led by ISKCON devotees, free orientation, early bird for the first 20). The engine also adds the "Our Promise" page (`PROMISE`), the 10,000+ yatris line (`YATRIS`), the poster care strip (`CARE_SHORT`) and the price-card payment line (`PAY_SHORT`). The engine adds them; hand-made posters must include them too. Dates always carry weekdays; set `start_date` so Sat/Sun and holidays are shown.
 - Write all-inclusive wording only: never "group pays", "complimentary", "MAP", "pay at counter", "optional (book online)".
 - Say "probable" for restaurants and "as allotted" for anything a temple board controls.
 - If the team changes a fact (a place removed, a price, an Aarti arrangement), change it everywhere: brochure, poster, itinerary, translations, and any living doc, Excel sheet or SQL content made for that yatra.

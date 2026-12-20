@@ -30,8 +30,9 @@ html,body{background:#000}
 .po .hl{position:absolute;top:948px;left:60px;right:60px;display:grid;grid-template-columns:1fr 1fr;gap:10px 30px}
 .po .hl div{font-size:19px;line-height:1.15;padding-left:32px;position:relative}
 .po .hl div:before{content:"\\2605";position:absolute;left:0;color:var(--orange);font-size:24px}
-.po .ex{position:absolute;top:1112px;left:36px;right:36px;text-align:center}
+.po .ex{position:absolute;bottom:128px;left:36px;right:36px;text-align:center}
 .po .ex .trust{background:linear-gradient(90deg,#FFE082,#FFD54F,#FFB300);color:#2A0D3D;border-radius:16px;padding:9px 16px;font-family:Montserrat;font-weight:700;font-size:18px;line-height:1.3}
+.po .ex .care{margin-top:8px;background:#fff;color:#2A0D3D;border-radius:14px;padding:6px 14px;font-family:Montserrat;font-weight:700;font-size:16.5px;line-height:1.3}
 .po .ex .eb{display:inline-block;margin-top:10px;background:linear-gradient(90deg,#B9F6CA,#69F0AE);color:#2A0D3D;border-radius:30px;padding:6px 22px;font-family:Montserrat;font-weight:800;font-size:19px}
 .po .dates small{display:block;font-size:17px;font-weight:600;letter-spacing:0;color:var(--coral);margin-top:-2px}
 .po .bar{position:absolute;left:0;right:0;bottom:0;height:118px;line-height:1;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 36px}
@@ -53,7 +54,7 @@ def poster(pk):
 {circ}
 <div class="when"><span class="dates">{E(pk["dates"])}{f'<small>{E(pk["dates_off"])}</small>' if pk["dates_off"] else ""}</span><span class="dur">{E(pk["duration"])}</span><div class="route">{E(pk["tagline"])}</div><div>{'<span class="price" style="font-size:34px;line-height:1.05;padding:6px 24px 8px">Limited Seats <small style="display:block;font-size:17px">Call for package details</small></span>' if __import__("os").environ.get("NOPRICE")=="1" else f'<span class="price">{E(pk["price"])} <small>{E(c["price_small"])}</small></span>'}{f'<span class="reg">{c["reg"]}</span>' if c["reg"] else ""}</div></div>
 <div class="hl">{hl}</div>
-<div class="ex"><div class="trust">{E(LEGACY_SHORT)}{" · " + E(ORIENT_SHORT) if pk["orientation"] else ""}</div>{f'<div class="eb">★ {E(EARLY)}</div>' if pk["early"] else ""}</div>
+<div class="ex"><div class="trust">{E(LEGACY_SHORT)} · {E(YATRIS)}{" · " + E(ORIENT_SHORT) if pk["orientation"] else ""}</div><div class="care">{E(CARE_SHORT)}</div>{f'<div class="eb">★ {E(EARLY)}</div>' if pk["early"] else ""}</div>
 <div class="bar"><span class="book">{E(CTA)}</span><span class="ph" style="flex-direction:row;align-items:center;gap:14px">{PHONE_SVG.format(w="46",c="#3A1452",s="")}{CONTACT["phone"]}</span><span class="web">{CONTACT["web1"]}<br>{CONTACT["web2"]}<br>{CONTACT["social"]}</span></div>
 </div></body></html>'''
 if __name__=="__main__":
