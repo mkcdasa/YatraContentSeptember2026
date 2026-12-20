@@ -1,61 +1,61 @@
 ---
-date: 2026-12-09T23:20:43.351Z
+date: 2026-12-20T15:34:11.761Z
 project: YatraContentSeptember2026
-session: a2c47e0d
+session: 630bec9d
 schema_version: 1
-next_steps_count: 5
+next_steps_count: 4
 has_blockers: false
-keywords: kailash manasarovar, google sheet, drik panchang, special day, batch dates, haridwar, vaishno devi, punya kshetras
-headline: Goal: produce HKGT/Punya Kshetras yatra marketing + ops content (posters, brochures, itineraries, sheets) in repo YatraC
+keywords: yatra brochures, temples page, promise page, kailash guide, punya-kshetras-brand, vaishno devi, haridwar, i18n
+headline: Goal: ISKCON-branded yatra collateral (brochures, posters, itineraries, WhatsApp texts) for Kailash guides/11D, Vaishno 
 ---
 
 # Session Handoff Snapshot
-> **Generated:** 12/9/2026, 11:20:43 PM
+> **Generated:** 12/20/2026, 3:34:11 PM
 
 ## 🎯 High-Level Objective
-* **Goal:** Goal: produce HKGT/Punya Kshetras yatra marketing + ops content (posters, brochures, itineraries, sheets) in repo YatraContentSeptember2026, branch claude/pensive-galileo-twgsa0. Intent: team sells pilgrimages; content must be accurate (dates, prices, festivals) and on-brand. Latest unit: Kailash Manasarovar 2027 operator quotation turned into Google Sheet with special-day info per batch.
+* **Goal:** Goal: ISKCON-branded yatra collateral (brochures, posters, itineraries, WhatsApp texts) for Kailash guides/11D, Vaishno Devi 4D/8D, Haridwar — priced + no-price, en/te/hi/kn/ta. Intent: consistent trust/USP messaging + full temple list on every yatra to convert pilgrims.
 
 ## 📌 Current State & Next Steps
-* **Status:** Done: sheet built, formatted, verified via get_values; special days filled for all batches + aerial. Remaining: user to confirm trip durations and Mahashivratri date; several older pending items await user replies.
-* **Next Action:** Get user confirmation of Heli/Overland trip durations; if changed, rerun build.py and rewrite Batch Dates K:L
+* **Status:** Done: all requested content, rebuilds, delivery, push. Remaining: native-speaker proofreading; photos missing for Brahmaputra, Doleshwor Mahadev; confirm 11D Manasarovar pujas; testimonials awaited (reminder 22 Dec 2026, trigger trig_016t3XmRbTah8WjnuiwcV8Sv).</currentStatus>
+<parameter name="keyDecisions">["Decision: engine optional PKG['temples'] = (region, name, what, [puja chips], img|None), page after places; photo strip if <=12 items — Reason: reusable for all future yatras", "Decision: Kailash guide temples in guide/content.py TEMPLES (overland in user order, heli derived) — Reason: guides are custom generators, not engine", "Decision: Pitru tarpanam + holy bath only on guides' Manasarovar, not 11D package — Reason: 11D itinerary only says puja by the lake; user unconfirmed", "Decision: Indian-language headings swap A/B halves (Our promise/to every yatri; Temples/you will visit) — Reason: natural word order", "Decision: brand PROMISE porter line ends '– paid separately'; excl lists say same — Reason: user said porterage paid separately on all yatras", "Decision: travel insurance in Kailash inclusions; exclusion reworded to medical beyond insurance cover — Reason: user confirmed", "Decision: Kailash WHY box drops Free orientation + Family-like yatra — Reason: page overflow; covered elsewhere"]
+* **Next Action:** Get native-speaker proofreading of te/hi/kn/ta promise + temple strings
 
 ### Remaining Queue
-- [ ] Confirm with operator: Mahashivratri 5 Mar (quotation) vs Sat 6 Mar (Drik); USD 3,250 ex KTM; NRI GST
-- [ ] Pending older: Vaishno Devi flight card on posters/itineraries (8D source lost, needs rebuild)
-- [ ] Pending older: remove PK/HKGT text mentions in Haridwar PDFs?; Haridwar Day 2 ritual timings; original ISKCON logo file
-- [ ] Pending older: Kailash visa/permit/insurance inclusion + registration close date; Indore team terms/email/address
+- [ ] Ask user for photos of Brahmaputra and Doleshwor Mahadev; add to guide/img and TEMPLES img keys
+- [ ] Confirm whether 11D package includes Rudrabhishekam/Pitru tarpanam/holy bath; update PKG temples chips
+- [ ] On 22 Dec 2026 collect testimonials + children's policy; add testimonials page
 
 ## 🛠️ Modified Files Delta
-* .claude/settings.json: new; permissions.allow for mcp__Google_Sheets__*, mcp__Google_Drive__*, mcp__Google_Docs__*, mcp__Google_Slides__*
+* .claude/skills/punya-kshetras-brand/engine/brand.py: YATRIS, TRUSTED, PROMISE, CARE_SHORT, PAY_SHORT; porter line paid separately
+* .claude/skills/punya-kshetras-brand/engine/gen.py: promise page, temples page + TPCSS, back-page YATRIS, pay line
+* .claude/skills/punya-kshetras-brand/engine/poster.py + i18n.py: care strip + fit loop
+* .claude/skills/punya-kshetras-brand/assets/i18n/{te,hi,kn,ta}.json: promise + temples strings
+* .claude/skills/punya-kshetras-brand/{SKILL.md,reference/brand.md,reference/content-rules.md,engine/PACKAGE_SPEC.md}: docs for new fields/rules
+* yatras/kailash-mansarovar-2027/guide/{content.py,make_guide.py,make_poster.py,make_master.py,make_gallery.py,guide.css}: USPS doctor, promise page, temples page, insurance, porter excl, Doleshwor day 2, care strips
+* yatras/*/package.py: PKG['temples'] appended; Haridwar/11D porterage excl; 11D travel insurance
+* yatras/*/i18n/{te,hi,kn,ta}.json: temple strings
+* yatras/haridwar-ardh-kumbh-2027/{batch_poster.py,whatsapp/*.txt}: care strip, new lines
+* docs/**: rebuilt PDFs/JPGs, skill zip
 
 ## 🚫 Failed Approaches (DO NOT RETRY)
-* Approach: updateSpreadsheetProperties locale en_IN → Result: 'Unsupported locale' rejected whole batch → Lesson: set only timeZone; use custom number pattern for lakhs
-* Approach: write '+ GST' text via update_values → Result: #NAME? (parsed as formula) → Lesson: avoid leading + / = in text cells, use 'Plus GST' or apostrophe
+* Approach: separate care strip div on Kailash master poster → Result: USP row clipped under footer → Lesson: merge into trust box as small line, shorten text, shift body top
+* Approach: Haridwar WhatsApp payment line from missing brand key → Result: 'None' written → Lesson: compose from existing PROMISE item translations
+* Approach: zip Vaishno via find *Vaishno* → Result: picked Indore files → Lesson: exclude Indore path
 
 ## 🔑 Crucial Context & Implicit Rules
-* Commit trailer: Co-Authored-By Claude Opus 5.5 + Claude-Session link; push with git push -u origin claude/pensive-galileo-twgsa0; Stop hook expects all changes committed/pushed
-* Brand engine: .claude/skills/punya-kshetras-brand/engine (build.sh, brandmode.py, i18n); node scripts must be .cjs (package.json type module)
-* Languages: English, Telugu, Hindi, Kannada, Tamil
-* Drik Panchang 2027 PDF: 2 pages/month, even page = grid, odd page = festival list (Mar p7 … Oct p21); Bengaluru Amanta
-* Sheets: get_spreadsheet returns no revisionId; send batch updates without writeControl
-
-## Key Decisions
-- Decision: Heli=11 days, Overland=14 days in yellow Duration column — Reason: quotation gives start dates only; operator screenshot shows 10N/11D heli; overland length unknown
-- Decision: special days written as static text computed in scratchpad km/fest.py + build.py — Reason: Drik festival data not in sheet; must re-run if durations change
-- Decision: excluded Ishti, Anvadhan, Chandra Darshana; kept Ekadashi/Purnima/Amavasya/Pradosh/Sankranti/Sankashti/major festivals; listed Smarta + Vaishnava Kamika Ekadashi — Reason: ISKCON audience, match screenshot style
-- Decision: Drik dates override user screenshot — Reason: screenshot had wrong dates (Janmashtami 22 Aug vs Drik 25 Aug, Varalakshmi 11 vs 13 Aug)
-- Decision: '3250&' read as USD 3,250 and NRI tax marked 'Not stated' — Reason: PDF typo/silence; flagged in sheet note
-- Decision: lakh grouping via custom pattern [>=100000]##\,##\,##0;##,##0 — Reason: en_IN locale rejected by API
-
-## 🙋 User Contribution (human-authored)
-Supplied ISKCON 2027 Quotation PDF, operator 10N/11D heli screenshot with special days, Drik Panchang 2027 PDF + website link; asked for proper Google Sheet with 2027 year and special day/date per batch; asked to stop permission prompts and approved adding settings rules.
+* Rebuild all: bash scratchpad all.sh (Kailash render.sh priced+NOPRICE, 11D engine, deliver_vaishno.sh x2, hall.sh Haridwar, WhatsApp copy)
+* chk.js output [] = no overflow; page numbers 1-based
+* Final zips in scratchpad final/; skill zip excludes __pycache__/node_modules/build/out
+* Testimonial names never printed without written permission
 
 ## 🙋 User Decisions (made by the human)
-- **Add Google connector allow rules to project settings**
-  - Reason: Too many approval prompts; blanket approval intended
+- **Kailash includes travel insurance; porterage paid separately on all yatras**
+  - Reason: stated by user
+- **Add section listing all temples/places visited, with given Kailash overland list incl. Rudrabhishekam, Pitru tarpanam, holy bath at Manasarovar**
+  - Reason: showcase places better
 
 ## Summary
-Kailash quotation PDF → Google Sheet https://docs.google.com/spreadsheets/d/1kwKmgTsAMbBdFxdvxy0skTAETEOZiw13OihfDK0uR-E. Tabs: Quotation (sheetId 0, pricing/group/FOC/departure counts via COUNTIF/MINIFS), Batch Dates (1; 45 departures A-L: S.No, date, day, month, category, mode, package, visa, Duration, End Date formula, Special Day, Special Date), Month-wise View (2; FILTER+TEXTJOIN grid May-Sep + aerial block), Aerial Darshan (3; 12 flights, special day F:G). Special days from user's 2027 Drik Panchang PDF festival list pages. Added .claude/settings.json allowing Google Sheets/Drive/Docs/Slides MCP tools (commit 9aed84f pushed).
+Added promise points (10,000+ yatris, doctor/oxygen, insurance, 24x7 helpline, part payment, welcome kit, memories) as engine promise page + poster care strip + price-card pay line; Kailash custom generators updated. Added "Temples & holy places you will visit" page to all yatras (engine PKG temples field; Kailash guide TEMPLES). Porterage/pony/palki = arranged in advance, paid separately. Kailash insurance included. Translations via subagents. All rebuilt, delivered to docs/, zips sent, pushed (cd5bb94, e903233).
 
 ---
 *A short hint surfaces on session start; full context loads only if your next prompt matches a keyword above, or via manual `/handoff-resume`. The same record is available as a sibling `.json` file for external tools.*
