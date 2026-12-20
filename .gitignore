@@ -19,3 +19,4 @@ supabase/seed/*.sql
 yatras/*/build/
 yatras/*/out/
 .handoff/.injected
+__pycache__/
