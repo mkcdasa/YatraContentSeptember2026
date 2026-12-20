@@ -127,9 +127,10 @@ PKG = {'key': 'kmy',
           'All transport in Tibet, including the 90 km Mansarovar parikrama by bus',
           'Yatra travel kit (duffel bag and more)',
           'Yatra briefings, document check and support at the borders',
-          'Tour leader throughout; daily kirtan and sthala purana'],
+          'Tour leader throughout; daily kirtan and sthala purana',
+          'Travel insurance'],
  'excl': ['Travel to Lucknow and back (flights or train)',
-          'Pony and porter on the Kailash parikrama (arranged on request)',
+          'Pony and porter on the Kailash parikrama (arranged in advance, paid separately)',
           'Optional Ashtapad visit – ₹6,500 extra',
           'Yatris not doing the Kailash parikrama and staying back at Darchen – ₹6,500 extra',
           'Extra stay or transport caused by weather, flight delays or government orders',
@@ -245,3 +246,6 @@ PKG = {'key': 'kmy',
   'places': [('Lucknow airport / railway station', 'Chaudhary Charan Singh International Airport, Lucknow', 'Drop-off for return journeys')],
   'acts': ['Farewell with the blessings of Mahadev – Har Har Mahadev!']}],
                'footer_closing': 'Har Har Mahadev!'}}
+
+# Temples & holy places page (region, name, what, [special pujas], img key)
+PKG['temples'] = [('Lucknow · Nepalgunj', 'Hanuman Setu Mandir, Lucknow', 'Darshan of Sri Hanuman on the Gomti for a safe yatra', [], 'lucknow'), ('Lucknow · Nepalgunj', 'Bageshwari Temple, Nepalgunj', 'Evening darshan before the flight to Simikot', [], 'nepalgunj'), ('Tibet · Kailash Manasarovar', 'Most auspicious Lake Manasarovar', 'First darshan of Kailash and puja by the lake', [], 'mansarovar'), ('Tibet · Kailash Manasarovar', 'Parikrama of Lake Manasarovar', '90 km around the holy lake by bus', [], 'mansarovar2'), ('Tibet · Kailash Manasarovar', 'Rakshastal', 'The lake beside Manasarovar', [], 'rakshastal'), ('Tibet · Kailash Manasarovar', 'Ashtapad', 'Closest darshan of Mount Kailash (optional, ₹6,500)', [], 'kora'), ('Tibet · Kailash Manasarovar', 'Yam Dwar', 'Start of the parikrama, darshan of the South Face', [], 'chortens'), ('Tibet · Kailash Manasarovar', 'Dirapuk – North Face of Kailash', 'The North Face in the evening light', [], 'dirapuk'), ('Tibet · Kailash Manasarovar', 'Dolma La Pass', 'Highest point of the parikrama, about 18,600 ft', [], 'dolma'), ('Tibet · Kailash Manasarovar', 'Gauri Kund', 'The emerald lake of Mother Parvati', [], 'gaurikund'), ('Tibet · Kailash Manasarovar', 'Parikrama of Mount Kailash', 'About 40 km in 3 days via Dirapuk, Dolma La and Zuthulpuk', [], 'kailash')]

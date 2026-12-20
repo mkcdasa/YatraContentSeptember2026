@@ -55,3 +55,8 @@ These rules come from the Hare Krishna Golden Temple yatra team. They apply to e
 ## Before you call anything finished
 - Run the overflow check (the build does this) and look at the cover, the price page and the poster.
 - Search the text for banned words (see Pricing) and for any place the team removed.
+
+## Temples & holy places
+
+- Every yatra lists **all** temples and holy places visited (package field `temples`), grouped by region and in route order, with the special pujas done at each (sankalpa, archana, Rudrabhishekam, homa, Pitru tarpanam, holy bath) shown as chips. Optional or add-on places say so (e.g. "optional add-on").
+- Porterage, pony and palki are **arranged in advance but paid separately** on every yatra – say so in exclusions.

@@ -129,6 +129,20 @@ hl = "".join(f"<li>{E(x)}</li>" for x in HIGHLIGHTS[P["key"]])
 ph3 = "".join(f'<div class="hp">{img(k)}</div>' for k in (["kailash","mansarovar","dolma"] if P["key"]=="heli" else ["pashupatinath","mansarovar","dolma"]))
 page("Highlights", f'''{head("Yatra","Highlights")}<div class="hlwrap"><ul class="tick star hl">{hl}</ul><div class="hphotos">{ph3}</div></div>''')
 
+# ---------- temples & holy places ----------
+TPL_SVG = '<svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2l1.6 3.2H10.4zM8 6h8l1 3H7zM6 10h12v2H6zm1 3h10v7h-3v-4h-4v4H7zM4 21h16v1H4z"/></svg>'
+TC = ["#E65100", "#C2185B", "#6A1B9A", "#0277BD", "#00838F", "#2E7D32", "#AD1457", "#5D4037"]
+tl = TEMPLES[P["key"]]; tg = ""; last = None
+for i, (reg, nm, wh, pj, ik) in enumerate(tl):
+    if reg != last:
+        tg += f'<div class="treg">{E(reg)}</div>'; last = reg
+    th = img(ik) if ik else TPL_SVG
+    ch = "".join(f'<i>{E(x)}</i>' for x in pj)
+    if NRIV and nm.startswith("Shri Ram"): wh = "On the complimentary buffer day, if we return on time (Kathmandu temples for NRIs ex Kathmandu)"
+    tg += f'<div class="tcard"><div class="tth" style="background:{TC[i % 8]}">{th}<span>{i+1}</span></div><div><b>{E(nm)}</b><small>{E(wh)}</small>{f"<div class=tch>{ch}</div>" if ch else ""}</div></div>'
+tph = ('<div class="tphs">' + "".join(f'<div>{img(k)}</div>' for k in ["kailash", "gaurikund", "darchen"]) + "</div>") if len(tl) <= 12 else ""
+page("Temples & Holy Places", f'''{head("Temples & Holy Places","you will visit")}<p class="lead">All {len(tl)} temples and holy places on this yatra, with the special pujas we perform for you and your family.</p><div class="tgrid">{tg}</div>{tph}''')
+
 # ---------- 4 price & key facts ----------
 if NP:
     PRICEL = f'<div class="amt" style="font-size:20pt;line-height:1.2">Call {CONTACT["phone"]}</div><div class="pn">for package details and booking</div>'
@@ -254,6 +268,7 @@ page("Spiritual Programme", f'''{head("Curated Special","Experiences")}
 <div class="grid2"><div class="card"><h3 class="h3s">Our spiritual programme</h3><ul class="tick star sp2">
 <li><b>Sankalpa – Archana – Puja</b> for all your family members</li>{sp_extra}
 <li><b>Group Hawan / Homam, Puja and Rudrabhishekam</b> near Lake Mansarovar</li>
+<li><b>Pitru tarpanam</b> and <b>holy bath</b> at Lake Manasarovar</li>
 <li>Ecstatic kirtans and bhajans every day</li><li>Sthala purana narrations in Telugu, Hindi and English</li>
 <li>Stories connected to each holy place from the Ramayana, Mahabharata and Srimad Bhagavatam</li><li>Vedic games and gifts</li>
 <li>Satsang, pastime narrations, storytelling, katha and sadhu sanga</li>

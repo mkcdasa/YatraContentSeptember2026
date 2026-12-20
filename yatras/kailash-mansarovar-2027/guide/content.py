@@ -157,6 +157,7 @@ OVERLAND = dict(
        "Special darshan at <b>Guhyeshwari Shakti Peeth</b>, close to Pashupatinath.",
        "Darshan of <b>Budhanilkantha – Jal Narayan</b>: Lord Vishnu reclining on Sesha Naga in a sacred pond.",
        "Darshan at <b>Sri Radha Krishna Temple, ISKCON Kathmandu</b> in Budhanilkantha.",
+       "Darshan at <b>Doleshwor Mahadev</b>, revered as the head of Kedarnath.",
        "Detailed yatra briefing at 7 pm; the yatra goodies kit is handed over."],
   stay="5-star hotel, Kathmandu · twin sharing",meals="Breakfast · Lunch · Dinner"),
  dict(n=3,t="Kathmandu – Kodari – Nyalam",meta="About 164 km by private AC bus · Nyalam 3,750 m (12,300 ft)",img=[],
@@ -274,6 +275,7 @@ EXCL_COMMON=["Pony / horse for the complete 3-day Kailash parikrama – approx. 
  "Medical expenses or emergencies beyond the travel insurance cover",
  "Visa splitting and transport charges for leaving Tibet early",
  "Evacuation, rescue or other costs due to natural calamities or unforeseen situations",
+ "Porter on the Kailash parikrama – arranged in advance, paid separately",
  "Personal expenses; donations or tips to guides, Sherpas, drivers, cooks, porters, priests or staff",
  "GST 5% and TCS 2% (TCS can be claimed in your Income Tax Return)",
  "Anything not mentioned under inclusions"]
@@ -368,3 +370,32 @@ USPS = [("ISKCON Global · decades of legacy", "Led by ISKCON leaders – monks,
  ("Portable toilets on parikrama", "We try to provide them, subject to permission from the Chinese authorities"),
  ("Free orientation", "Zoom, Google Meet or in-person meeting with the full yatra details before you decide"),
  ("Nepal add-ons", "Muktinath, Lumbini, Janakpur and a 1-hour Mount Everest aerial darshan flight from Kathmandu")]
+
+# Temples & holy places on each route: (region, name, where / what, [special pujas], img key or None)
+MANAS_PUJA = ["Rudrabhishekam", "Special sankalpa, archana & puja", "Pitru tarpanam", "Holy bath in the lake"]
+TIBET_PLACES = [
+ ("Tibet · Kailash Manasarovar", "Most auspicious Lake Manasarovar", "The holiest lake – darshan, snan and puja on its shores", MANAS_PUJA, "mansarovar"),
+ ("Tibet · Kailash Manasarovar", "Parikrama of Lake Manasarovar", "90 km around the holy lake by bus", [], "mansarovar2"),
+ ("Tibet · Kailash Manasarovar", "Rakshastal", "The lake beside Manasarovar, where Ravana did tapasya", [], "rakshastal"),
+ ("Tibet · Kailash Manasarovar", "Most auspicious Mount Kailash", "Darshan of the South Face – the abode of Lord Shiva", [], "southface"),
+ ("Tibet · Kailash Manasarovar", "Yam Dwar", "The gate of Yamaraja – the parikrama starts here", [], "chortens"),
+ ("Tibet · Kailash Manasarovar", "Parikrama of Mount Kailash", "About 44 km in 3 days via Dirapuk, Dolma La Pass and Zutulpuk", [], "dolma"),
+ ("Tibet · Kailash Manasarovar", "Nandi Parvat", "Special darshan of Nandi, facing Lord Shiva on Kailash", [], "kailash2"),
+ ("Tibet · Kailash Manasarovar", "Ashtapad darshan", "The closest possible darshan of Mount Kailash (optional add-on)", [], "kora"),
+]
+TEMPLES = {
+ "overland": [
+  ("Kathmandu · Nepal", "Pashupatinath Temple", "The sacred Jyotirlinga on the holy Bagmati river", ["Special Rudrabhishekam", "Special Rudra Homa"], "pashupatinath"),
+  ("Kathmandu · Nepal", "Guhyeshwari Shakti Peeth", "Shakti Peeth close to Pashupatinath", ["Special sankalpa, archana & puja"], "guhyeshwari"),
+  ("Kathmandu · Nepal", "Budhanilkantha – Jal Narayan", "Lord Vishnu (Chalanarayana Swami) reclining on Sesha Naga", ["Special archana, puja & sankalpa"], "budhanilkantha"),
+  ("Kathmandu · Nepal", "Sri Sri Radha Krishna Temple", "ISKCON Kathmandu, Budhanilkantha", [], "iskconktm"),
+  ("Kathmandu · Nepal", "Patan Durbar Square", "Royal square of temples and palaces", [], "durbar"),
+  ("Kathmandu · Nepal", "Sri Krishna Mandir, Patan", "17th-century stone-carved Krishna temple", [], "krishnamandir"),
+  ("Kathmandu · Nepal", "Doleshwor Mahadev", "Revered as the head of Kedarnath, Bhaktapur", [], None),
+  ("Tibet · Kailash Manasarovar", "Brahmaputra River", "The holy Yarlung Tsangpo, on the drive to Saga", [], None),
+ ] + TIBET_PLACES,
+ "heli": [
+  ("Nepalgunj · Nepal", "Bageshwari Shakti Peeth", "Shakti Peeth in Nepalgunj, on the way to Simikot", ["Special puja, sankalpa & archana"], "nepalgunj"),
+ ] + TIBET_PLACES + [
+  ("Ayodhya · India", "Shri Ram Janmabhoomi Mandir & Ayodhya temples", "On the complimentary buffer day, if we return on time", [], None),
+ ]}

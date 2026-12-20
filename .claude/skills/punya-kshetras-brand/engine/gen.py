@@ -160,6 +160,32 @@ def places(pk,n,T):
     return f'''<div class="page">{chrome(pk,"Holy Places You Will Visit","Darshan, history and natural beauty",n,T)}<div class="body">
 <h2 class="sec-title">Sacred places<span class="script">on this yatra</span></h2><div class="orn left"><span></span></div>
 <div class="grid3" style="gap:3.5mm">{cells}</div></div></div>'''
+TPL_SVG='<svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2l1.6 3.2H10.4zM8 6h8l1 3H7zM6 10h12v2H6zm1 3h10v7h-3v-4h-4v4H7zM4 21h16v1H4z"/></svg>'
+def temples(pk,n,T):
+    tl=pk["temples"]; cols=["#E65100","#C2185B","#6A1B9A","#0277BD","#00838F","#2E7D32","#AD1457","#5D4037"]; g=""; last=None
+    for i,t in enumerate(tl):
+        reg,nm,wh=t[0],t[1],t[2]; pj=t[3] if len(t)>3 else []; ik=t[4] if len(t)>4 else None
+        if reg!=last: g+=f'<div class="treg">{E(reg)}</div>'; last=reg
+        th=img(ik) if ik and ik in IMG else TPL_SVG
+        ch="".join(f"<i>{E(x)}</i>" for x in pj)
+        g+=f'<div class="tcard"><div class="tth" style="background:{cols[i%8]}">{th}<span>{i+1}</span></div><div><b>{E(nm)}</b><small>{E(wh)}</small>{f"<div class=tch>{ch}</div>" if ch else ""}</div></div>'
+    ks=[k for k,_,_ in pk["places"] if k in IMG][:3]
+    ph=f'<div class="grid3" style="gap:3mm;margin-top:5mm">{"".join(photo(k,"62mm" if len(tl)<=8 else "48mm") for k in ks)}</div>' if len(tl)<=12 and len(ks)==3 else ""
+    return f'''<div class="page">{chrome(pk,"Temples & Holy Places","Every darshan on this yatra",n,T)}<div class="body">
+<h2 class="sec-title">Temples &amp; holy places<span class="script">you will visit</span></h2><div class="orn left"><span></span></div>
+<p class="tlead">Every temple and holy place on this yatra – with the special pujas we perform for you and your family.</p>
+<div class="tgrid">{g}</div>{ph}</div></div>'''
+TPCSS=""".tlead{font-size:10pt;margin:0 0 3mm}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm 4mm}
+.treg{grid-column:1/-1;font-family:Montserrat;font-weight:800;font-size:9pt;letter-spacing:.5mm;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,var(--plum2),#AD1457);border-radius:2mm;padding:1.4mm 3.5mm;margin-top:1mm}
+.tcard{display:flex;gap:3mm;align-items:center;background:#fff;border-radius:3mm;padding:2mm;box-shadow:0 .6mm 2mm rgba(58,20,82,.12);min-height:16mm}
+.tth{flex:none;width:16mm;height:16mm;border-radius:50%;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
+.tth img{width:100%;height:100%;object-fit:cover;position:static}.tth svg{width:9mm;height:9mm}
+.tth span{position:absolute;right:0;bottom:0;width:6mm;height:6mm;border-radius:50%;background:var(--gold2);color:var(--plum);font-family:Montserrat;font-weight:800;font-size:7.5pt;display:flex;align-items:center;justify-content:center;border:.4mm solid #fff}
+.tcard b{display:block;font-family:Montserrat;font-size:9.2pt;color:var(--plum);line-height:1.25}
+.tcard small{display:block;font-size:7.9pt;line-height:1.35;color:#4a3f50;margin-top:.5mm}
+.tch{display:flex;flex-wrap:wrap;gap:1mm;margin-top:1mm}.tch i{font-style:normal;font-family:Montserrat;font-weight:700;font-size:7pt;color:#5D2E00;background:linear-gradient(90deg,#FFE082,#FFB300);border-radius:3mm;padding:.5mm 2mm}
+"""
 def flights_card(pk):
     if not pk["flights"]: return ""
     li="".join(f"<li>{E(x)}</li>" for x in pk["flights"])
@@ -292,12 +318,13 @@ def brochure(pk):
     rows=load_rows(pk)
     pages=[]
     meals_n=len([r for r in rows if r[3] in ('Breakfast','Lunch','Dinner')])
-    T=7+len(pk["daypages"])+3+(1 if meals_n>12 else 0)
+    T=7+len(pk["daypages"])+3+(1 if meals_n>12 else 0)+(1 if pk.get("temples") else 0)
     pages.append(cover(pk))
     pages.append(welcome(pk,2,T)); pages.append(journey(pk,3,T))
     n=4
     for d in pk["daypages"]: pages.append(daypage(pk,d,rows,n,T)); n+=1
     pages.append(places(pk,n,T)); n+=1
+    if pk.get("temples"): pages.append(temples(pk,n,T)); n+=1
     pages.append(incl(pk,rows,n,T)); n+=1
     if meals_n>12: pages.append(mealpage(pk,rows,n,T)); n+=1
     pages.append(why(pk,n,T)); n+=1
@@ -307,7 +334,7 @@ def brochure(pk):
     html_so_far="".join(pages); used=set(k for k in IMG if IMG[k].get("credit") and IMG[k]["src"] in html_so_far)
     credits="; ".join(sorted(set(IMG[k]["credit"] for k in used)))
     pages.append(back(pk,n,T,credits))
-    css=open("style.css").read()+CSS_EXTRA+COVER_CSS+JCSS+WCSS+PCSS+FCSS+TCSS+BCSS
+    css=open("style.css").read()+CSS_EXTRA+COVER_CSS+JCSS+WCSS+PCSS+TPCSS+FCSS+TCSS+BCSS
     return f'<!doctype html><html><head><meta charset="utf-8"><title>{E(pk["title"])} {E(pk["title2"])}</title><style>{css}</style></head><body>{"".join(pages)}{FIT}</body></html>'
 if __name__=="__main__":
     open("brochure.html","w").write(brochure(PK)); print("wrote brochure.html")

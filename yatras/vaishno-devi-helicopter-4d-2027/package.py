@@ -231,3 +231,6 @@ PKG = {'key': 'vd4',
                             'We arrange the Atka Aarti at the main temple once for the group (evening or morning), so you spend more time before '
                             'Mata Rani')],
                'footer_closing': 'Jai Mata Di!'}}
+
+# Temples & holy places page (region, name, what, [special pujas], img key)
+PKG['temples'] = [('Jammu', 'Sri Raghunath Temple', 'Temple of Sri Rama, Sita and Lakshmana, with rare saligrama shilas', [], 'jammu2'), ('Jammu', 'Ranbireshwar Temple', 'Tall Shiva lingam and twelve crystal lingams', [], None), ('Katra · Trikuta mountain', 'Mata Vaishno Devi Holy Cave, Bhawan', 'Darshan of the three holy Pindis', ['Atka Aarti for the group'], 'bhawan'), ('Katra · Trikuta mountain', 'Bhairon Baba Temple', 'By ropeway – the yatra is complete only after this darshan', [], 'ropeway'), ('Katra · Trikuta mountain', 'Banganga', 'Where the Mother brought forth water with an arrow', [], 'banganga'), ('Katra · Trikuta mountain', 'Darshani Deodi', 'The traditional gateway of the Vaishno Devi yatra', [], None)]

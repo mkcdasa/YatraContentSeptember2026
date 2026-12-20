@@ -93,7 +93,7 @@ PKG = {'key': 'hak',
           'Guided darshan, Hari-kathā and kirtan by devotees'],
  'excl': ['Flight ticket charges to Dehradun and back',
           'Transfers from Delhi Airport (can be arranged for groups travelling together)',
-          'Personal offerings, shopping and tips',
+          'Personal offerings, shopping, tips and porterage (paid separately)',
           'Anything not listed under inclusions',
           'GST 5%'],
  'flights': ['Arrive Dehradun Airport by 12 noon on Day 1',
@@ -151,3 +151,6 @@ PKG = {'key': 'hak',
               ('Dehradun Airport', 'Dehradun Airport (Jolly Grant)', 'Drop for return flights after 4 pm')],
    'acts': ['Closing kirtan – Har Har Gange!']}],
                'footer_closing': 'Har Har Gange!'}}
+
+# Temples & holy places page (region, name, what, [special pujas], img key)
+PKG['temples'] = [('Haridwar · Kankhal', 'Daksheshwar Mahadev', 'Kankhal – the Daksha Yajña Sthali', [], 'daksha'), ('Haridwar · Kankhal', 'Prachin Narayani Shila', 'Ancient shila of Lord Narayana', [], None), ('Haridwar · Kankhal', 'Maya Devi Shaktipeeth', 'Presiding Goddess of Haridwar', [], 'maya'), ('Haridwar · Kankhal', 'Kushavarta Ghat', 'Where Maitreya Muni spoke the Śrīmad-Bhāgavatam to Vidura', [], None), ('Haridwar · Kankhal', 'Bhimgoda Kund', 'Sacred kund linked with Bhima', [], None), ('Haridwar · Kankhal', 'Har Ki Pauri – Gangadwara', 'Where Mother Ganga enters the plains', ['Sankalpita Vedic Kumbha Snāna', 'Maha Kumbha Yajña / Homa', 'Ganga Ārati'], 'harkipauri'), ('Haridwar · Kankhal', 'Mansa Devi', 'By ropeway, on the Bilva hill', [], 'mansa'), ('Haridwar · Kankhal', 'Chandi Devi', 'On the Nila Parvata', [], 'chandi'), ('Haridwar · Kankhal', 'Gangeshwar Mahadev', 'Darshan of Lord Shiva', [], None), ('Haridwar · Kankhal', 'Sapta Sarovar – Saptarishi Ashram', 'Where the Ganga divided into seven streams for the seven sages', [], None), ('Haridwar · Kankhal', 'Akharas of the Kumbh', 'Tour of the sadhu camps of the Kumbh Mela', [], 'kumbh')]

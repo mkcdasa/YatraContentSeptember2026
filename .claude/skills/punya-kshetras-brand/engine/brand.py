@@ -29,7 +29,7 @@ ORIENT_SHORT="Free orientation · Zoom, Google Meet or in person"
 YATRIS="10,000+ yatris served over more than a decade"
 TRUSTED="Trusted by business leaders, doctors, lawyers, IAS officers, government officials, school founders, software engineers and senior citizens"
 PROMISE=[("Safety & support",["Doctor with the group – first-aid kit and oxygen cylinders","Travel insurance included","24×7 helpline throughout the yatra","WhatsApp group for each batch"]),
-("Comfort & care",["Pony, palki and porter arranged well in advance","Same-gender room sharing; single occupancy at extra cost","Escorted group flights from different cities","Welcome at the destination airport"]),
+("Comfort & care",["Pony, palki and porter arranged well in advance – paid separately","Same-gender room sharing; single occupancy at extra cost","Escorted group flights from different cities","Welcome at the destination airport"]),
 ("Easy booking",["Part payment and instalment plans","Special offers for families, groups and referrals","Early bird offer for the first 20 registrations","Free orientation before you decide"]),
 ("Gifts & memories",["Welcome kit with lots of goodies","Take-home prasadam and goodies","Photo albums, videos, shorts and reels","Participation certificate"])]
 CARE_SHORT="Doctor & oxygen · Travel insurance · 24×7 helpline · Welcome kit & take-home prasadam"

@@ -77,6 +77,7 @@ The phone number, websites, email, address, social line and "Book Now →" come 
 | `journey_photos` | yes | 3 × `(img_key, caption)` |
 | `daypages` | yes | one per day: `dict(n, title, stay or None, imgs=[2 keys], story, sig=(heading, text))` |
 | `places` | yes | 6 (or 9) × `(img_key, name, one-line)` for the "Sacred places" grid |
+| `temples` | opt (recommended) | Every temple and holy place on the yatra, in route order: `(region, name, what/where, [special pujas], img_key or None)`. Renders a "Temples & holy places you will visit" page after the Sacred places grid: numbered cards grouped by region, gold chips for special pujas (e.g. Rudrabhishekam, Pitru tarpanam). Up to ~16 items fit one page. |
 | `incl`, `excl` | yes | inclusion / exclusion bullets (≤10 each) |
 | `meal_note`, `meal_subtitle` | opt | used when there are more than 12 meals (separate meal page) |
 | `why` | opt | full override of the 7 "How we are different" items (brand default otherwise) |
