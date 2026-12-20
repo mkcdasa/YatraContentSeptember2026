@@ -9,7 +9,8 @@ Punya Kshetras is the pilgrimage service of Hare Krishna Golden Temple (ISKCON),
 | `hkgt_logo.png` | Hare Krishna Golden Temple logo (new, 2026). Always top-left, on a white rounded box. |
 | `hkgt_logo_white.png` | White version for dark backgrounds only. |
 | `pk_logo.png` | Punya Kshetras logo ("Nourish your soul on sacred journeys"). Always top-right, on a white rounded box. |
-| `seal.png` | Srila Prabhupada round seal. Centre-top on covers and posters, between the two logos. |
+| `iskcon_global.png` | **Srila Prabhupada's ISKCON Global** logo. The default centre-top mark on covers, posters, itineraries and the back cover, between the two logos (`center_logo: "iskcon_global"`). |
+| `seal.png` | Srila Prabhupada round seal. Older centre mark; only when the team asks (`center_logo: "seal"`). |
 | `prabhupada.jpg` | Srila Prabhupada photo for the welcome page, captioned "His Divine Grace A.C. Bhaktivedanta Swami Srila Prabhupada, Founder-Acharya of ISKCON". |
 | `../img/moments1.jpg`, `moments2.jpg` | Past-yatra group photos ("Why Punya Kshetras" page). |
 | `../img/joined.jpg` | "Who joined our yatras" collage (Terms page). |
@@ -54,8 +55,16 @@ All fonts are bundled in `assets/fonts/` (no internet needed).
 
 ## Standard brand content (in `engine/brand.py`)
 
+- **Marketing highlights on every yatra** (added automatically; switch off per package with `early: False` / `orientation: False`):
+  - **ISKCON Global legacy** – `LEGACY_LINE` / `LEGACY_SHORT`: "Srila Prabhupada's ISKCON Global – many decades of legacy in serving pilgrims. Every yatra is led by ISKCON devotees." Say "many decades", never a number of years.
+  - **Free orientation** – `ORIENT`: Zoom, Google Meet or in person, with the complete yatra details, before people decide.
+  - **Early bird** – `EARLY`: "Early bird offer for the first 20 registrations – call 95053 88886 for details". Never print the discount amount.
+  - **Weekday dates** – write dates with weekdays ("Sat 13 – Tue 16 March 2027"). With `start_date` set, the engine adds a small line under the dates with the number of Saturdays/Sundays and any Central Government gazetted holiday in the trip (`HOLIDAYS` in `brand.py`, 2027 list from the DoPT order) so working people can plan leave.
+  - Where they show: poster (trust strip + green early-bird pill above the footer, dates sub-line), cover (★ EARLY pill, dates sub-line), price card (dates line, early-bird box, orientation line), "Why" page (legacy and orientation first, early bird last), back cover (centre logo, legacy line, orientation line), itinerary (centre logo).
+  - Their translations live in `assets/i18n/<lang>.json` (te, hi, kn, ta) together with `_tokens` for weekdays, months and holiday names, so translated packages need no extra work for these lines.
+
 - **Srila Prabhupada quote:** Srimad Bhagavatam 1.13.10, Purport ("The holy places all over the earth are meant for purifying…").
-- **"How we are different"** (7 points): Sattvic food · Pre-approved stays · Comfortable transport · Care for seniors · Narration by devotees · Family-like yatra · No hidden charges.
+- **"How we are different"** (10 points: ISKCON Global legacy, Free orientation, then the 7 below, then Early bird offer): Sattvic food · Pre-approved stays · Comfortable transport · Care for seniors · Narration by devotees · Family-like yatra · No hidden charges.
 - **"Curated special experiences"** (6 icons): Melodious bhajans & kirtans · Sthala purana narrations · Comfortable stay · Relaxed itinerary · Special care for seniors · Sattvic food.
 - **Spiritual promise** (yatri itinerary): kirtans, bhajans, pastimes, explanations, sthala purana narrations and interactive sessions. Spiritually enriching, everything managed by Hare Krishna Golden Temple devotees, a very memorable experience.
 - **Terms & Conditions:** booking & payment (2% extra on cards), cancellation slabs (more than 45 days: 30% retained; 45–30 days: 50%; under 30 days: no refund), rescheduling (once, 10%), medical, levies, conduct, cancellation by us, Hyderabad jurisdiction. Add yatra-specific terms (helicopter, baggage…) per package.

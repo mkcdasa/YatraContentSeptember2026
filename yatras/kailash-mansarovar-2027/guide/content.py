@@ -340,7 +340,7 @@ ADDONS_NEPAL = [("Muktinath", "Darshan at the sacred Muktinath (Mukti Kshetra) t
  ("Janakpur", "Birthplace of Sita Devi – Janaki Mandir, Nepal"),
  ("Mount Everest aerial darshan", "1-hour mountain flight from Kathmandu for aerial darshan of Mount Everest")]
 TRUST = ("Kailash Manasa Sarovar is one of the toughest yatras in the Himalayan terrain – high altitude, remote roads, permits and border crossings. "
-         "For such a yatra you need a very trusted partner. Srila Prabhupada's ISKCON Global is a 70-year legacy organisation serving pilgrims "
+         "For such a yatra you need a very trusted partner. Srila Prabhupada's ISKCON Global has many decades of legacy serving pilgrims "
          "across the world, and has already led multiple Kailash batches for thousands of yatris.")
 ORIENT = ("We are happy to give a complete end-to-end orientation with a detailed explanation to anyone interested in the yatra – on a Zoom or "
           "Google Meet call, or in a personal meeting. You can decide afterwards whether you would like to join.")
@@ -355,7 +355,7 @@ VISA_FREE = ["Albania","Andorra","Antigua and Barbuda","Armenia","Australia","Au
  "Maldives","Malaysia","Malta","Mauritius","Monaco","Montenegro","Netherlands","New Zealand","North Macedonia","Norway","Poland",
  "Portugal","Qatar","Romania","San Marino","Serbia","Seychelles","Singapore","Slovakia","Slovenia","Solomon Islands","South Korea",
  "Spain","Suriname","Switzerland","Thailand","Tonga","United Arab Emirates"]
-USPS = [("ISKCON Global · 70 years", "Led by ISKCON leaders – monks, senior Swamijis and devotees"),
+USPS = [("ISKCON Global · decades of legacy", "Led by ISKCON leaders – monks, senior Swamijis and devotees"),
  ("Kirtan, satsang &amp; katha", "Bhajans, pastime narrations, storytelling, katha and sadhu sanga every day"),
  ("Havan &amp; Rudrabhishekam", "Special mantras, special havan and Rudrabhishekam at Kailash Manasarovar"),
  ("Full-moon batches", "The full moon (Purnima) falls during your days at Kailash Manasarovar{FM}"),

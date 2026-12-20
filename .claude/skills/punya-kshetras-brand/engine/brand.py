@@ -19,13 +19,41 @@ CTA="Book Now →"
 BACK_TAGLINE="Pilgrimage is reconnection with God"
 PRABHUPADA_QUOTE=("The holy places all over the earth are meant for purifying the polluted consciousness of the human being by an atmosphere surcharged with the presence of the Lord's unalloyed devotees. If anyone visits a holy place, he must search out the pure devotees residing in such holy places, take lessons from them, try to apply such instructions in practical life and thus gradually prepare oneself for moksha.","Srimad Bhagavatam 1.13.10, Purport")
 
-WHY=[("Sattvic food","Pure-vegetarian meals planned for every day; no onion-garlic on request"),
+# ---- Marketing highlights shown on every yatra (cover, poster, price card, Why page, back page) ----
+LEGACY_LINE="Srila Prabhupada's ISKCON Global – many decades of legacy in serving pilgrims. Every yatra is led by ISKCON devotees."
+LEGACY_SHORT="Srila Prabhupada's ISKCON Global · many decades of legacy · led by ISKCON devotees"
+EARLY="Early bird offer for the first 20 registrations – call 95053 88886 for details"
+ORIENT="Free orientation before you decide – on Zoom, Google Meet or in person, with the complete yatra details"
+ORIENT_SHORT="Free orientation · Zoom, Google Meet or in person"
+
+# Central Government gazetted holidays (DoPT O.M. 16 Jul 2026). Shown as a small line under batch dates.
+HOLIDAYS={"2027-01-26":"Republic Day","2027-03-10":"Id-ul-Fitr","2027-03-23":"Holi","2027-03-26":"Good Friday",
+ "2027-04-15":"Ram Navami","2027-04-19":"Mahavir Jayanti","2027-05-17":"Bakrid","2027-05-20":"Buddha Purnima",
+ "2027-06-16":"Muharram","2027-08-15":"Independence Day","2027-08-25":"Janmashtami","2027-10-02":"Gandhi Jayanti",
+ "2027-10-09":"Dussehra","2027-10-29":"Diwali","2027-11-14":"Guru Nanak Jayanti","2027-12-25":"Christmas"}
+def offline(start, days):
+    """'2 Sat/Sun · Holi Tue 23 Mar' for a batch starting on ISO date `start` lasting `days` days ('' if none)."""
+    import datetime as _d
+    b=_d.date.fromisoformat(start); ds=[b+_d.timedelta(i) for i in range(days)]
+    wk=sum(x.weekday()>=5 for x in ds); hol=[f"{HOLIDAYS[x.isoformat()]} {x:%a %d %b}" for x in ds if x.isoformat() in HOLIDAYS]
+    parts=([f"{wk} Sat/Sun"] if wk else [])+hol
+    return " · ".join(parts)
+def wdates(start, days):
+    """'Sat 13 – Tue 16 Mar 2027' (weekday on both ends)."""
+    import datetime as _d
+    b=_d.date.fromisoformat(start); e=b+_d.timedelta(days-1)
+    return f"{b:%a %d %b} – {e:%a %d %b %Y}" if b.month!=e.month else f"{b:%a %d} – {e:%a %d %b %Y}"
+
+WHY=[("ISKCON Global legacy","Srila Prabhupada's ISKCON Global – many decades of serving pilgrims; every yatra led by ISKCON devotees"),
+("Free orientation","Zoom, Google Meet or in-person session with the complete yatra details before you decide"),
+("Sattvic food","Pure-vegetarian meals planned for every day; no onion-garlic on request"),
 ("Pre-approved stays","Hotels checked and approved by Punya Kshetras, not booked blind"),
 ("Comfortable transport","Clean, well-kept vehicles with experienced hill drivers"),
 ("Care for seniors","Escorts throughout, unhurried pace, help at every step"),
 ("Narration by devotees","Sthala purana and the glories of each holy place, in Telugu, Hindi and English"),
 ("Family-like yatra","Kirtan, japa and satsang every day with ISKCON Hare Krishna devotees"),
-("No hidden charges","All-inclusive: stays, meals and transfers in one clear package price")]
+("No hidden charges","All-inclusive: stays, meals and transfers in one clear package price"),
+("Early bird offer","Special offer for the first 20 registrations – call 95053 88886 for details")]
 EXPERIENCES=["Melodious bhajans & kirtans","Sthala purana narrations","Comfortable stay","Relaxed itinerary","Special care for seniors","Sattvic food"]
 
 # Package extra_terms are inserted after "Rescheduling".
@@ -69,6 +97,11 @@ BRAND_IMG={"prabhupada":{"src":"brand/prabhupada.jpg"},"moments1":{"src":"img/mo
  "moments2":{"src":"img/moments2.jpg"},"joined":{"src":"img/joined.jpg"}}
 LANGS={"te":"Telugu","hi":"Hindi","kn":"Kannada","ta":"Tamil"}
 
+
+# Srila Prabhupada's ISKCON Global logo (assets/brand/iskcon_global.png, ~2.6:1). Default centre logo (center_logo="iskcon_global").
+def iskcon_global(h):
+    hs = h if isinstance(h, str) else f"{h}px"
+    return f'<span class="isk ig" style="display:inline-block;padding:0;background:none"><img src="brand/iskcon_global.png" style="height:{hs};display:block"></span>'
 
 # Srila Prabhupada's ISKCON Banjara Hills logo, rebuilt as photo + lettering (crisp at any size).
 # Used instead of the round seal when a package sets center_logo="iskcon".

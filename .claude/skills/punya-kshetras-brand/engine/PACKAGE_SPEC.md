@@ -26,7 +26,7 @@ The worked example is `examples/vaishno-devi-helicopter-4d/package.py`.
 | `tagline` | yes | `"Jammu · Katra · Vaishno Devi · Katra · Jammu"` | route line under the dates |
 | `dates` | yes | `"13 – 16 March 2027"` | cover, poster, itinerary |
 | `dates_long` | yes | `"Saturday 13 – Tuesday 16 March 2027"` | price box |
-| `start_date` | rec. | `"2027-03-13"` | per-day dates on day pages; omit for undated templates |
+| `start_date` | rec. | `"2027-03-13"` | per-day dates on day pages and the Sat/Sun + gazetted-holiday line (`dates_off`) under the dates; omit for undated templates. Write `dates` with weekdays, e.g. `Sat 13 – Tue 16 March 2027` |
 | `duration` | yes | `"3 Nights / 4 Days"` | cover, poster |
 | `nights`, `days` | yes | `3`, `4` | stats |
 | `km`, `temples` | opt | `136`, `6` | default stats |
@@ -44,7 +44,9 @@ The worked example is `examples/vaishno-devi-helicopter-4d/package.py`.
 | `seats_note` | opt | `"Limited seats."`, e.g. `"Limited seats (helicopter quota)."` |
 | `flights` | opt | list of lines for the "Flight info · please book accordingly" card; `[]` hides it |
 | `flights_title` | opt | card heading |
-| `center_logo` | opt | `"seal"` (default) or `"iskcon"`: the Srila Prabhupada's ISKCON Banjara Hills logo between the HKGT and Punya Kshetras logos |
+| `center_logo` | opt | `"iskcon_global"` (default: Srila Prabhupada's ISKCON Global logo), `"iskcon"` (ISKCON Banjara Hills) or `"seal"`: the mark between the HKGT and Punya Kshetras logos |
+| `early` | opt | default `True`: early-bird offer for the first 20 registrations on cover, poster, price card and Why page |
+| `orientation` | opt | default `True`: free orientation (Zoom, Google Meet or in person) line on price card, poster and back cover |
 | `logos` | opt | `"iskcon"`: show ONLY the "Srila Prabhupada's ISKCON" logo (no HKGT or Punya Kshetras logos, no "Banjara Hills") on every page, poster and itinerary |
 | `theme` | opt | `"ganga"` (river blue/teal, vermilion, marigold) or a dict `{old_hex: new_hex}` to recolour the brand palette (see `engine/brandmode.py`) |
 

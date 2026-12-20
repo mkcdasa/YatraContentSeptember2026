@@ -13,9 +13,12 @@ def load_pkg(path=None):
     d("seats_note","Limited seats."); d("cover_note",f"Registrations close {pk['reg_close']}" if pk.get("reg_close") else "")
     d("reg_short",pk.get("reg_close",""))
     d("kicker","Premium Pilgrimage"); d("show_heli_icon",False); d("hero_pos","50% 50%")
-    d("greeting","Hare Krishna!"); d("closing","Hare Krishna!"); d("center_logo","seal")
+    d("greeting","Hare Krishna!"); d("closing","Hare Krishna!"); d("center_logo","iskcon_global"); d("early",True); d("orientation",True)
+    d("dates_off",offline(pk["start_date"],pk["days"]) if pk.get("start_date") else "")
     d("stats",[(pk["days"],"Days"),(pk["nights"],"Nights")]+([(pk["km"],"Km by road")] if pk.get("km") else [])+([(pk["temples"],"Temples & shrines")] if pk.get("temples") else []))
-    d("why",WHY); d("extra_terms",[]); d("faq_common",FAQ_COMMON); d("faq",[])
+    d("why",WHY)
+    if WHY[0] not in pk["why"]: pk["why"]=WHY[:2]+[w for w in pk["why"] if w not in WHY[:2]]+([WHY[-1]] if WHY[-1] not in pk["why"] else [])
+    d("extra_terms",[]); d("faq_common",FAQ_COMMON); d("faq",[])
     d("dos",COMMON_DOS); d("donts",COMMON_DONTS); d("flights",[]); d("flights_title","Flight info · please book accordingly")
     d("meal_subtitle","Pure vegetarian · sattvic")
     d("meal_note","All breakfasts, lunches and dinners are included. Meals are pure vegetarian at hotels and selected restaurants. No onion-garlic food on request.")
@@ -29,6 +32,13 @@ def load_pkg(path=None):
     pk["rows_path"]=os.path.join(wd,pk.get("rows","rows.json"))
     pk["restaurants_path"]=os.path.join(wd,pk.get("restaurants","restaurants.json"))
     return pk
+
+def center_logo(pk,size,wrap="lg"):
+    """Centre logo HTML: ISKCON Global (default), ISKCON Banjara Hills ("iskcon") or the round seal ("seal")."""
+    c=pk.get("center_logo")
+    if c=="iskcon_global": return f'<div class="{wrap}">'+iskcon_global(size)+'</div>'
+    if c=="iskcon": return f'<div class="{wrap}">'+iskcon_logo(size)+'</div>'
+    return '<img class="seal" src="brand/seal.png">'
 
 def load_img(pk):
     m=dict(BRAND_IMG)

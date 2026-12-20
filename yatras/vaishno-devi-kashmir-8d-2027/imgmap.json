@@ -1,0 +1,77 @@
+{
+ "bhawan": {
+  "src": "img/bhawan.jpg",
+  "credit": "Vaishno Devi Bhavan – Abhishek Chandra, Public domain",
+  "cap": "Shri Mata Vaishno Devi Bhawan"
+ },
+ "bhawan2": {
+  "src": "img/bhawan2.jpg",
+  "credit": "Shri Mata Vaishno Devi Bhawan, Katra Jammu & Kashmir INDIA – KDhruv406, CC BY 4.0",
+  "cap": "Bhawan from the track"
+ },
+ "helipad": {
+  "src": "img/helipad.jpg",
+  "credit": "Sanji Chhat helipad vaishno devi – Mabhishek84, CC BY-SA 3.0",
+  "cap": "Sanjichhat Helipad"
+ },
+ "jammu2": {
+  "src": "img/jammu2.jpg",
+  "credit": "The Temples of Raghunath, Jammu, India, ca.1875-ca.1940 (imp-cswc-GB-237-CSWC47-LS10-011) – Unknown author, Public domain",
+  "cap": "Raghunath Temple, Jammu (historic photo)"
+ },
+ "trikuta": {
+  "src": "img/trikuta.jpg",
+  "credit": "Trikuta Mountains – KuShahrukh Tendulkar, CC BY-SA 4.0",
+  "cap": "Trikuta hills"
+ },
+ "ropeway": {
+  "src": "img/ropeway.jpg",
+  "credit": "Houses and Shops located in Katra, Jammu and Kashmir – Anubhav Sinha, CC BY-SA 2.0",
+  "cap": "Ropeway to Bhairon Ghati"
+ },
+ "banganga": {
+  "src": "img/banganga.jpg",
+  "credit": "Banganga (Shri Mata Vaishno Devi) – Thenipunanand, CC BY-SA 4.0",
+  "cap": "Banganga, Katra"
+ },
+ "dal": {
+  "src": "img/dal.jpg",
+  "credit": "Dal Lake Hazratbal Srinagar – Suhail Skindar Sofi, CC BY-SA 4.0",
+  "cap": "Dal Lake, Srinagar"
+ },
+ "maharani": {
+  "src": "img/maharani.jpg",
+  "credit": "Ancient Temple, Gulmarg – Anurag Kumar, CC BY-SA 4.0",
+  "cap": "Maharani Temple, Gulmarg"
+ },
+ "kheer": {
+  "src": "img/kheer.jpg",
+  "credit": "DBSQN5qUQAAD zY – Shivansh.ganjoo, CC BY-SA 4.0",
+  "cap": "Kheer Bhawani, Tulmulla"
+ },
+ "gondola": {
+  "src": "img/gondola.jpg",
+  "credit": "Gulmarg gondola – Arup1981, CC BY-SA 4.0",
+  "cap": "Gulmarg Gondola"
+ },
+ "martand": {
+  "src": "img/martand.jpg",
+  "credit": "Martand Sun Temple Central shrine (6133772365) – Varun Shiv Kapur from New Delhi, India, CC BY 2.0",
+  "cap": "Martand Sun Temple"
+ },
+ "shankaracharya": {
+  "src": "img/shankaracharya.jpg",
+  "credit": "The Ancient Shankaracharya Temple (Srinagar, Jammu and Kashmir) (cropped) – Divya Gupta, CC BY-SA 3.0",
+  "cap": "Shankaracharya Temple"
+ },
+ "sonamarg": {
+  "src": "img/sonamarg.jpg",
+  "credit": "Sonmarg rishav7336 – Wikiditot, CC BY-SA 4.0",
+  "cap": "Sonamarg"
+ },
+ "avantipur": {
+  "src": "img/avantipur.jpg",
+  "credit": "Avantipura ruins – Ajitparthan, CC BY-SA 3.0",
+  "cap": "Avantipur temple ruins"
+ }
+}

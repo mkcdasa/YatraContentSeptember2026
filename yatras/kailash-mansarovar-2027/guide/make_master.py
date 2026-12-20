@@ -46,7 +46,7 @@ over_card = f'''<div class="card over"><div class="ch1"><span class="kick">Overl
 
 addt = "".join(f'<tr><td><b>{E(a)}</b>{"<br><small>complete 3 days · owner carries your luggage bag</small>" if a.startswith("Pony") else ""}</td><td>{c} Yuan</td><td>≈ ₹{x}</td></tr>' for a, b, c, x in ADDONS_TIBET)
 addn = " · ".join(E(a) for a, b in ADDONS_NEPAL)
-USP = ["ISKCON Global · 70-year legacy · led by ISKCON monks &amp; Swamijis", "Kirtan, satsang, katha &amp; sadhu sanga daily", "Special havan &amp; Rudrabhishekam at Kailash Manasarovar",
+USP = ["ISKCON Global · decades of legacy · led by ISKCON monks &amp; Swamijis", "Kirtan, satsang, katha &amp; sadhu sanga daily", "Special havan &amp; Rudrabhishekam at Kailash Manasarovar",
        "~20 goodies: ₹5,000 winter jacket, duffle bag, backpack, Kailash crystal, Rudraksha locket", "20+ sattvic snacks &amp; ready-to-eat food besides all meals",
        "Online yoga prep for 2 months · doctor with the group (we try)", "Free orientation · Zoom, Google Meet or in person", "“I am Kailashi” certificate &amp; award ceremony"]
 UC = ["#E65100", "#C2185B", "#6A1B9A", "#0277BD", "#00838F", "#2E7D32", "#5D4037", "#AD1457"]
@@ -122,7 +122,7 @@ open("master.html", "w").write(f'''<!doctype html><html><head><meta charset="utf
 <div class="top"><div class="lg"><img src="brand/hkgt_logo.png"></div><div class="lg ig"><img src="img/iskcon_global.png"></div><div class="lg"><img src="brand/pk_logo.png"></div></div>
 <div class="tt"><span class="y">ALL BATCHES · ALL PRICES · MAY – SEPT 2027</span><h1>Kailash</h1><div class="t2">Manasa Sarovar Yatra</div><div class="with">{E(brand.WITH_LINE)}</div></div>
 <div class="body">
-<div class="trust">One of the toughest yatras in the Himalayan terrain – you need a very trusted partner. Srila Prabhupada's ISKCON Global – a 70-year legacy organisation – has already taken thousands of yatris to Kailash.</div>
+<div class="trust">One of the toughest yatras in the Himalayan terrain – you need a very trusted partner. Srila Prabhupada's ISKCON Global – with many decades of legacy – has already taken thousands of yatris to Kailash.</div>
 <div class="cols">{heli_card}{over_card}</div>
 <div class="lgd">{"".join(f'<span><i style="background:{MON[m]}"></i>{D.date(2027, m, 1):%B}</span>' for m in range(5, 10))}<span><i class="fmi"></i>Full-moon batch +{FULL_MOON_EXTRA}</span><span><u>NRI</u>Also open to NRIs</span></div>
 <div class="hol">Central Govt holidays in the season: {" · ".join(f"{v} {k:%a %d %b}" for k, v in HOL.items() if k.month <= 9)}</div>

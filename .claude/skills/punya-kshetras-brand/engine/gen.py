@@ -43,14 +43,14 @@ def cover(pk):
     circles="".join(f'<div class="circ" style="{pos}">{img(k)}</div>' for k,pos in pk["cover_circles"])
     return f'''<div class="page cover">
 <div class="cv-bg">{img(pk["hero"],"ph",f"object-position:{pk.get('hero_pos','50% 50%')}")}</div><div class="cv-shade"></div>
-<div class="cv-top"><div class="logo"><img src="brand/hkgt_logo.png"></div>{'<div class="logo">'+__import__('brand').iskcon_logo('15mm')+'</div>' if pk.get('center_logo')=='iskcon' else '<img class="seal" src="brand/seal.png">'}<div class="logo"><img src="brand/pk_logo.png"></div></div>
+<div class="cv-top"><div class="logo"><img src="brand/hkgt_logo.png"></div>{center_logo(pk,'19mm' if pk.get('center_logo')=='iskcon_global' else '15mm','logo')}<div class="logo"><img src="brand/pk_logo.png"></div></div>
 <div class="cv-title"><div class="kick mont">{HELI if pk["show_heli_icon"] else ""}{E(pk["kicker"])}</div>
 <h1>{E(pk["title"])}</h1><div class="script t2">{E(pk["title2"])}</div>
 <div class="pill with">{E(WITH_LINE)}</div></div>
 {circles}
-<div class="cv-band"><div class="dates mont">{E(pk["dates"])}</div><div class="dur mont">{E(pk["duration"])}</div><div class="route">{E(pk["tagline"])}</div>
+<div class="cv-band"><div class="dates mont">{E(pk["dates"])}{f'<small>{E(pk["dates_off"])}</small>' if pk["dates_off"] else ""}</div><div class="dur mont">{E(pk["duration"])}</div><div class="route">{E(pk["tagline"])}</div>
 {f'<div class="regclose mont">{E(pk["cover_note"])}</div>' if pk["cover_note"] else ""}
-<div class="cv-feats">{"".join(f"<span>{E(x)}</span>" for x in pk["cover_feats"])}</div></div>
+<div class="cv-feats">{"".join(f"<span>{E(x)}</span>" for x in pk["cover_feats"])}</div>{f'<div class="cv-early mont">★ {E(EARLY)}</div>' if pk["early"] else ""}</div>
 <div class="cv-foot"><span class="book mont" style="white-space:nowrap">{E(CTA)}</span><span class="ph mont" style="display:flex;align-items:center">{PHONE_SVG.format(w="18pt",c="#3A1452",s="vertical-align:-0.12em;margin-right:2mm")}{CONTACT["phone"]}</span><span class="web">{CONTACT["web1"]}<br>{CONTACT["web2"]}</span></div>
 </div>'''
 COVER_CSS="""
@@ -68,7 +68,9 @@ COVER_CSS="""
 .cv-title .t2{font-size:40pt;color:var(--gold2);margin-top:-2mm}
 .cv-title .with{background:linear-gradient(90deg,var(--gold),var(--gold2));color:var(--plum3);margin-top:2mm;text-shadow:none;font-size:9.5pt}
 .circ{position:absolute;width:44mm;height:44mm;border-radius:50%;overflow:hidden;border:1.6mm solid #fff;box-shadow:0 1.5mm 5mm rgba(0,0,0,.45)}
-.cv-band{position:absolute;left:0;right:0;bottom:24mm;text-align:center;color:#fff}
+.cv-band{position:absolute;left:0;right:0;bottom:21mm;text-align:center;color:#fff}
+.cv-band .dates small{display:block;font-size:7pt;font-weight:600;color:var(--coral);letter-spacing:0;margin-top:.3mm}
+.cv-early{display:inline-block;margin-top:3mm;background:linear-gradient(90deg,#B9F6CA,#69F0AE);color:var(--plum3);border-radius:8mm;padding:1.2mm 5mm;font-weight:800;font-size:8.6pt}
 .cv-band .dates{display:block;width:max-content;margin:0 auto 3mm;background:#fff;color:var(--plum3);border-radius:3mm;padding:1.6mm 6mm;font-weight:800;font-size:13pt;letter-spacing:.4mm;box-shadow:0 1mm 4mm rgba(0,0,0,.35)}
 .cv-band .dur{display:inline-block;background:linear-gradient(90deg,var(--coral),var(--orange));border-radius:12mm;padding:2.5mm 9mm;font-weight:800;font-size:15pt;letter-spacing:.5mm}
 .cv-band .route{font-family:'Playfair Display';font-size:12.5pt;margin-top:3mm;color:var(--gold2);padding:0 12mm}
@@ -163,14 +165,20 @@ def flights_card(pk):
     li="".join(f"<li>{E(x)}</li>" for x in pk["flights"])
     return f'<div class="card" style="margin-top:4mm;padding:4mm"><h3 class="sub" style="margin-bottom:1.5mm">{E(pk["flights_title"])}</h3><ul class="tick" style="font-size:8.4pt">{li}</ul></div>'
 NOPRICE=os.environ.get("NOPRICE")=="1"
+def extras(pk):
+    x=""
+    if pk.get("dates_off"): x+=f'<div style="font-size:7.4pt;margin-top:1mm;opacity:.9">{E(pk["dates_off"])}</div>'
+    if pk["early"]: x+=f'<div class="mont" style="margin-top:2mm;background:linear-gradient(90deg,#B9F6CA,#69F0AE);color:var(--plum3);border-radius:2mm;padding:1.2mm 2mm;font-weight:800;font-size:8pt">★ {E(EARLY)}</div>'
+    if pk["orientation"]: x+=f'<div style="margin-top:1.5mm;font-size:7.8pt;color:var(--gold2)">{E(ORIENT)}</div>'
+    return x
 def pricecard(pk):
     if NOPRICE:
         return f'''<div class="mont" style="font-size:8pt;letter-spacing:.6mm;color:var(--gold2);font-weight:700">DATES &amp; BOOKING</div>
 <div style="font-family:'Playfair Display';font-size:14pt;margin:1mm 0">{E(pk["dates_long"])}</div>
-<div style="font-family:Montserrat;font-weight:800;font-size:18pt;color:var(--gold2);line-height:1.1">Limited Seats</div><div style="font-size:8.4pt">{f'<b style="color:var(--gold2)">Registrations close {E(pk["reg_close"])}.</b><br>' if pk.get("reg_close") else ""}Call <b style="color:var(--gold2)">{CONTACT["phone"]}</b> for package details and booking.</div></div>'''
+<div style="font-family:Montserrat;font-weight:800;font-size:18pt;color:var(--gold2);line-height:1.1">Limited Seats</div><div style="font-size:8.4pt">{f'<b style="color:var(--gold2)">Registrations close {E(pk["reg_close"])}.</b><br>' if pk.get("reg_close") else ""}Call <b style="color:var(--gold2)">{CONTACT["phone"]}</b> for package details and booking.</div>{extras(pk)}</div>'''
     return f'''<div class="mont" style="font-size:8pt;letter-spacing:.6mm;color:var(--gold2);font-weight:700">PACKAGE PRICE &amp; DATES</div>
 <div style="font-family:'Playfair Display';font-size:14pt;margin:1mm 0">{E(pk["dates_long"])}</div>
-<div style="font-family:Montserrat;font-weight:800;font-size:20pt;color:var(--gold2);line-height:1.1">{E(pk["price"])} <span style="font-size:10pt">{E(pk["gst_note"])}</span></div><div style="font-size:8.4pt">{E(pk["price_note"])}<br>{f'<b style="color:var(--gold2)">Registrations close {E(pk["reg_close"])}.</b> ' if pk.get("reg_close") else ""}{E(pk["seats_note"])}<br>Call <b style="color:var(--gold2)">{CONTACT["phone"]}</b> to book.</div></div>'''
+<div style="font-family:Montserrat;font-weight:800;font-size:20pt;color:var(--gold2);line-height:1.1">{E(pk["price"])} <span style="font-size:10pt">{E(pk["gst_note"])}</span></div><div style="font-size:8.4pt">{E(pk["price_note"])}<br>{f'<b style="color:var(--gold2)">Registrations close {E(pk["reg_close"])}.</b> ' if pk.get("reg_close") else ""}{E(pk["seats_note"])}<br>Call <b style="color:var(--gold2)">{CONTACT["phone"]}</b> to book.</div>{extras(pk)}</div>'''
 def incl(pk,rows,n,T):
     meals=[r for r in rows if r[3] in ("Breakfast","Lunch","Dinner")]
     rowsh=[f'<tr><td class="t">Day {r[0]}</td><td><span class="tag {r[3]}">{r[3]}</span></td><td style="white-space:nowrap">{r[1]}–{r[2]}</td><td>{E(r[4])}</td></tr>' for r in meals]
@@ -196,13 +204,14 @@ def mealpage(pk,rows,n,T):
 <table class="tl ml" style="font-size:8.2pt">{tr}</table></div></div>'''
 def why(pk,n,T):
     w="".join(f'<div class="wrow"><div class="wnum">{i+1}</div><div><b>{E(a)}</b><span>{E(b)}</span></div></div>' for i,(a,b) in enumerate(pk["why"]))
+    ph="52mm" if len(pk["why"])>8 else "70mm"
     ex="".join(f'<div class="exp"><div class="ico">{ICONS[i]}</div><span>{E(x)}</span></div>' for i,x in enumerate(EXPERIENCES))
     return f'''<div class="page" style="background:linear-gradient(160deg,var(--plum3),var(--plum2) 70%,#7a2a8f)">{chrome(pk,"Why Punya Kshetras","Nourish your soul on sacred journeys",n,T)}<div class="body" style="color:#fff">
 <h2 class="sec-title" style="color:#fff">How we are<span class="script" style="color:var(--gold2)">different</span></h2><div class="orn left"><span></span></div>
 <div class="wgrid">{w}</div>
 <h3 class="sub" style="color:var(--gold2);margin-top:7mm">Curated special experiences</h3>
 <div class="exps">{ex}</div>
-<div style="margin-top:7mm" class="grid2">{photo("moments1","70mm","Moments from our past yatras")}{photo("moments2","70mm","Devotees on yatra with Punya Kshetras")}</div>
+<div style="margin-top:7mm" class="grid2">{photo("moments1",ph,"Moments from our past yatras")}{photo("moments2",ph,"Devotees on yatra with Punya Kshetras")}</div>
 </div></div>'''
 WCSS="""
 table.ml td.t{width:10mm}table.ml td:nth-child(2){width:17mm}table.ml td:nth-child(3){width:19mm}
@@ -242,7 +251,8 @@ def back(pk,n,T,credits):
 <div style="position:absolute;inset:0;opacity:.28">{img(pk["back"])}</div>
 <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,13,61,.6),rgba(42,13,61,.95) 60%)"></div>
 <div style="position:absolute;top:24mm;left:0;right:0;text-align:center;color:#fff">
-<div style="display:inline-flex;gap:6mm"><div class="cvlogo"><img src="brand/hkgt_logo.png"></div><div class="cvlogo"><img src="brand/pk_logo.png"></div></div>
+<div style="display:inline-flex;gap:6mm;align-items:center"><div class="cvlogo"><img src="brand/hkgt_logo.png"></div>{center_logo(pk,'20mm','cvlogo') if pk.get('center_logo')!='seal' else ''}<div class="cvlogo"><img src="brand/pk_logo.png"></div></div>
+<div class="mont" style="font-size:10pt;font-weight:600;margin:6mm auto 0;width:160mm;line-height:1.5;color:#fff">{E(LEGACY_LINE)}</div>
 <div class="script" style="font-size:34pt;color:var(--gold2);margin-top:9mm">{E(BACK_TAGLINE)}</div>
 <div class="orn" style="width:120mm;margin:3mm auto"><span></span></div>
 <div class="mont" style="font-size:13pt;font-weight:700;margin-top:4mm">For details &amp; registration</div>
@@ -251,7 +261,8 @@ def back(pk,n,T,credits):
 <div class="mont" style="font-size:12pt;margin-top:3mm">✉ {CONTACT["email"]}</div>
 <div class="mont" style="font-size:11pt;margin-top:3mm">{CONTACT["web1"]} &nbsp;·&nbsp; {CONTACT["web2"]}</div>
 <div class="mont" style="font-size:10pt;margin-top:2mm;color:var(--gold2)">{CONTACT["social_line"]}</div>
-<div style="font-size:9.5pt;margin:8mm auto 0;width:150mm;line-height:1.55">{E(CONTACT["address"])}</div>
+<div class="mont" style="font-size:10pt;margin-top:5mm;color:var(--gold2)">{E(ORIENT)}</div>
+<div style="font-size:9.5pt;margin:6mm auto 0;width:150mm;line-height:1.55">{E(CONTACT["address"])}</div>
 <div class="script" style="font-size:26pt;margin-top:8mm;color:#fff">{E(pk["closing"])}</div>
 </div>
 </div>'''

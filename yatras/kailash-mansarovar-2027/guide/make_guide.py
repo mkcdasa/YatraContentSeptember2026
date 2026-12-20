@@ -301,7 +301,7 @@ page("Visa & Permit", f'''{head("Visa & Permit","for Foreign Passport Holders")}
 <h3 class="h3">Kailash Manasarovar Yatra is visa free for these {len(VISA_FREE)} countries</h3>
 <ol class="vlist">{vf}</ol>
 <p class="small" style="margin-top:3mm">This applies only to foreign passport holders. Rules are set by the Chinese authorities and may change; we confirm the current rules for your passport at registration.</p>
-<div class="igbox"><img src="img/iskcon_global.png"><div><b>Travel with Srila Prabhupada's ISKCON Global</b><span>A 70-year legacy organisation with temples and devotees across the world. For NRI and foreign yatris, ISKCON's worldwide family means trusted care at every step – from your first call to your return home. ISKCON has already led multiple Kailash batches for thousands of yatris.</span></div></div>
+<div class="igbox"><img src="img/iskcon_global.png"><div><b>Travel with Srila Prabhupada's ISKCON Global</b><span>An organisation with many decades of legacy, with temples and devotees across the world. For NRI and foreign yatris, ISKCON's worldwide family means trusted care at every step – from your first call to your return home. ISKCON has already led multiple Kailash batches for thousands of yatris.</span></div></div>
 <div class="orient"><b>Free orientation before you decide</b><span>{E(ORIENT)} Call {CONTACT["phone"]} or write to {EMAIL}.</span></div>''')
 # ---------- health & season ----------
 page("Season, Health & Preparation", f'''{head("Season, Health","& Preparation")}

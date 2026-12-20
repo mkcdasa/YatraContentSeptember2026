@@ -45,7 +45,7 @@ else:
         seat = ('<div class="pr grp">' + "".join(f'<div><span>{E(a.split(" · ")[-1])}</span><b>{b}</b></div>' for a, b, c in PR) +
                 f'</div><div class="pnote">NRI group rates per person · ex Kathmandu · min. 4 yatris · {tax}</div>')
 TRUSTL = ("One of the toughest yatras in the Himalayas – you need a very trusted partner. "
-          "Srila Prabhupada's ISKCON Global: a 70-year legacy, thousands of Kailash yatris served.")
+          "Srila Prabhupada's ISKCON Global: many decades of legacy, thousands of Kailash yatris served.")
 BUFL = ("Day 11 = complimentary buffer day · Ayodhya darshan" + (" / Kathmandu temples (ex KTM)" if NRIV else "") + " if we return on time") if HELIB else \
        "5-star hotel in Kathmandu · 2 nights onward + 1 night on return"
 HL = {"heli": ["Special puja, sankalpa &amp; archana at Bageshwari Shakti Peeth", "Havan &amp; Rudrabhishekam at Kailash Manasarovar",

@@ -27,9 +27,11 @@ These rules come from the Hare Krishna Golden Temple yatra team. They apply to e
 ## Highlights and USP
 - Put the yatra's strongest hook in the **kicker badge** on cover and poster (e.g. "Helicopter Yatra · Aarti at the Holy Cave").
 - Poster highlights: exactly 8 short lines, each under about 40 characters.
+- Every yatra carries the four standard marketing highlights: **ISKCON Global legacy** ("many decades of legacy" – never a year count), **led by ISKCON devotees**, **free orientation** (Zoom, Google Meet or in person) and the **early bird offer for the first 20 registrations** (call 95053 88886; no amount printed). The engine adds them; custom posters (batch posters, master posters) must add them by hand from `brand.py`.
 - Always mention the spiritual programme: kirtans, bhajans, pastimes, sthala purana, interactive sessions, managed by temple devotees.
 
 ## Dates and booking
+- Write every date with its weekday ("Wed 13 – Fri 15 Jan 2027") and, where there is room, the number of Saturdays/Sundays and gazetted holidays inside the trip (`offline()` / `wdates()` in `brand.py`).
 - Every batch shows: dates, duration (e.g. "3 Nights / 4 Days"), **registrations close** date, and flight guidance (arrive by / depart after).
 - Default timeline the team used: registrations close about 78 days before departure, yatri data to the travel agent 5 days later, tickets booked 2 days after that. Confirm for each yatra.
 - When choosing dates, avoid peak-crowd festivals at that shrine (e.g. Navratri for Devi temples) and bad-weather seasons. Start batches on a Saturday unless told otherwise.

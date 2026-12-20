@@ -46,11 +46,33 @@ POSTERFIT="""window.__fit=document.fonts.ready.then(()=>{
  const bar=q('.po .bar'),bk=q('.po .book'),ph=q('.po .ph'); ph.style.whiteSpace='nowrap';
  let g=0; const fs=e=>parseFloat(getComputedStyle(e).fontSize); const web=q('.po .web'); const tight=()=>bar.scrollWidth>bar.clientWidth+1||r(web).right>1080-34; while(tight()&&g++<60){ if(fs(bk)>19) bk.style.fontSize=(fs(bk)-1)+'px'; else if(fs(ph)>36) ph.style.fontSize=(fs(ph)-1)+'px'; else break; }
  const dt=q('.po .dates'),du=q('.po .dur'); if(dt&&du){let k=0;while(r(du).top>r(dt).bottom-12&&k++<30){dt.style.fontSize=(fs(dt)-1)+'px';du.style.fontSize=(fs(du)-1)+'px';}}
+ const ex0=q('.po .ex'),eb=q('.po .ex .eb'),tr=q('.po .ex .trust'); if(eb&&tr){eb.style.whiteSpace='nowrap'; shrink(eb,()=>r(eb).width>1008,12); let j=0; while(r(ex0).bottom>r(bar).top-4&&j++<20){[tr,eb].forEach(e=>e.style.fontSize=(fs(e)-0.5)+'px');}}
  const hl=q('.po .hl'),ex=q('.po .ex'); let f=19;
  while(r(hl).bottom>r(ex).top-6&&f>13){f-=0.5;hl.querySelectorAll('div').forEach(d=>d.style.fontSize=f+'px');}
 });"""
+BRAND_I18N=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","assets","i18n")
+TOKRE=re.compile(r"[A-Za-z][A-Za-z/'’-]*")
+def brand_tr(lang):
+    """Brand-wide translations (assets/i18n/<lang>.json): whole strings plus "_tokens" for dates
+    (weekday/month names, "Sat/Sun", holiday names), used for any string made only of known tokens."""
+    p=os.path.join(BRAND_I18N,f"{lang}.json")
+    d=json.load(open(p)) if os.path.exists(p) else {}
+    return d, d.pop("_tokens",{})
+def tok_tr(s,toks):
+    """Translate a string made only of known tokens (longest first, e.g. "Good Friday" before "Friday"); else None."""
+    out=s; ph={}
+    for i,k in enumerate(sorted(toks,key=len,reverse=True)):
+        pat=r"(?<![A-Za-z])"+re.escape(k)+r"(?![A-Za-z])"
+        if re.search(pat,out): out=re.sub(pat,f"\x00{i}\x01",out); ph[f"\x00{i}\x01"]=toks[k]
+    if re.search(r"[A-Za-z]",out) or not ph: return None
+    for k,v in ph.items(): out=out.replace(k,v)
+    return out
 def apply(lang):
-    tr=json.load(open(f"{I18N}/{lang}.json"))
+    tr,toks=brand_tr(lang); tr.update(json.load(open(f"{I18N}/{lang}.json")))
+    for s in json.load(open(f"{I18N}/en.json")):
+        if s not in tr or not tr[s]:
+            t=tok_tr(s,toks)
+            if t: tr[s]=t
     missing=set()
     for f in FILES:
         if not os.path.exists(f"{f}.html"): continue

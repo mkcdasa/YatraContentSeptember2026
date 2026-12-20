@@ -54,7 +54,7 @@ open("gallery.html", "w").write(f'''<!doctype html><html><head><meta charset="ut
 <div class="mo"><h3>Yatra batches in 2027</h3><div class="m">{months}</div></div>
 <div class="rt"><div class="h"><b>{HELI_SVG} By Helicopter</b><br>via Lucknow · Nepalgunj · Simikot<br>special puja at Bageshwari Shakti Peeth</div>
 <div class="o"><b>Overland by Road</b><br>via Kathmandu · 5-star hotel<br>Rudrabhishekam &amp; Rudra Homa at Pashupatinath</div></div>
-<div class="trust">Srila Prabhupada's ISKCON Global – a 70-year legacy – your trusted partner for Kailash. Free orientation on Zoom, Google Meet or in person.</div>
+<div class="trust">Srila Prabhupada's ISKCON Global – many decades of legacy – your trusted partner for Kailash. Free orientation on Zoom, Google Meet or in person.</div>
 <div class="eb"><span>★ {E(EARLY)}</span></div>
 <div class="bar"><span class="book">{E(brand.CTA)}</span><span class="ph">{PHONE_SVG.format(w="34",c="#3A1452",s="")}{CONTACT["phone"]}</span><span class="web"><b>✉&nbsp;{EMAIL}</b><br>{CONTACT["web1"]}<br>{CONTACT["social"]}</span></div>
 </div></body></html>''')

@@ -23,7 +23,7 @@ def recolour(text, theme):
             text = re.sub("#" + a, "#" + b, text, flags=re.I)
     return text
 
-def iskcon_only(html, size):
+def iskcon_only(html, size, pk={}):
     soup = BeautifulSoup(html, "html.parser")
     for sp in soup.select("span.isk span span"):
         if sp.get_text(strip=True).upper() == "BANJARA HILLS": sp.decompose()
@@ -33,7 +33,7 @@ def iskcon_only(html, size):
         if row.select_one("span.isk"):
             box.decompose()                      # this row already has the ISKCON logo
         else:                                    # put the ISKCON logo in place of the first logo of the row
-            new = BeautifulSoup(brand.iskcon_logo(size, place=False), "html.parser")
+            new = BeautifulSoup(brand.iskcon_global(size) if pk.get("center_logo") == "iskcon_global" else brand.iskcon_logo(size, place=False), "html.parser")
             if box is img: img.replace_with(new)
             else: img.replace_with(new)
     if soup.head:
@@ -47,6 +47,6 @@ if __name__ == "__main__":
     for f in files:
         try: t = open(f).read()
         except FileNotFoundError: continue
-        if pk.get("logos") == "iskcon" and f.endswith(".html"): t = iskcon_only(t, SIZES[f])
+        if pk.get("logos") == "iskcon" and f.endswith(".html"): t = iskcon_only(t, SIZES[f], pk)
         if pk.get("theme"): t = recolour(t, pk["theme"])
         open(f, "w").write(t)
