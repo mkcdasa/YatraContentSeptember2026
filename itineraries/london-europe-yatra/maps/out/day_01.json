@@ -14,12 +14,12 @@
   {
    "n": 3,
    "key": "H_LON",
-   "name": "Hotel, Wembley area"
+   "name": "Atrium / Park Grand London Heathrow"
   },
   {
    "n": 4,
    "key": "W_REST",
-   "name": "Indian vegetarian restaurant, Wembley"
+   "name": "Indian vegetarian restaurant near Heathrow"
   }
  ],
  "legs": [
@@ -28,12 +28,12 @@
    "frm": 1,
    "to": 3,
    "from_name": "Heathrow Terminal 4",
-   "to_name": "Hotel, Wembley area",
+   "to_name": "Atrium / Park Grand London Heathrow",
    "mode": "Coach",
-   "km": 25,
-   "minutes": 45,
-   "duration": "45 min",
-   "time": "14:00–14:45",
+   "km": 8,
+   "minutes": 30,
+   "duration": "30 min",
+   "time": "14:00–14:30",
    "estimate": false
   },
   {
@@ -41,28 +41,28 @@
    "frm": 2,
    "to": 4,
    "from_name": "Heathrow Terminal 3",
-   "to_name": "Indian vegetarian restaurant, Wembley",
+   "to_name": "Indian vegetarian restaurant near Heathrow",
    "mode": "Coach",
-   "km": 25,
-   "minutes": 45,
-   "duration": "45 min",
-   "time": "20:00–20:45",
+   "km": 10,
+   "minutes": 30,
+   "duration": "30 min",
+   "time": "20:00–20:30",
    "estimate": false
   },
   {
    "n": 3,
    "frm": 4,
    "to": 3,
-   "from_name": "Indian vegetarian restaurant, Wembley",
-   "to_name": "Hotel, Wembley area",
+   "from_name": "Indian vegetarian restaurant near Heathrow",
+   "to_name": "Atrium / Park Grand London Heathrow",
    "mode": "Coach",
-   "km": 1,
-   "minutes": 15,
-   "duration": "15 min",
-   "time": "21:45–22:00",
+   "km": 6,
+   "minutes": 20,
+   "duration": "20 min",
+   "time": "21:30–21:50",
    "estimate": false
   }
  ],
- "coach_km": 51,
+ "coach_km": 24,
  "walk_km": 0
 }

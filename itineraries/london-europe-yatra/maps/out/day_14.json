@@ -19,7 +19,7 @@
   {
    "n": 4,
    "key": "H_ROM",
-   "name": "Hotel, Rome"
+   "name": "IH Hotel Roma Z3"
   },
   {
    "n": 5,
@@ -59,7 +59,7 @@
    "frm": 3,
    "to": 4,
    "from_name": "Vatican Museums, Sistine Chapel & St Peter's Basilica",
-   "to_name": "Hotel, Rome",
+   "to_name": "IH Hotel Roma Z3",
    "mode": "Coach",
    "km": 6,
    "minutes": 30,
@@ -71,13 +71,13 @@
    "n": 4,
    "frm": 4,
    "to": 5,
-   "from_name": "Hotel, Rome",
+   "from_name": "IH Hotel Roma Z3",
    "to_name": "Indian restaurant near Termini",
-   "mode": "Walk",
-   "km": 0.3,
-   "minutes": 5,
-   "duration": "5 min",
-   "time": "on foot",
+   "mode": "Coach",
+   "km": 5,
+   "minutes": 15,
+   "duration": "15 min",
+   "time": "short hop",
    "estimate": true
   },
   {
@@ -85,7 +85,7 @@
    "frm": 5,
    "to": 4,
    "from_name": "Indian restaurant near Termini",
-   "to_name": "Hotel, Rome",
+   "to_name": "IH Hotel Roma Z3",
    "mode": "Walk",
    "km": 1,
    "minutes": 10,
@@ -94,6 +94,6 @@
    "estimate": false
   }
  ],
- "coach_km": 536,
- "walk_km": 2.1
+ "coach_km": 541,
+ "walk_km": 1.8
 }

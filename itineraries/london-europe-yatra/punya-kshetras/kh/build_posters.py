@@ -15,7 +15,7 @@ PK, C, E, ic, I, IMG = K.PK, K.C, K.E, K.ic, K.I, K.IMG
 TOTAL = sum(len(i) for _, i in PK["attractions"]["countries"])
 DAYLINE = [
     ("Sat 17 Apr", "Fly to London", "Hyderabad & Bangalore groups land at Heathrow · welcome dinner"),
-    ("Sun 18 Apr", "London", "Madame Tussauds · ISKCON Soho · British Museum · Bhaktivedanta Manor"),
+    ("Sun 18 Apr", "London", "Madame Tussauds · ISKCON Soho · Akshaya Patra · Bhaktivedanta Manor"),
     ("Mon 19 Apr", "Royal London", "Buckingham Palace · Tower of London & Koh-i-Noor · Trafalgar Square · London Eye"),
     ("Tue 20 Apr", "London → Paris", "Eurostar under the Channel · Arc de Triomphe · Notre-Dame · Seine cruise"),
     ("Wed 21 Apr", "Paris", "Louvre & Mona Lisa · Eiffel Tower 2nd floor · Trocadéro"),

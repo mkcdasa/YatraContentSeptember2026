@@ -84,13 +84,13 @@ def no_city_days(days):
          "detail": "Economy group fare; flight details are shared at booking. Arrive at Heathrow in the afternoon or evening. Ekadasi: fruit meals on board; carry dry fruits and nuts."},
         {"time": "On arrival", "what": "Arrival", "where": "London Heathrow", "link": D.maps_place("LHR"), "meal": False, "move": False, "note": "",
          "detail": "UK Border (eVisa linked to the passport), baggage claim, meet the tour manager. Headcount."},
-        {"time": "After arrival", "what": "Coach · 25 km", "where": "London Heathrow → Hotel, Wembley area (TBC)", "link": D.maps_route("LHR", "H_LON"), "meal": False, "move": True, "note": "",
+        {"time": "After arrival", "what": "Coach · 8 km", "where": "London Heathrow → Hotel near Heathrow", "link": D.maps_route("LHR", "H_LON"), "meal": False, "move": True, "note": "",
          "detail": "Coach to the hotel. Welcome talk, group rules, WhatsApp group, SIM/eSIM help. Check-in and rest."},
         {"time": "Evening", "what": "Dinner", "where": D.PLACES["H_LON"][0], "link": D.maps_place("H_LON"), "meal": True, "move": False, "note": "",
          "detail": "Hotel / Indian caterer – Ekadasi (grain-free) menu: fruit, potato, sabudana, paneer, nuts, milk."},
     ] + keep
     d1["coach_km"] = 25  # one coach run instead of two
-    d1["meals"] = {"Breakfast": "On the flight", "Lunch": "On the flight", "Dinner": "Evening · Hotel, Wembley · Ekadasi (grain-free) menu"}
+    d1["meals"] = {"Breakfast": "On the flight", "Lunch": "On the flight", "Dinner": "Evening · Indian restaurant near Heathrow · Ekadasi (grain-free) menu"}
     rows = []
     for r in d16["rows"]:
         if r["what"].startswith("Flight"):

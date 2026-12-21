@@ -4,7 +4,7 @@
   {
    "n": 1,
    "key": "H_ROM",
-   "name": "Hotel, Rome"
+   "name": "IH Hotel Roma Z3"
   },
   {
    "n": 2,
@@ -34,7 +34,7 @@
   {
    "n": 7,
    "key": "H_PIS",
-   "name": "Hotel, Pisa"
+   "name": "B&B Hotel, Pisa / Florence area"
   }
  ],
  "legs": [
@@ -42,7 +42,7 @@
    "n": 1,
    "frm": 1,
    "to": 2,
-   "from_name": "Hotel, Rome",
+   "from_name": "IH Hotel Roma Z3",
    "to_name": "Colosseum & Roman Forum",
    "mode": "Coach",
    "km": 4,
@@ -108,7 +108,7 @@
    "frm": 6,
    "to": 7,
    "from_name": "Indian restaurant, Pisa",
-   "to_name": "Hotel, Pisa",
+   "to_name": "B&B Hotel, Pisa / Florence area",
    "mode": "Coach",
    "km": 3,
    "minutes": 15,

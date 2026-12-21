@@ -26,7 +26,7 @@ W, H, PAD = 1600, 1000, 90
 FB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"; FR = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 
 # coordinates: geocoded (coords_raw.json) + manual fixes where the geocoder missed or matched the wrong place
-FIX = {"W_REST": (51.5445, -0.2985), "AKSHAYA": (51.6395, -0.3870), "MANOR": (51.6696, -0.3357), "TOWER_LUNCH": (51.5100, -0.0790),
+FIX = {"W_REST": (51.4700, -0.3650), "H_LON": (51.4810, -0.4300), "H_PAR": (49.0050, 2.5150), "H_BRU": (50.8470, 4.4200), "H_AMS": (52.2800, 4.7700), "H_CGN": (50.8160, 7.1550), "H_ZRH": (47.4370, 8.4680), "H_MIL": (45.6000, 9.1250), "AKSHAYA": (51.6395, -0.3870), "MANOR": (51.6696, -0.3357), "TOWER_LUNCH": (51.5100, -0.0790),
        "EYE": (51.5033, -0.1195), "BUCKINGHAM": (51.5018, -0.1406), "CALAIS": (50.9660, 1.8640), "ISKCON_PAR": (48.9364, 2.5286),
        "ATOMIUM": (50.8949, 4.3415), "ISKCON_CGN": (50.9450, 6.9200), "CHAPEL": (47.0517, 8.3077), "LUZ_PIER": (47.0510, 8.3100),
        "COMO_LUNCH": (45.8100, 9.0850), "VAT_LUNCH": (41.9065, 12.4590), "H_MXP": (45.6450, 8.7150), "VE_MESTRE": (45.4828, 12.2320),
@@ -34,7 +34,7 @@ FIX = {"W_REST": (51.5445, -0.2985), "AKSHAYA": (51.6395, -0.3870), "MANOR": (51
        "BRITISH_MUSEUM": (51.5194, -0.1270), "BM_COACH": (51.5218, -0.1260), "TRAFALGAR": (51.5080, -0.1281), "WEST_DIN": (51.5003, -0.1140),
        "ST_PANCRAS": (51.5308, -0.1260), "GARE_NORD": (48.8809, 2.3553), "TROCADERO": (48.8616, 2.2893), "BRU_REST": (50.8460, 4.3540),
        "LUZ_DIN": (47.0505, 8.3060), "MIL_DIN": (45.4700, 9.1980), "VIC_LUNCH": (45.5455, 11.5354), "VEN_DIN": (45.4390, 12.3290),
-       "H_ROM": (41.9000, 12.5010), "ROM_DIN": (41.9015, 12.4995), "H_PIS": (43.7085, 10.4036), "PIS_DIN": (43.7150, 10.4010)}
+       "H_ROM": (41.8650, 12.4900), "ROM_DIN": (41.9015, 12.4995), "H_PIS": (43.7085, 10.4036), "PIS_DIN": (43.7150, 10.4010)}
 SKIP = {"HYD", "BLR", "AUH", "DXB"}
 
 def coords():

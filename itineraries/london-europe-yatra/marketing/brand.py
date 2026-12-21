@@ -34,14 +34,14 @@ COLOURS = {
 }
 
 
-# Bhakti Yatra creatives say "international flights included" and name no departure city or airline
+# Bhakti Yatra creatives name no departure city or airline (flights are extra, booked on request)
 FLIGHT_TEXT = [
     ("Bangalore group flies Etihad via Abu Dhabi (dep 04:35, arrive Heathrow 12:45); Hyderabad group flies Emirates via Dubai (dep 10:15, arrive 18:40).",
-     "International flight to London Heathrow (included), arriving in the afternoon or evening."),
+     "International flight to London Heathrow, arriving in the afternoon or evening."),
     ("Hyderabad group: Emirates from Milan Malpensa via Dubai, landing 03:05; Bangalore group: Etihad via Abu Dhabi, landing 03:15 on Monday 3 May.",
-     "International flight home from Milan Malpensa (included); arrive in India early on Monday 3 May."),
+     "International flight home from Milan Malpensa; arrive in India early on Monday 3 May."),
     ("Fly home via Abu Dhabi", "Fly home"),
-    ("Flights from Hyderabad and Bangalore; return to both cities on 3 May.", "International flights included; home on 3 May."),
+    ("Flights from Hyderabad and Bangalore; return to both cities on 3 May.", "Fly home from Milan Malpensa on 2 May."),
     ("International flights from Hyderabad or Bangalore (economy, group fares)", "International flights (economy, group fares)"),
     ("International flights from Hyderabad &amp; Bangalore", "International flights included"),
     ("Flights from Hyderabad &amp; Bangalore · one coach", "International flights included · one coach"),
@@ -51,7 +51,7 @@ FLIGHT_TEXT = [
     ("Varuthini Ekadasi · Milan Malpensa → Dubai / Abu Dhabi → Hyderabad / Bangalore", "Varuthini Ekadasi · Milan Malpensa → home"),
     (" Dubai and Abu Dhabi = IST − 1 h 30 m.", ""),
     ("Early drive from Pisa to Milan Malpensa. Hyderabad group: Emirates via Dubai, landing 03:05; Bangalore group: Etihad via Abu Dhabi, landing 03:15 on Monday 3 May.",
-     "Early drive from Pisa to Milan Malpensa and the international flight home (included); arrive in India early on Monday 3 May."),
+     "Early drive from Pisa to Milan Malpensa and the international flight home; arrive in India early on Monday 3 May."),
     ("Varuthini Ekadasi · Pisa → Milan Malpensa → Dubai / Abu Dhabi → Hyderabad / Bangalore", "Varuthini Ekadasi · Pisa → Milan Malpensa → home"),
 ]
 
@@ -61,15 +61,15 @@ def no_city_html(html):
     for old, new in FLIGHT_TEXT:
         html = html.replace(old, new)
     html = re.sub(r'<div class="flights">.*?</div>\n</div>\n',
-                  '<div class="flights"><div class="flight" style="grid-column:1/-1;text-align:center"><b>✈ International flights included</b>'
-                  '<span>Out Sat 17 April 2027 to London Heathrow · back Sun 2 May 2027 from Milan Malpensa, home on 3 May</span></div></div>\n',
+                  '<div class="flights"><div class="flight" style="grid-column:1/-1;text-align:center"><b>✈ International flights: extra, booked on request</b>'
+                  '<span>Reach London Heathrow on Sat 17 April 2027 · fly home from Milan Malpensa on Sun 2 May 2027 · actual fare on the booking day</span></div></div>\n',
                   html, flags=re.S)
     html = re.sub(r'<h3>Flights</h3>\n<table class="fl">.*?</table>\n<p class="small"[^>]*>.*?</p>',
-                  '<h3>Flights</h3>\n<p><b>International flights are included</b> in the yatra amount (economy, group fares): out on Saturday 17 April 2027 '
-                  'to London Heathrow, and home on Sunday 2 May 2027 from Milan Malpensa, arriving in India early on Monday 3 May. '
-                  'Flight details are shared at booking.</p>', html, flags=re.S)
+                  '<h3>Flights</h3>\n<p><b>International flights are not included</b> in the yatra amount. Reach London Heathrow on Saturday 17 April 2027 '
+                  'and fly home from Milan Malpensa on Sunday 2 May 2027. On request we book them for you at the actual fare on the booking day '
+                  '(about ₹80,000 return; fares change daily).</p>', html, flags=re.S)
     html = html.replace('<div class="fact"><b>2</b><span>departure cities</span></div>',
-                        '<div class="fact"><b>✈</b><span>international flights included</span></div>')
+                        '<div class="fact"><b>2</b><span>UK &amp; Schengen visas included</span></div>')
     return html
 
 

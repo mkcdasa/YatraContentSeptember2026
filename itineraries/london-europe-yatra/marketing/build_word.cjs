@@ -91,11 +91,11 @@ children.push(h1('Contents'),
 
 // ---------------------------------------------------------------- 1. at a glance
 children.push(h1('1. The yatra at a glance'),
-  p('A 16-day pilgrimage and sightseeing tour with Hare Krishna devotees through eight countries. The group takes darshan at ten ISKCON temples, visits the Akshaya Patra kitchen in Watford, and sees the great sights of London, Paris, the Netherlands, Switzerland and Italy. All meals are Satvik prasadam, and the group travels together in one private coach with a tour manager.'),
+  p('A 16-day pilgrimage and sightseeing tour with Hare Krishna devotees through eight countries. The group takes darshan at ten ISKCON temples, visits the Akshaya Patra kitchen in Watford, and sees the great sights of London, Paris, the Netherlands, Switzerland and Italy. All meals are Satvik prasadam, and the group travels together by private coach with a tour manager.'),
   kv([
     ['Dates', '17 April – 2 May 2027 (15 nights / 16 days)'],
     ['Countries', D.yatra.countries.join(', ')],
-    ['Route', 'London (3 nights) → coach across the Channel → Paris (2) → Brussels → Amsterdam → Cologne → Black Forest (Titisee) → Zurich → Interlaken → Milan → Venice-Mestre → Rome → Pisa → Milan Malpensa. The whole tour is by our private coach.'],
+    ['Route', 'London (3 nights) → Eurostar under the Channel → Paris (2) → Brussels → Amsterdam → Cologne → Black Forest (Titisee) → Zurich → Interlaken → Milan → Venice-Mestre → Rome → Pisa → Milan Malpensa. Private coaches throughout, with the Eurostar to Paris and the Luzern–Interlaken Express train to Interlaken.'],
     BHAKTI ? ['Flights', 'International flights included (into London Heathrow; home from Milan Malpensa)'] : ['Flights', 'Join from anywhere in the world: reach London Heathrow before 18:30 on 17 April 2027; fly home from Milan Malpensa after 11:00 on 2 May 2027. Flights are not included; we can book them for you at the actual fare.'],
     ['Temples', D.temples.join(', ')],
     ['Yatra amount', BHAKTI ? `${D.price.base} per person, including international flights, + 5% GST + 2% TCS` : `${D.price.base} per person, including UK & Schengen visas, + 5% GST + 2% TCS (international flights extra)`],
@@ -138,7 +138,7 @@ children.push(h1('4. Day-by-day summary'),
   bullet(`09:00 coach leaves the hotel; sightseeing and temple darshan with narration in ${BHAKTI ? 'Hindi and English' : 'Telugu, Hindi and English'}`),
   bullet('Lunch at an Indian restaurant or a temple near the sightseeing'),
   bullet('Evening arati at a temple where possible; dinner at the hotel; next-day briefing'),
-  p('Exceptions: Day 4 starts at 05:00 for the coach to the Channel crossing (packed breakfast), Day 14 at 05:00 for the coach to Rome, Day 15 at 07:00, and Day 16 at 04:00 for the drive from Pisa to Malpensa.'),
+  p('Exceptions: Day 4 starts at 04:45 for the Eurostar from St Pancras (packed breakfast), Day 14 at 05:45 for the coach to Rome, Day 15 at 07:00, and Day 16 at 04:00 for the drive from Pisa to Malpensa.'),
   brk(),
 );
 

@@ -54,7 +54,7 @@ PKG = {
                 'Snow on Mount Titlis & Lucerne',
                 'Eurostar under the English Channel',
                 'Tower of London & the Koh-i-Noor',
-                'London Eye · Madame Tussauds · British Museum',
+                'London Eye · Madame Tussauds · Bhaktivedanta Manor',
                 'Keukenhof tulips · Amsterdam canals',
                 'Rhine Falls · Black Forest',
                 'Milan Duomo · Atomium & Grand Place'],
@@ -63,7 +63,7 @@ PKG = {
  'best': 'Late April is spring: tulips at their peak, long evenings, 15–21 °C by day and 6–11 °C at night. '
          'Mount Titlis is below zero, so carry a warm jacket and gloves.',
  'stops': [('Hyderabad / Bangalore', 'Flights on 17 April', 'Flight', 'via Dubai / Abu Dhabi'),
-           ('London', '3 nights · Tower · London Eye · British Museum', 'Eurostar', 'Channel Tunnel'),
+           ('London', '3 nights · Tower · London Eye · Madame Tussauds', 'Eurostar', 'Channel Tunnel'),
            ('Paris', '2 nights · Eiffel Tower · Louvre · Seine cruise', 'Coach', '305 km'),
            ('Brussels & the Ardennes', 'Atomium · Grand Place · fairy-tale château', 'Coach', '310 km'),
            ('Amsterdam', 'Canal cruise · windmills · Keukenhof tulips', 'Coach', '260 km'),
@@ -84,7 +84,7 @@ PKG = {
    'countries': [
      ('United Kingdom', ['Buckingham Palace', 'Changing of the Guard', 'Tower of London',
                          'Crown Jewels & Koh-i-Noor', 'Tower Bridge', 'Trafalgar Square', 'London Eye',
-                         'Big Ben & Houses of Parliament', 'Westminster Bridge', 'Madame Tussauds', 'British Museum', 'Eurostar through the Channel Tunnel']),
+                         'Big Ben & Houses of Parliament', 'Westminster Bridge', 'Madame Tussauds', 'Eurostar through the Channel Tunnel']),
      ('France', ['Eiffel Tower (2nd floor)', 'Arc de Triomphe', 'Champs-Élysées', 'Place de la Concorde',
                  'Trocadéro', 'Notre-Dame', 'Île de la Cité', 'Louvre & Mona Lisa', 'Seine river cruise']),
      ('Belgium', ['Atomium', 'Grand Place', 'Manneken Pis', 'Galeries Royales Saint-Hubert', 'Château de Petite Somme', 'Museum of Sacred Art']),
@@ -94,25 +94,24 @@ PKG = {
                       'Ice Flyer', 'Lion Monument', 'Chapel Bridge', 'Lucerne Old Town', 'Lake Lucerne cruise', 'Luzern–Interlaken Express']),
      ('Italy', ['Milan Duomo', 'Galleria Vittorio Emanuele II', 'La Scala', 'Basilica of St Anthony, Padova',
                 'Prato della Valle', "St Mark's Square & Basilica", "Doge's Palace & Bridge of Sighs", 'Rialto Bridge', 'Venice gondola ride', 'Colosseum', 'Roman Forum', 'Trevi Fountain', 'Pantheon',
-                'Leaning Tower, Cathedral & Baptistery of Pisa', 'Frecciarossa high-speed train']),
+                'Leaning Tower, Cathedral & Baptistery of Pisa']),
      ('Vatican City', ['Vatican Museums', 'Sistine Chapel', "St Peter's Basilica", "St Peter's Square"])],
    'unesco': ['Tower of London', 'Westminster', 'Paris, banks of the Seine', 'Grand Place, Brussels', 'Amsterdam canal ring',
               'Cologne Cathedral', 'Venice & its lagoon', 'Historic Rome', 'Vatican City', 'Piazza del Duomo, Pisa']},
  'daypages': [
-  {'n': 1, 'title': 'Welcome to London', 'stay': 'London (Wembley)', 'imgs': ['bigben', 'westminster2'],
+  {'n': 1, 'title': 'Welcome to London', 'stay': 'London (Heathrow)', 'imgs': ['bigben', 'westminster2'],
    'story': 'Fly from Bangalore (Etihad via Abu Dhabi, landing Heathrow 12:45 pm) or Hyderabad (Emirates via Dubai, landing '
-            '6:40 pm). Our tour manager meets you at Heathrow and takes you by private coach to Wembley. Welcome '
+            '6:40 pm). Our tour manager meets you at Heathrow and takes you by private coach to the hotel near Heathrow. Welcome '
             'get-together, a short briefing and a hot Indian dinner.',
    'sig': ('Did you know?', '"Big Ben" is really the name of the giant 13.7-tonne bell inside the clock tower. The tower '
            'itself is called the Elizabeth Tower.')},
-  {'n': 2, 'title': 'Madame Tussauds · British Museum · Bhaktivedanta Manor', 'stay': 'London (Wembley)', 'imgs': ['londoneye', 'manor'],
+  {'n': 2, 'title': 'Madame Tussauds · Soho · Bhaktivedanta Manor', 'stay': 'London (Heathrow)', 'imgs': ['londoneye', 'manor'],
   'story': "Pose with Bollywood stars, royals and world leaders at Madame Tussauds, then have lunch at the temple in Soho and "
-           "walk to the British Museum for the Rosetta Stone, Egyptian mummies and its Indian galleries. In the evening, visit "
-           "Bhaktivedanta Manor, the country house that Beatle George Harrison gave to the Hare Krishna movement, after a "
-           "short stop at the Akshaya Patra kitchen in Watford.",
-  'sig': ('Did you know?', 'The British Museum holds about 8 million objects and is free to enter. Its South Asia gallery has '
-          'carvings from the Amaravati stupa in Andhra Pradesh.')},
- {'n': 3, 'title': 'Royal London: Palace, Crown Jewels & London Eye', 'stay': 'London (Wembley)', 'imgs': ['buckingham', 'crownjewels'],
+           "a short stop at the Akshaya Patra kitchen in Watford. Then the Sunday programme and kirtan at Bhaktivedanta Manor, "
+           "the country house that Beatle George Harrison gave to the Hare Krishna movement.",
+  'sig': ('Did you know?', 'Srila Prabhupada installed Sri Sri Radha-Londonishvara at the Soho temple in 1969 – the first '
+          'Hare Krishna deities in the United Kingdom.')},
+ {'n': 3, 'title': 'Royal London: Palace, Crown Jewels & London Eye', 'stay': 'London (Heathrow)', 'imgs': ['buckingham', 'crownjewels'],
   'story': "Watch the Changing of the Guard at Buckingham Palace. At the Tower of London, see the Crown Jewels and the famous "
            "Koh-i-Noor, then walk onto Tower Bridge. Photos at Trafalgar Square, a ride on the London Eye, dinner, and Big Ben "
            "and the Houses of Parliament lit up at night.",
@@ -120,7 +119,7 @@ PKG = {
           'sits in a crown in the Jewel House at the Tower of London.')},
  {'n': 4, 'title': 'Eurostar to Paris · Notre-Dame & Seine cruise', 'stay': 'Paris', 'imgs': ['arcchamps', 'notredame'],
   'story': 'An early start with a packed breakfast for the 8 am Eurostar, which races under the English Channel and reaches '
-           'Paris by late morning. After an Indian lunch, a Paris orientation: the Arc de Triomphe, the Champs-Élysées, '
+           'Paris by late morning. After an Indian lunch, a guided Paris orientation: the Arc de Triomphe, the Champs-Élysées, '
            'Notre-Dame and the Île de la Cité, then a cruise on the Seine and an evening at the Paris Hare Krishna temple.',
   'sig': ('Did you know?', 'The Channel Tunnel runs about 50 km, nearly 38 km of it under the sea. Civil engineers named it '
           'one of the Seven Wonders of the Modern World.')},
@@ -171,8 +170,8 @@ PKG = {
            "into Venice for St Mark's Square, the Doge's Palace, the Bridge of Sighs, the Rialto Bridge and a gondola ride.",
   'sig': ('Did you know?', 'Venice is built on 118 small islands linked by more than 400 bridges, and there are no cars at '
           'all: everyone travels by boat or on foot.')},
- {'n': 14, 'title': 'High-speed Train to Rome & the Vatican', 'stay': 'Rome', 'imgs': ['sistine', 'stpeters'],
-  'story': "An early high-speed train to Rome. With licensed guides, see the Vatican Museums and the Sistine Chapel, then St "
+ {'n': 14, 'title': 'Coach to Rome & the Vatican', 'stay': 'Rome', 'imgs': ['sistine', 'stpeters'],
+  'story': "An early coach ride through Tuscany to Rome. With licensed guides, see the Vatican Museums and the Sistine Chapel, then St "
            "Peter's Basilica and St Peter's Square. Evening at leisure and dinner in Rome.",
   'sig': ('Did you know?', 'The Vatican is the smallest country on earth – our 8th country. Michelangelo painted the Sistine '
           'Chapel ceiling, about 500 square metres, between 1508 and 1512.')},
@@ -186,7 +185,7 @@ PKG = {
    'story': 'An early drive from Pisa to Milan Malpensa, then flights home: Hyderabad group on Emirates via Dubai (landing 3:05 am), '
             'Bangalore group on Etihad via Abu Dhabi (landing 3:15 am) on Monday 3 May.',
    'sig': ('Your tour in numbers', '16 days · 8 countries · 65+ attractions · 10 UNESCO World Heritage Sites · about 3,500 km '
-           'by private coach, plus the Eurostar, boats and high-speed trains.')}],
+           'by private coach, plus the Eurostar, boats and a scenic Swiss train.')}],
  'places_header': ('Picture-Perfect Moments', 'The sights you will remember for life'),
  'places_title': ('Postcard moments', 'waiting for you'),
  'places': [('colosseum', 'Colosseum, Rome', 'New 7 Wonders of the World'),
@@ -202,7 +201,7 @@ PKG = {
           'UK and Schengen visa charges',
           '15 nights in hotels, twin sharing',
           'All meals – Indian vegetarian, breakfast, lunch and dinner',
-          'Private coaches, Eurostar London–Paris, all boats and the Swiss and Italian trains in the plan',
+          'Private coaches, Eurostar London–Paris, all boats and the Luzern–Interlaken Express train',
           'Entry tickets to every attraction in the itinerary',
           'Indian tour manager throughout and licensed local guides'],
  'excl': ['GST 5% and TCS 2%', 'Personal expenses and shopping', 'Anything not listed under inclusions'],

@@ -4,7 +4,7 @@
   {
    "n": 1,
    "key": "H_LON",
-   "name": "Hotel, Wembley area"
+   "name": "Atrium / Park Grand London Heathrow"
   },
   {
    "n": 2,
@@ -67,10 +67,10 @@
    "n": 1,
    "frm": 1,
    "to": 2,
-   "from_name": "Hotel, Wembley area",
+   "from_name": "Atrium / Park Grand London Heathrow",
    "to_name": "Coach set-down, Buckingham Palace Road",
    "mode": "Coach",
-   "km": 16,
+   "km": 25,
    "minutes": 60,
    "duration": "1 h 00 min",
    "time": "09:00–10:00",
@@ -237,15 +237,15 @@
    "frm": 12,
    "to": 1,
    "from_name": "Coach pick-up, Victoria Embankment",
-   "to_name": "Hotel, Wembley area",
+   "to_name": "Atrium / Park Grand London Heathrow",
    "mode": "Coach",
-   "km": 16,
-   "minutes": 50,
-   "duration": "50 min",
-   "time": "20:50–21:40",
+   "km": 25,
+   "minutes": 55,
+   "duration": "55 min",
+   "time": "20:50–21:45",
    "estimate": false
   }
  ],
- "coach_km": 44,
+ "coach_km": 62,
  "walk_km": 5.8
 }

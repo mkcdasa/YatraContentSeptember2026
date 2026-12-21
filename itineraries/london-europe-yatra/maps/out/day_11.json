@@ -4,7 +4,7 @@
   {
    "n": 1,
    "key": "H_ZRH",
-   "name": "Hotel, Zurich"
+   "name": "Thessoni Classic Zurich / Holiday Inn Express Luzern-Neuenkirch"
   },
   {
    "n": 2,
@@ -38,6 +38,16 @@
   },
   {
    "n": 8,
+   "key": "LUZ_STN",
+   "name": "Luzern railway station"
+  },
+  {
+   "n": 9,
+   "key": "INTERLAKEN",
+   "name": "Interlaken Ost station"
+  },
+  {
+   "n": 10,
    "key": "H_INT",
    "name": "Hotel, Interlaken"
   }
@@ -47,7 +57,7 @@
    "n": 1,
    "frm": 1,
    "to": 2,
-   "from_name": "Hotel, Zurich",
+   "from_name": "Thessoni Classic Zurich / Holiday Inn Express Luzern-Neuenkirch",
    "to_name": "Mount Titlis",
    "mode": "Coach",
    "km": 85,
@@ -136,18 +146,31 @@
   },
   {
    "n": 8,
-   "frm": 7,
-   "to": 8,
-   "from_name": "Indian restaurant, Lucerne",
-   "to_name": "Hotel, Interlaken",
-   "mode": "Coach",
-   "km": 70,
-   "minutes": 75,
-   "duration": "1 h 15 min",
-   "time": "18:45–20:00",
+   "frm": 8,
+   "to": 9,
+   "from_name": "Luzern railway station",
+   "to_name": "Interlaken Ost station",
+   "mode": "Train",
+   "km": 75,
+   "minutes": 110,
+   "duration": "1 h 50 min",
+   "time": "19:05–20:55",
    "estimate": false
+  },
+  {
+   "n": 9,
+   "frm": 9,
+   "to": 10,
+   "from_name": "Interlaken Ost station",
+   "to_name": "Hotel, Interlaken",
+   "mode": "Walk",
+   "km": 1.4,
+   "minutes": 20,
+   "duration": "20 min",
+   "time": "on foot",
+   "estimate": true
   }
  ],
- "coach_km": 190,
- "walk_km": 1.6
+ "coach_km": 120,
+ "walk_km": 3.0
 }

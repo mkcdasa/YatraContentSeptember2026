@@ -4,7 +4,7 @@
   {
    "n": 1,
    "key": "H_PAR",
-   "name": "Hotel, Gare du Nord / La Chapelle area"
+   "name": "Millennium Hotel Paris CDG / Holiday Inn Express Paris CDG Airport"
   },
   {
    "n": 2,
@@ -24,7 +24,7 @@
   {
    "n": 5,
    "key": "H_BRU",
-   "name": "Hotel, Brussels centre"
+   "name": "Hotel in Brussels East (Woluwe) / B&B Hotel Mechelen (or similar)"
   }
  ],
  "legs": [
@@ -32,7 +32,7 @@
    "n": 1,
    "frm": 1,
    "to": 2,
-   "from_name": "Hotel, Gare du Nord / La Chapelle area",
+   "from_name": "Millennium Hotel Paris CDG / Holiday Inn Express Paris CDG Airport",
    "to_name": "Indian restaurant, Brussels",
    "mode": "Coach",
    "km": 305,
@@ -85,7 +85,7 @@
    "frm": 2,
    "to": 5,
    "from_name": "Indian restaurant, Brussels",
-   "to_name": "Hotel, Brussels centre",
+   "to_name": "Hotel in Brussels East (Woluwe) / B&B Hotel Mechelen (or similar)",
    "mode": "Coach",
    "km": 3,
    "minutes": 15,

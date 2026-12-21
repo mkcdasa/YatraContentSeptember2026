@@ -4,7 +4,7 @@
   {
    "n": 1,
    "key": "H_MIL",
-   "name": "Hotel, Milan"
+   "name": "AS Hotel Limbiate Fiera"
   },
   {
    "n": 2,
@@ -47,10 +47,10 @@
    "n": 1,
    "frm": 1,
    "to": 2,
-   "from_name": "Hotel, Milan",
+   "from_name": "AS Hotel Limbiate Fiera",
    "to_name": "ISKCON Prabhupada Desh",
    "mode": "Coach",
-   "km": 210,
+   "km": 215,
    "minutes": 165,
    "duration": "2 h 45 min",
    "time": "09:00–11:45",
@@ -148,6 +148,6 @@
    "estimate": false
   }
  ],
- "coach_km": 315,
+ "coach_km": 320,
  "walk_km": 1.2
 }

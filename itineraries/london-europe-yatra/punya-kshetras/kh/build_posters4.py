@@ -174,7 +174,7 @@ def top10():
          ("colosseum", "Colosseum, Rome", "A New 7 Wonder of the World"),
          ("venice", "Venice gondola ride", "St Mark's Square · Rialto · Bridge of Sighs"),
          ("pisa", "Leaning Tower of Pisa", "The famous 'holding the tower' photo"),
-         ("bigben", "London Eye & Big Ben", "British Museum · Westminster by night"),
+         ("bigben", "London Eye & Big Ben", "Madame Tussauds · Westminster by night"),
          ("sistine", "Vatican & Sistine Chapel", "Michelangelo · St Peter's Basilica"),
          ("crownjewels", "The Koh-i-Noor", "Crown Jewels at the Tower of London"),
          ("keukenhof", "Keukenhof tulips", "Millions of flowers in full bloom"),

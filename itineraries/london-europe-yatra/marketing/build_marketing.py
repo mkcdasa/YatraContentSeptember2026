@@ -18,7 +18,7 @@ import brand  # noqa: E402
 
 HTML_DIR = os.path.join(HERE, "html")
 
-PRICE = "₹5,49,000"
+PRICE = "₹4,60,000"
 GST = round(D.PRICE_PP * 0.05)
 SUBTOTAL = D.PRICE_PP + GST
 TCS = round(SUBTOTAL * 0.02)
@@ -45,26 +45,26 @@ TEMPLES = ["Bhaktivedanta Manor, Watford", "ISKCON Soho, London", "ISKCON Paris"
            "ISKCON Cologne", "Goloka Dham, Germany", "ISKCON Zurich", "Villaggio Hare Krishna, Italy",
            "Prabhupada Desh, Italy", "Villa Vrindavan, Florence"]
 
-WONDERS = ["Changing of the Guard & Tower of London (Koh-i-Noor)", "British Museum, Trafalgar Square & London Eye",
-           "Coach across the English Channel", "Eiffel Tower, Louvre & Seine cruise", "Keukenhof tulips & Dutch windmills",
+WONDERS = ["Changing of the Guard & Tower of London (Koh-i-Noor)", "Madame Tussauds, Trafalgar Square & London Eye",
+           "Eurostar through the Channel Tunnel", "Eiffel Tower, Louvre & Seine cruise", "Keukenhof tulips & Dutch windmills",
            "Mount Titlis snow, Ice Flyer & Lake Lucerne", "Rhine Falls & the Black Forest",
            "Venice gondola ride", "Vatican, Sistine Chapel, Colosseum & Trevi", "Leaning Tower of Pisa"]
 
 # day, short route for the at-a-glance list, brochure description
 DAY_TEXT = [
-    (1, "Fly to London", "Bangalore group flies Etihad via Abu Dhabi (dep 04:35, arrive Heathrow 12:45); Hyderabad group flies Emirates via Dubai (dep 10:15, arrive 18:40). Kamada Ekadasi: fruit meals on board. Welcome kirtan and dinner at an Indian restaurant in Wembley."),
-    (2, "Madame Tussauds · ISKCON Soho · British Museum · Bhaktivedanta Manor", "Morning at Madame Tussauds; darshan and prasadam lunch at ISKCON Soho, where Srila Prabhupada installed Radha-Londonishvara in 1969; the British Museum; a short stop at the Akshaya Patra kitchen in Watford; evening arati and dinner at Bhaktivedanta Manor."),
+    (1, "Fly to London", "Bangalore group flies Etihad via Abu Dhabi (dep 04:35, arrive Heathrow 12:45); Hyderabad group flies Emirates via Dubai (dep 10:15, arrive 18:40). Kamada Ekadasi: fruit meals on board. Welcome kirtan and dinner at an Indian restaurant near Heathrow."),
+    (2, "Madame Tussauds · ISKCON Soho · Akshaya Patra · Bhaktivedanta Manor", "Morning at Madame Tussauds; darshan and prasadam lunch at ISKCON Soho, where Srila Prabhupada installed Radha-Londonishvara in 1969; a short stop at the Akshaya Patra kitchen in Watford; the Sunday programme and kirtan at Bhaktivedanta Manor, George Harrison's gift to Srila Prabhupada."),
     (3, "Royal London: Guard · Tower & Koh-i-Noor · Trafalgar Square · London Eye", "Changing of the Guard at Buckingham Palace; the Tower of London with the Crown Jewels and the Koh-i-Noor; Tower Bridge; Trafalgar Square; the London Eye; Big Ben and the Houses of Parliament lit up at night."),
-    (4, "Coach to Paris · Arc de Triomphe · Notre-Dame", "An early coach from London to the Channel, across to France with our coach on board, and on to Paris for an Indian lunch. Paris orientation: the Arc de Triomphe, the Champs-Élysées, Notre-Dame and the Île de la Cité. Balarama Rasayatra."),
-    (5, "Paris: Louvre · Eiffel Tower · Seine · ISKCON Paris", "A guided morning at the Louvre (Mona Lisa, Venus de Milo, Winged Victory), the Eiffel Tower to the 2nd floor, the classic photo from the Trocadéro, a Seine cruise, and evening arati and dinner at ISKCON Paris."),
+    (4, "Eurostar → Paris · Notre-Dame · Seine · ISKCON Paris", "The 08:00 Eurostar under the English Channel to Paris (packed breakfast). A guided Paris orientation: the Arc de Triomphe, the Champs-Élysées, Notre-Dame and the Île de la Cité; a Seine cruise; evening arati and dinner at ISKCON Paris. Balarama Rasayatra."),
+    (5, "Paris: Louvre · Eiffel Tower · Trocadéro", "A guided morning at the Louvre (Mona Lisa, Venus de Milo, Winged Victory), the Eiffel Tower to the 2nd floor and the classic photo from the Trocadéro."),
     (6, "Paris → Brussels: Atomium · Grand Place", "Drive to Brussels: the Atomium, the Grand Place, Manneken Pis and the Galeries Royales Saint-Hubert, with time for waffles and chocolate."),
     (7, "Radhadesh → Amsterdam canal cruise", "Darshan, kirtan and prasadam at ISKCON Radhadesh, a castle temple in the Ardennes hills, with its Museum of Sacred Art; on to Amsterdam for an evening canal cruise."),
     (8, "Windmills · Keukenhof tulips → Cologne Cathedral", "The windmills, cheese and clog workshops of Zaanse Schans and the Keukenhof tulip gardens at peak bloom; drive to Cologne and its great cathedral."),
     (9, "ISKCON Cologne · Goloka Dham → Black Forest", "Darshan at ISKCON Cologne, then the Sunday programme at Goloka Dham; through the Black Forest to Lake Titisee."),
     (10, "Titisee · Rhine Falls → Zurich", "Lake Titisee and the cuckoo-clock shops, the thundering Rhine Falls, a Zurich city tour and darshan at ISKCON Zurich."),
-    (11, "Mount Titlis · Lucerne → Interlaken", "Snow on Mount Titlis by the rotating cable car: Glacier Cave, Cliff Walk and Ice Flyer; Lucerne's Lion Monument and Chapel Bridge; a lake cruise; by coach over the Brünig Pass to Interlaken."),
-    (12, "Gotthard → Villaggio Hare Krishna → Milan", "Through the Swiss Alps and the Gotthard to Italy: prasadam lunch at Villaggio Hare Krishna near Bergamo, then Milan Cathedral, the Galleria and La Scala in the evening."),
-    (13, "Prabhupada Desh · Padova · Venice", "Darshan at ISKCON Prabhupada Desh, the Basilica of St Anthony in Padova and an evening in Venice: St Mark's Square, the Doge's Palace, the Rialto Bridge and a gondola ride."),
+    (11, "Mount Titlis · Lucerne → Interlaken", "Snow on Mount Titlis by the rotating cable car: Glacier Cave, Cliff Walk and Ice Flyer; Lucerne's Lion Monument and Chapel Bridge; a lake cruise; the scenic Luzern–Interlaken Express to Interlaken."),
+    (12, "Gotthard → Villaggio Hare Krishna → Milan", "Through the Swiss Alps and the Gotthard to Italy: prasadam lunch at Villaggio Hare Krishna near Bergamo, then a guided evening in Milan: the Cathedral, the Galleria and La Scala."),
+    (13, "Prabhupada Desh · Padova · Venice", "Darshan at ISKCON Prabhupada Desh, the Basilica of St Anthony in Padova and a guided evening in Venice: St Mark's Square, the Doge's Palace, the Rialto Bridge and a gondola ride."),
     (14, "Coach to Rome: Vatican", "An early coach to Rome: the Vatican Museums and the Sistine Chapel, St Peter's Basilica and St Peter's Square; overnight in Rome."),
     (15, "Colosseum · Trevi · Villa Vrindavan · Pisa", "The Colosseum and the Roman Forum, the Trevi Fountain and the Pantheon; prasadam at ISKCON Villa Vrindavan near Florence; the Leaning Tower of Pisa; farewell dinner in Pisa."),
     (16, "Fly home", "Early drive from Pisa to Milan Malpensa. Hyderabad group: Emirates via Dubai, landing 03:05; Bangalore group: Etihad via Abu Dhabi, landing 03:15 on Monday 3 May. Varuthini Ekadasi: fruit meals on board."),
@@ -79,7 +79,7 @@ CITIES = [("London", 51.51, -0.13, "l", 0, False), ("Paris", 48.86, 2.35, "l", 0
           ("Florence", 43.77, 11.25, "r", 0, True), ("Pisa", 43.72, 10.40, "l", 0, False), ("Malpensa", 45.63, 8.72, "l", 0, None)]
 ROUTE = ["London", "Paris", "Brussels", "Radhadesh", "Amsterdam", "Cologne", "Black Forest", "Zurich",
          "Lucerne", "Interlaken", "Bergamo", "Milan", "Venice", "Rome", "Florence", "Pisa", "Malpensa"]
-TRAIN_LEGS = set()
+TRAIN_LEGS = {("London", "Paris"), ("Lucerne", "Interlaken")}
 FERRY_LEGS = set()
 
 
@@ -159,7 +159,7 @@ def contact_bar(dark=True):
 def price_box():
     return (f'<div class="pricebox"><div class="pl">Yatra amount per person</div>'
             f'<div class="pv serif">{PRICE}</div>'
-            f'<div class="pi">including international flights</div>'
+            f'<div class="pi">including UK &amp; Schengen visas · flights extra</div>'
             f'<div class="pt">+ 5% GST + 2% TCS*</div></div>')
 
 
@@ -218,7 +218,7 @@ def poster_main(story=False):
 </div>
 <div class="bottom">{price_box()}
  <div class="inc"><h4>Included</h4><div class="chips">
- <div>✈ International flights from Hyderabad &amp; Bangalore</div><div>Visa charges</div><div>Hotels (15 nights)</div>
+ <div>UK &amp; Schengen visa charges</div><div>Hotels (15 nights)</div>
  <div>All meals – Satvik prasadam</div><div>Private coach</div><div>All sightseeing &amp; entry tickets</div><div>Tour manager</div></div></div>
 </div>
 <div class="foot">{contact_bar()}<div class="note">*TCS is refunded or credited through your income-tax return. Limited seats – one coach. Itinerary may change slightly for operational reasons.</div></div>
@@ -294,7 +294,7 @@ def poster_price():
     body = f"""<div class="p">
 <div class="org">London Europe Yatra 2027 · 17 April – 2 May</div>
 <div class="lotus">{lotus(70)}</div>
-<h1><span class="a">Yatra amount</span><span class="b">{PRICE} per person, including international flights</span></h1>
+<h1><span class="a">Yatra amount</span><span class="b">{PRICE} per person, including UK &amp; Schengen visas</span></h1>
 <div class="grid2">
  <div class="white"><h3>What you pay</h3><table class="calc">
   <tr><td>Yatra amount</td><td>{inr(D.PRICE_PP)}</td></tr>
@@ -304,11 +304,11 @@ def poster_price():
   <tr class="tot"><td>Total paid</td><td>{inr(SUBTOTAL + TCS)}</td></tr></table>
   <div class="small">*TCS (Tax Collected at Source) is deposited against your PAN. You get it back as a refund or as credit against your tax when you file your income-tax return. Per person, twin sharing.</div></div>
  <div class="card"><h3>Included</h3><ul>
-  <li>International flights from Hyderabad or Bangalore (economy, group fares)</li><li>UK and Schengen visa charges</li>
+  <li>UK and Schengen visa charges</li>
   <li>15 nights in hotels</li><li>All meals: Satvik prasadam, no onion or garlic</li><li>Private coaches, Eurostar, boats and trains in the plan</li>
   <li>All sightseeing and entry tickets in the itinerary</li><li>Experienced tour manager and licensed local guides</li></ul></div>
 </div>
-<div class="card" style="margin-top:18px"><h3>Not included</h3><ul style="columns:2;column-gap:24px"><li>GST 5% and TCS 2%</li><li>Personal expenses and shopping</li></ul></div>
+<div class="card" style="margin-top:18px"><h3>Not included</h3><ul style="columns:2;column-gap:24px"><li>International flights (actual fare on the booking day, about ₹80,000)</li><li>GST 5% and TCS 2%</li><li>Personal expenses and shopping</li></ul></div>
 <div class="steps">
  <div class="step"><b>1</b><span>Call or WhatsApp to register and reserve your seat</span></div>
  <div class="step"><b>2</b><span>Share passport and visa documents (ITR, bank statement)</span></div>
@@ -353,6 +353,7 @@ ul{padding-left:5mm}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
 .box{background:#fff;border:1px solid #E3CFA8;border-radius:4mm;padding:5mm 6mm}
 .box h3{margin-top:0}
+.box.tight li{font-size:9.2pt;line-height:1.3}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin:2mm 0 6mm}
 .fact{background:var(--maroon);color:var(--cream);border-radius:4mm;padding:4mm;text-align:center}
 .fact b{display:block;font-family:'Playfair Display',serif;font-size:20pt;color:var(--gold2)}
@@ -392,22 +393,22 @@ def brochure():
 <div class="dates">17 April – 2 May 2027 · 15 nights / 16 days</div>
 <div class="cty">{' · '.join(COUNTRIES)}</div>
 <div class="map">{route_svg(560, 470, dark=True)}</div>
-<div class="pb"><div class="v">{PRICE}</div><div class="s">per person, including international flights</div><div class="small">+ 5% GST + 2% TCS (TCS refunded or credited through your income-tax return)</div></div>
+<div class="pb"><div class="v">{PRICE}</div><div class="s">per person, including UK &amp; Schengen visas; international flights extra</div><div class="small">+ 5% GST + 2% TCS (TCS refunded or credited through your income-tax return)</div></div>
 <div class="ct"><b>Call / WhatsApp</b> {PHONE} &nbsp;·&nbsp; {WEB}</div></section>"""
     pages.append(cover)
 
     overview = f"""<h2>A pilgrimage across Europe</h2>
-<p>Travel with Hare Krishna devotees through eight countries in sixteen days. Take darshan at ten ISKCON temples, including Srila Prabhupada's Bhaktivedanta Manor and the castle temple of Radhadesh. See Europe's great sights, from the Tower of London and the Eiffel Tower to Mount Titlis, Venice and the Vatican. Every meal is Satvik prasadam, and the group travels together in one private coach with an experienced tour manager.</p>
+<p>Travel with Hare Krishna devotees through eight countries in sixteen days. Take darshan at ten ISKCON temples, including Srila Prabhupada's Bhaktivedanta Manor and the castle temple of Radhadesh. See Europe's great sights, from the Tower of London and the Eiffel Tower to Mount Titlis, Venice and the Vatican. Every meal is Satvik prasadam, and the group travels together by private coach with an experienced tour manager.</p>
 <div class="facts"><div class="fact"><b>16</b><span>days / 15 nights</span></div><div class="fact"><b>8</b><span>countries</span></div><div class="fact"><b>10</b><span>ISKCON temples</span></div><div class="fact"><b>2</b><span>departure cities</span></div></div>
-<div class="two"><div class="box"><h3>Holy places</h3><ul>{''.join(f'<li>{t}</li>' for t in TEMPLES)}<li>Akshaya Patra kitchen, Watford (seva visit)</li></ul></div>
-<div class="box"><h3>Wonders of Europe</h3><ul>{''.join(f'<li>{t}</li>' for t in WONDERS)}<li>Brussels, Amsterdam canals and Milan Cathedral</li></ul></div></div>
+<div class="two"><div class="box tight"><h3>Holy places</h3><ul>{''.join(f'<li>{t}</li>' for t in TEMPLES)}<li>Akshaya Patra kitchen, Watford (seva visit)</li></ul></div>
+<div class="box tight"><h3>Wonders of Europe</h3><ul>{''.join(f'<li>{t}</li>' for t in WONDERS)}<li>Brussels, Amsterdam canals and Milan Cathedral</li></ul></div></div>
 <h3>Flights</h3>
 <table class="fl"><tr><th>Group</th><th>Outbound – Sat 17 April 2027</th><th>Return – Sun 2 May 2027</th></tr>
 <tr><td><b>Hyderabad</b></td><td>Emirates EK 527 / EK 3 via Dubai. Dep 10:15, arrive London Heathrow 18:40.</td><td>Emirates EK 102 / EK 524 via Dubai. Dep Milan Malpensa 11:30, arrive Hyderabad 03:05 on Mon 3 May.</td></tr>
 <tr><td><b>Bangalore</b></td><td>Etihad EY 233 / EY 63 via Abu Dhabi. Dep 04:35, arrive London Heathrow 12:45.</td><td>Etihad EY 82 / EY 232 via Abu Dhabi. Dep Milan Malpensa 11:40, arrive Bangalore 03:15 on Mon 3 May.</td></tr></table>
 <p class="small" style="margin-top:2mm">Flight numbers and times are the shortlisted 2027 schedules and may change before ticketing.</p>
 <h3>A typical day</h3>
-<p>07:30 morning programme (japa, kirtan, Bhagavatam) · 08:00–09:00 breakfast at the hotel · 09:00 coach departs · lunch near the sights or at a temple · evening arati where possible · dinner at the hotel. Early starts only on the Rome day (Day 14) and the flight home (Day 16).</p>"""
+<p>07:30 morning programme (japa, kirtan, Bhagavatam) · 08:00–09:00 breakfast at the hotel · 09:00 coach departs · lunch near the sights or at a temple · evening arati where possible · dinner at the hotel. Early starts only on the Eurostar day (Day 4), the Rome day (Day 14) and the flight home (Day 16).</p>"""
     pages.append(bro_page(overview, 2))
 
     def day_block(n):
@@ -420,12 +421,12 @@ def brochure():
     pages.append(bro_page('<h2>Day by day <span style="font-size:14pt;color:#8E1F1A">continued</span></h2>' + ''.join(day_block(n) for n in range(9, 17)), 4))
 
     price = f"""<h2>Yatra amount and inclusions</h2>
-<div class="two"><div class="box"><h3>{PRICE} per person</h3><p><b>Including international flights</b>, per person on twin sharing, plus 5% GST and 2% TCS.</p>
+<div class="two"><div class="box"><h3>{PRICE} per person</h3><p><b>Including UK &amp; Schengen visas</b>, per person on twin sharing, plus 5% GST and 2% TCS. International flights are extra.</p>
 <table class="calc" style="margin-top:3mm"><tr><td>Yatra amount</td><td>{inr(D.PRICE_PP)}</td></tr><tr><td>GST 5%</td><td>{inr(GST)}</td></tr>
 <tr><td>Sub-total</td><td>{inr(SUBTOTAL)}</td></tr><tr><td>TCS 2%*</td><td>{inr(TCS)}</td></tr><tr class="tot"><td>Total paid</td><td>{inr(SUBTOTAL + TCS)}</td></tr></table>
 <p class="small" style="margin-top:3mm">*TCS (Tax Collected at Source) is deposited against your PAN. You get it back as a refund, or as credit against your tax, when you file your income-tax return. A PAN is needed for the booking.</p></div>
-<div class="box"><h3>Included</h3><ul><li>International flights from Hyderabad or Bangalore (economy, group fares)</li><li>UK and Schengen visa charges</li><li>15 nights in hotels</li><li>All meals: Satvik prasadam, no onion or garlic; Ekadasi meals</li><li>Private coaches, Eurostar London–Paris, Seine, Amsterdam and Lake Lucerne boats, Swiss and Italian trains in the plan</li><li>All sightseeing and entry tickets in the itinerary</li><li>Tour manager and licensed local guides</li></ul>
-<h3>Not included</h3><ul><li>GST 5% and TCS 2%</li><li>Personal expenses and shopping</li></ul></div></div>
+<div class="box"><h3>Included</h3><ul><li>UK and Schengen visa charges</li><li>15 nights in hotels</li><li>All meals: Satvik prasadam, no onion or garlic; Ekadasi meals</li><li>Private coaches, Eurostar London–Paris, Seine, Amsterdam and Lake Lucerne boats, the Luzern–Interlaken Express train</li><li>All sightseeing and entry tickets in the itinerary</li><li>Tour manager and licensed local guides</li></ul>
+<h3>Not included</h3><ul><li>International flights (booked on request at the actual fare on the booking day; about ₹80,000 return, changes daily)</li><li>GST 5% and TCS 2%</li><li>Personal expenses and shopping</li></ul></div></div>
 <h3>Visa documents (start collecting now)</h3>
 <div class="two"><div class="box"><ul>
 <li><b>Passport</b> valid 3+ months after 3 May 2027 with 2 blank pages, plus old passports</li>

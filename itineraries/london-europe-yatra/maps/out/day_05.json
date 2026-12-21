@@ -4,7 +4,7 @@
   {
    "n": 1,
    "key": "H_PAR",
-   "name": "Hotel, Gare du Nord / La Chapelle area"
+   "name": "Millennium Hotel Paris CDG / Holiday Inn Express Paris CDG Airport"
   },
   {
    "n": 2,
@@ -25,16 +25,6 @@
    "n": 5,
    "key": "TROCADERO",
    "name": "Trocadéro"
-  },
-  {
-   "n": 6,
-   "key": "SEINE",
-   "name": "Seine River Cruise"
-  },
-  {
-   "n": 7,
-   "key": "ISKCON_PAR",
-   "name": "ISKCON Paris temple"
   }
  ],
  "legs": [
@@ -42,13 +32,13 @@
    "n": 1,
    "frm": 1,
    "to": 2,
-   "from_name": "Hotel, Gare du Nord / La Chapelle area",
+   "from_name": "Millennium Hotel Paris CDG / Holiday Inn Express Paris CDG Airport",
    "to_name": "Louvre Museum",
    "mode": "Coach",
-   "km": 4,
-   "minutes": 20,
-   "duration": "20 min",
-   "time": "09:00–09:20",
+   "km": 30,
+   "minutes": 45,
+   "duration": "45 min",
+   "time": "08:45–09:30",
    "estimate": false
   },
   {
@@ -87,49 +77,23 @@
    "km": 0.8,
    "minutes": 15,
    "duration": "15 min",
-   "time": "16:45–17:00",
+   "time": "17:00–17:15",
    "estimate": false
   },
   {
    "n": 5,
    "frm": 5,
-   "to": 6,
+   "to": 1,
    "from_name": "Trocadéro",
-   "to_name": "Seine River Cruise",
-   "mode": "Walk",
-   "km": 1.0,
-   "minutes": 15,
-   "duration": "15 min",
-   "time": "17:30–17:45",
-   "estimate": false
-  },
-  {
-   "n": 6,
-   "frm": 6,
-   "to": 7,
-   "from_name": "Seine River Cruise",
-   "to_name": "ISKCON Paris temple",
+   "to_name": "Millennium Hotel Paris CDG / Holiday Inn Express Paris CDG Airport",
    "mode": "Coach",
-   "km": 25,
+   "km": 32,
    "minutes": 60,
    "duration": "1 h 00 min",
-   "time": "18:45–19:45",
-   "estimate": false
-  },
-  {
-   "n": 7,
-   "frm": 7,
-   "to": 1,
-   "from_name": "ISKCON Paris temple",
-   "to_name": "Hotel, Gare du Nord / La Chapelle area",
-   "mode": "Coach",
-   "km": 20,
-   "minutes": 35,
-   "duration": "35 min",
-   "time": "21:00–21:35",
+   "time": "17:45–18:45",
    "estimate": false
   }
  ],
- "coach_km": 61,
- "walk_km": 1.8
+ "coach_km": 74,
+ "walk_km": 0.8
 }

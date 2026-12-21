@@ -24,7 +24,7 @@
   {
    "n": 5,
    "key": "H_MIL",
-   "name": "Hotel, Milan"
+   "name": "AS Hotel Limbiate Fiera"
   }
  ],
  "legs": [
@@ -72,15 +72,15 @@
    "frm": 4,
    "to": 5,
    "from_name": "Indian restaurant, Milan",
-   "to_name": "Hotel, Milan",
+   "to_name": "AS Hotel Limbiate Fiera",
    "mode": "Coach",
-   "km": 4,
-   "minutes": 20,
-   "duration": "20 min",
-   "time": "19:30–19:50",
+   "km": 20,
+   "minutes": 30,
+   "duration": "30 min",
+   "time": "19:30–20:00",
    "estimate": false
   }
  ],
- "coach_km": 319,
+ "coach_km": 335,
  "walk_km": 1.1
 }

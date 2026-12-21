@@ -210,7 +210,7 @@ def mapposter():
     body = (f'{logos(False)}<div class="hd"><div class="a">One smooth journey</div><div class="b">London to Italy</div>'
             f'<div class="c">8 COUNTRIES · 16 DAYS · 17 APR – 2 MAY 2027</div></div>{m}'
             f'<div class="pc"><small>ALL-INCLUSIVE</small><b>{PRICE}</b><span>per person + 5% GST + 2% TCS<br>flights &amp; visas included</span></div>{leg}{HL}'
-            f'<div class="nt">About 3,500 km by private coach · Eurostar · Swiss &amp; Italian trains · {TOTAL} attractions</div>'
+            f'<div class="nt">About 3,500 km by private coach · Eurostar · Swiss train · {TOTAL} attractions</div>'
             + '<div class="inr">' + ''.join(f'<div>{ic(I[k], "#E8445A")}{t}</div>' for k, t in [("plane","Flights"),("passport","Visas"),("bed","Hotels"),("food","Indian meals"),("bus","Coach & trains"),("ticket","Entry tickets")]) + '</div>'
             + brush())
     doc(css, body, 1350, "p2_map.html")

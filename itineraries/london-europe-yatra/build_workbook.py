@@ -95,10 +95,10 @@ def readme(wb):
         ("Organised by", D.YATRA["organiser"]),
         ("Contact", D.YATRA["contact"]),
         ("Package price", D.YATRA["price"]),
-        ("Mode of transport", "Private coach for every road movement. Exceptions are marked in the Mode column: Flight, Ferry (Dover–Calais), Boat, Cable car (Titlis), Train (Lucerne–Interlaken)."),
+        ("Mode of transport", "Private coach for every road movement. Exceptions are marked in the Mode column: Flight, Train (Eurostar London–Paris; Luzern–Interlaken Express), Boat, Cable car (Titlis)."),
         ("Meals", "Breakfast: hotel (complimentary). Lunch: Indian restaurant or ISKCON temple prasadam near the sightseeing. Dinner: at the hotel (Satvik menu pre-agreed or an Indian caterer delivering). The 'Provided by' column names the provider for every meal."),
         ("Distances & times", "Coach estimates from route knowledge, NOT live Google Maps results. Click the 'Route' link on each movement to verify km and time, then overwrite the numbers. Coaches are slower than cars."),
-        ("Time zones", "Times are local. UK = BST (IST − 4:30). Continent = CEST (IST − 3:30). Abu Dhabi = GST (IST − 1:30). Flight and ferry rows show local clock times; their Duration is the real elapsed time."),
+        ("Time zones", "Times are local. UK = BST (IST − 4:30). Continent = CEST (IST − 3:30). Abu Dhabi = GST (IST − 1:30). Flight and Eurostar rows show local clock times; their Duration is the real elapsed time."),
         ("Ekadasi", "Kamada Ekadasi 17 Apr (travel day; break fast London 18 Apr 05:59–10:40). Varuthini Ekadasi 2 May (flight home; break fast in India 3 May before ~10:00)."),
         ("Status column", "Use the dropdown: Draft → To verify → Booked → Confirmed. Filter on it to see what is still open."),
         ("Sheets", "Budget · Day summary · Minute-by-minute · Meal plan · Places & maps · Entry tickets · Pros & cons · Challenges · Do's & don'ts · Visa documents · Inclusions · Practical info"),
@@ -198,7 +198,7 @@ def day_summary(wb, first, last):
     for c in range(1, len(cols) + 1):
         ws.cell(row=r, column=c).font = Font(name=FONT, bold=True, size=10)
     ws.append([])
-    ws.append(["", "", "Day 1 and Day 16 flights, the ferry, boats, cable cars and the train are excluded from coach km and hours. 'Planned walks' counts only the walking legs between points; add ~1–1.5 km for walking inside each attraction."])
+    ws.append(["", "", "Day 1 and Day 16 flights, trains, boats and cable cars are excluded from coach km and hours. 'Planned walks' counts only the walking legs between points; add ~1–1.5 km for walking inside each attraction."])
     ws.cell(row=ws.max_row, column=3).font = Font(name=FONT, italic=True, size=9)
 
 
@@ -276,7 +276,7 @@ def tickets_sheet(wb):
             ws.cell(row=r, column=c).font = Font(name=FONT, bold=True, size=10)
     planned_total_row = ws.max_row - 1
     ws.append([])
-    ws.append(["", "Group costs (not per person): Zaanse Schans coach parking €35–55/day; Volendam coach parking €15–25; Louvre group fee €90 per 7–20; Dover–Calais ferry by quote; Venice access fee – overnight guests in Mestre exempt but must register."])
+    ws.append(["", "Group costs (not per person): Zaanse Schans coach parking €35–55/day; Volendam coach parking €15–25; Louvre group fee €90 per 7–20; Venice access fee – overnight guests in Mestre exempt but must register."])
     ws.cell(row=ws.max_row, column=2).font = Font(name=FONT, italic=True, size=9)
     return fx_row, planned_total_row
 

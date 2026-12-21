@@ -34,7 +34,7 @@
   {
    "n": 7,
    "key": "H_ZRH",
-   "name": "Hotel, Zurich"
+   "name": "Thessoni Classic Zurich / Holiday Inn Express Luzern-Neuenkirch"
   }
  ],
  "legs": [
@@ -108,15 +108,15 @@
    "frm": 6,
    "to": 7,
    "from_name": "ISKCON Zurich",
-   "to_name": "Hotel, Zurich",
+   "to_name": "Thessoni Classic Zurich / Holiday Inn Express Luzern-Neuenkirch",
    "mode": "Coach",
-   "km": 4,
-   "minutes": 15,
-   "duration": "15 min",
-   "time": "19:00–19:15",
+   "km": 12,
+   "minutes": 25,
+   "duration": "25 min",
+   "time": "19:00–19:25",
    "estimate": false
   }
  ],
- "coach_km": 133,
+ "coach_km": 141,
  "walk_km": 0
 }

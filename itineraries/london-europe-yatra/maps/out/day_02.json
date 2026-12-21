@@ -4,7 +4,7 @@
   {
    "n": 1,
    "key": "H_LON",
-   "name": "Hotel, Wembley area"
+   "name": "Atrium / Park Grand London Heathrow"
   },
   {
    "n": 2,
@@ -23,21 +23,11 @@
   },
   {
    "n": 5,
-   "key": "BRITISH_MUSEUM",
-   "name": "British Museum"
-  },
-  {
-   "n": 6,
-   "key": "BM_COACH",
-   "name": "Coach pick-up, Russell Square"
-  },
-  {
-   "n": 7,
    "key": "AKSHAYA",
    "name": "Akshaya Patra UK central kitchen, Watford"
   },
   {
-   "n": 8,
+   "n": 6,
    "key": "MANOR",
    "name": "Bhaktivedanta Manor"
   }
@@ -47,13 +37,13 @@
    "n": 1,
    "frm": 1,
    "to": 2,
-   "from_name": "Hotel, Wembley area",
+   "from_name": "Atrium / Park Grand London Heathrow",
    "to_name": "Madame Tussauds London",
    "mode": "Coach",
-   "km": 12,
-   "minutes": 40,
-   "duration": "40 min",
-   "time": "09:00–09:40",
+   "km": 26,
+   "minutes": 60,
+   "duration": "1 h 00 min",
+   "time": "09:00–10:00",
    "estimate": false
   },
   {
@@ -85,69 +75,56 @@
   {
    "n": 4,
    "frm": 4,
-   "to": 5,
+   "to": 3,
    "from_name": "Radha-Krishna Temple",
-   "to_name": "British Museum",
+   "to_name": "Coach set-down, Soho Square / Charing Cross Road",
    "mode": "Walk",
-   "km": 0.8,
-   "minutes": 15,
-   "duration": "15 min",
-   "time": "14:15–14:30",
+   "km": 0.2,
+   "minutes": 5,
+   "duration": "5 min",
+   "time": "14:15–14:20",
    "estimate": false
   },
   {
    "n": 5,
-   "frm": 5,
-   "to": 6,
-   "from_name": "British Museum",
-   "to_name": "Coach pick-up, Russell Square",
-   "mode": "Walk",
-   "km": 0.4,
-   "minutes": 10,
-   "duration": "10 min",
-   "time": "16:30–16:40",
+   "frm": 3,
+   "to": 5,
+   "from_name": "Coach set-down, Soho Square / Charing Cross Road",
+   "to_name": "Akshaya Patra UK central kitchen, Watford",
+   "mode": "Coach",
+   "km": 30,
+   "minutes": 60,
+   "duration": "1 h 00 min",
+   "time": "14:20–15:20",
    "estimate": false
   },
   {
    "n": 6,
-   "frm": 6,
-   "to": 7,
-   "from_name": "Coach pick-up, Russell Square",
-   "to_name": "Akshaya Patra UK central kitchen, Watford",
-   "mode": "Coach",
-   "km": 30,
-   "minutes": 50,
-   "duration": "50 min",
-   "time": "16:40–17:30",
-   "estimate": false
-  },
-  {
-   "n": 7,
-   "frm": 7,
-   "to": 8,
+   "frm": 5,
+   "to": 6,
    "from_name": "Akshaya Patra UK central kitchen, Watford",
    "to_name": "Bhaktivedanta Manor",
    "mode": "Coach",
    "km": 7,
    "minutes": 15,
    "duration": "15 min",
-   "time": "17:50–18:05",
+   "time": "15:45–16:00",
    "estimate": false
   },
   {
-   "n": 8,
-   "frm": 8,
+   "n": 7,
+   "frm": 6,
    "to": 1,
    "from_name": "Bhaktivedanta Manor",
-   "to_name": "Hotel, Wembley area",
+   "to_name": "Atrium / Park Grand London Heathrow",
    "mode": "Coach",
-   "km": 20,
-   "minutes": 30,
-   "duration": "30 min",
-   "time": "20:15–20:45",
+   "km": 32,
+   "minutes": 45,
+   "duration": "45 min",
+   "time": "19:15–20:00",
    "estimate": false
   }
  ],
- "coach_km": 72,
- "walk_km": 1.4
+ "coach_km": 98,
+ "walk_km": 0.4
 }

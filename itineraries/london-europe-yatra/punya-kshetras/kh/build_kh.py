@@ -242,7 +242,7 @@ CAPS = json.load(open(os.path.join(WD, "imgmap.json")))
 def cap(k): return CAPS.get(k, {}).get("cap", k.title())
 
 # ---------- stays ----------
-STAYIMG = [("London", "Wembley", "3 Nights", "towerbridge"), ("Paris", "", "2 Nights", "eiffelnight"), ("Brussels", "", "1 Night", "atomium"),
+STAYIMG = [("London", "Heathrow", "3 Nights", "towerbridge"), ("Paris", "", "2 Nights", "eiffelnight"), ("Brussels", "", "1 Night", "atomium"),
            ("Amsterdam", "", "1 Night", "amsterdam"), ("Cologne", "", "1 Night", "cologne2"), ("Black Forest", "Titisee", "1 Night", "rhinefalls2"),
            ("Zurich", "", "1 Night", "zurich"), ("Interlaken", "", "1 Night", "interlaken"), ("Milan", "", "1 Night", "milan2"),
            ("Venice", "Mestre", "1 Night", "venice2"), ("Rome", "", "1 Night", "colosseumair"), ("Pisa", "", "1 Night", "pisa2")]

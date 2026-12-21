@@ -46,6 +46,8 @@ for day in D.DAYS:
             act = {"Coach": "By private coach · tour manager's commentary on the way",
                    "Train": "High-speed train", "Boat": "Boat ride", "Ferry": "Ferry across the English Channel"}.get(mode, short(det))
             if mode == "Flight": act = short(det, 120)
+            if mode == "Train": act = ("Eurostar through the Channel Tunnel" if "Eurostar" in det
+                                       else "Luzern–Interlaken Express, scenic train over the Brünig Pass" if "Interlaken" in det else "Train")
             row = [day["day"], r["start"], r["end"], mode, frm, to, int(r["km"] or 0), act]
         else:
             mode = MODE.get(k, "Sightseeing" if k in ("Sightseeing", "Photo stop", "Viewpoint", "Evening walk", "Descent") else k)

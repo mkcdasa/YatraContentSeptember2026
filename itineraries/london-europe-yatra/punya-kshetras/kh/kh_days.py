@@ -1,19 +1,18 @@
 # Day-by-day bullets for the travel-catalogue style brochure (build_kh.py).
-# Places follow the team's revised "16 Days Europe Spiritual & Cultural Tour" plan of 19 Nov 2026.
+# Places follow Vina World's proposal of 14 Dec 2026 (London & Europe 15 Nights / 16 Days).
 # (title, photo key, bullets). Meals and the overnight stop come from rows.json / package.py.
 DAYS = [
  ("Hyderabad / Bangalore – London", "bigben", [
   "Bangalore group: Etihad via Abu Dhabi, landing at London Heathrow at 12:45 pm",
   "Hyderabad group: Emirates via Dubai, landing at Heathrow at 6:40 pm",
-  "Immigration and baggage, then our tour manager meets you; private coach to Wembley",
+  "Immigration and baggage, then our tour manager meets you; private coach to the hotel near Heathrow",
   "Hotel check-in, dinner at an Indian restaurant",
   "Welcome kirtan and introduction to the tour programme"]),
- ("Madame Tussauds – Soho – British Museum – Watford", "manor", [
+ ("Madame Tussauds – Soho – Watford", "manor", [
   "Madame Tussauds: lifelike wax figures of Bollywood stars, royals and world leaders",
   "ISKCON Soho temple: darshan and prasadam lunch",
-  "British Museum: the Rosetta Stone, Egyptian mummies and the South Asia gallery",
   "Short stop at the Akshaya Patra UK kitchen in Watford",
-  "Bhaktivedanta Manor: darshan, evening arati, gardens and goshala; dinner"]),
+  "Bhaktivedanta Manor: darshan, Sunday programme and kirtan, gardens and goshala; dinner"]),
  ("Royal London – Tower – London Eye", "buckingham", [
   "Buckingham Palace and the Changing of the Guard (photo stop)",
   "Tower of London: the Crown Jewels and the Koh-i-Noor",
@@ -23,7 +22,7 @@ DAYS = [
  ("London – Eurostar – Paris", "arcchamps", [
   "Packed breakfast and the 8 am Eurostar under the English Channel",
   "Early Indian lunch in Paris",
-  "Paris orientation: Arc de Triomphe, Champs-Élysées and Place de la Concorde",
+  "Guided Paris orientation tour: Arc de Triomphe, Champs-Élysées and Place de la Concorde",
   "Notre-Dame Cathedral and the Île de la Cité",
   "Seine River cruise",
   "ISKCON Paris: evening arati, kirtan and dinner at the temple"]),
@@ -71,7 +70,7 @@ DAYS = [
   "Venice: St Mark's Square, St Mark's Basilica (exterior), Doge's Palace, Bridge of Sighs and Rialto Bridge",
   "Traditional gondola ride through the Venetian canals"]),
  ("Venice – Rome – Vatican", "stpeters", [
-  "Early Frecciarossa high-speed train to Rome",
+  "Early coach ride through Tuscany to Rome",
   "Vatican Museums and the Sistine Chapel with a guided tour",
   "St Peter's Basilica and St Peter's Square",
   "Evening and dinner in Rome"]),
