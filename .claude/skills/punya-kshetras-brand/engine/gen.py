@@ -46,11 +46,11 @@ def cover(pk):
 <div class="cv-top"><div class="logo"><img src="brand/hkgt_logo.png"></div>{center_logo(pk,'19mm' if pk.get('center_logo')=='iskcon_global' else '15mm','logo')}<div class="logo"><img src="brand/pk_logo.png"></div></div>
 <div class="cv-title"><div class="kick mont">{HELI if pk["show_heli_icon"] else ""}{E(pk["kicker"])}</div>
 <h1>{E(pk["title"])}</h1><div class="script t2">{E(pk["title2"])}</div>
-<div class="pill with">{E(WITH_LINE)}</div></div>
+<div class="pill with">{E(WITH_LINE)}</div><div class="prem mont"><span class="emo">✨</span> {E(PREMIUM)} <span class="emo">✨</span></div></div>
 {circles}
 <div class="cv-band"><div class="dates mont">{E(pk["dates"])}{f'<small>{E(pk["dates_off"])}</small>' if pk["dates_off"] else ""}</div><div class="dur mont">{E(pk["duration"])}</div><div class="route">{E(pk["tagline"])}</div>
 {f'<div class="regclose mont">{E(pk["cover_note"])}</div>' if pk["cover_note"] else ""}
-<div class="cv-feats">{"".join(f"<span>{E(x)}</span>" for x in pk["cover_feats"])}</div>{f'<div class="cv-early mont">★ {E(EARLY)}</div>' if pk["early"] else ""}</div>
+<div class="cv-feats">{"".join(f"<span>{E(x)}</span>" for x in pk["cover_feats"])}</div>{f'<div class="cv-early mont">★ {E(EARLY)}</div>' if pk["early"] else ""}<div class="cv-grp mont"><span class="emo">👥</span> {E(GROUP_BATCH)}</div></div>
 <div class="cv-foot"><span class="book mont" style="white-space:nowrap">{E(CTA)}</span><span class="ph mont" style="display:flex;align-items:center">{PHONE_SVG.format(w="18pt",c="#3A1452",s="vertical-align:-0.12em;margin-right:2mm")}{CONTACT["phone"]}</span><span class="web">{CONTACT["web1"]}<br>{CONTACT["web2"]}</span></div>
 </div>'''
 COVER_CSS="""
@@ -90,7 +90,7 @@ def welcome(pk,n,T):
 <div><h2 class="sec-title">Warm greetings<span class="script" style="display:block;margin:0">from Punya Kshetras</span></h2><div class="orn left"><span></span></div>
 <p class="lead">{E(pk["intro"])}</p>
 <p style="margin-top:3mm">{E(ORG_LINE)}</p></div>
-<div>{photo("prabhupada","62mm" if len(pk["highlights"])>9 else "70mm",None)}<div style="font-size:7.5pt;color:var(--muted);text-align:center;margin-top:1.5mm">His Divine Grace A.C. Bhaktivedanta Swami Srila Prabhupada,<br>Founder-Acharya of ISKCON</div></div></div>
+<div>{photo("prabhupada","62mm" if len(pk["highlights"])>9 else "70mm",None)}<div style="font-size:7.5pt;color:var(--muted);text-align:center;margin-top:1.5mm">His Divine Grace A.C. Bhaktivedanta Swami Srila Prabhupada,<br>Founder-Acharya of ISKCON<br>{E(ISKCON_FULL)}</div></div></div>
 <div class="qbox" style="margin-top:6mm"><p>{E(PRABHUPADA_QUOTE[0])}</p><div class="src">Srila Prabhupada · {E(PRABHUPADA_QUOTE[1])}</div></div>
 <div class="grid2" style="margin-top:6mm;grid-template-columns:1.2fr .8fr;gap:6mm">
 <div class="card"><h3 class="sub">Yatra highlights</h3><ul class="tick star" style="{"columns:2;column-gap:4mm;font-size:8pt" if len(pk["highlights"])>9 else ""}">{hl}</ul></div>
@@ -197,6 +197,7 @@ def extras(pk):
     if pk["early"]: x+=f'<div class="mont" style="margin-top:2mm;background:linear-gradient(90deg,#B9F6CA,#69F0AE);color:var(--plum3);border-radius:2mm;padding:1.2mm 2mm;font-weight:800;font-size:8pt">★ {E(EARLY)}</div>'
     if pk["orientation"]: x+=f'<div style="margin-top:1.5mm;font-size:7.8pt;color:var(--gold2)">{E(ORIENT)}</div>'
     x+=f'<div style="margin-top:1.2mm;font-size:7.8pt;color:#fff">{E(PAY_SHORT)}</div>'
+    x+=f'<div class="mont" style="margin-top:1.5mm;background:#fff;color:var(--plum3);border-radius:2mm;padding:1mm 2mm;font-weight:700;font-size:7.6pt"><span class="emo">👥</span> {E(GROUP_BATCH)}</div>'
     return x
 def pricecard(pk):
     if NOPRICE:
@@ -209,7 +210,7 @@ def pricecard(pk):
 def incl(pk,rows,n,T):
     meals=[r for r in rows if r[3] in ("Breakfast","Lunch","Dinner")]
     rowsh=[f'<tr><td class="t">Day {r[0]}</td><td><span class="tag {r[3]}">{r[3]}</span></td><td style="white-space:nowrap">{r[1]}–{r[2]}</td><td>{E(r[4])}</td></tr>' for r in meals]
-    if len(rowsh)>12:
+    if len(rowsh)>6:
         h=(len(rowsh)+1)//2
         mt=f'</table><div class="grid2" style="gap:4mm"><table class="tl ml" style="font-size:6.9pt">{"".join(rowsh[:h])}</table><table class="tl ml" style="font-size:6.9pt">{"".join(rowsh[h:])}</table></div><table>'
     else: mt="".join(rowsh)
@@ -248,7 +249,8 @@ def promise(pk,n,T):
 <div class="ptrust"><div><b>{E(YATRIS)}</b><span>{E(LEGACY_SHORT)}</span></div></div>
 <p class="pby">{E(TRUSTED)}</p>
 <div class="pgrid">{g}</div>
-<div style="margin-top:6mm" class="grid2">{photo("moments2","74mm","Devotees on yatra with Punya Kshetras")}{photo("moments1","74mm","Moments from our past yatras")}</div>
+<div class="psat"><b><span class="emo">🎶</span> {E("Every day on the yatra")}</b><span>{E(SATSANG)}</span></div>
+<div style="margin-top:4mm" class="grid2">{photo("moments2","50mm","Devotees on yatra with Punya Kshetras")}{photo("moments1","50mm","Moments from our past yatras")}</div>
 </div></div>'''
 PCSS=""".ptrust{background:linear-gradient(90deg,var(--plum3),var(--plum2));color:#fff;border-radius:4mm;padding:5mm 6mm;text-align:center}
 .ptrust b{display:block;font-family:'Playfair Display';font-size:20pt;color:var(--gold2);line-height:1.15}.ptrust span{font-family:Montserrat;font-size:9pt;font-weight:600}
@@ -256,7 +258,9 @@ PCSS=""".ptrust{background:linear-gradient(90deg,var(--plum3),var(--plum2));colo
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
 .pcard{background:#fff;border-radius:3mm;border-top:1.5mm solid;padding:3.5mm 4.5mm;box-shadow:0 1mm 3mm rgba(58,20,82,.1)}
 .pcard h4{font-family:Montserrat;font-size:10pt;text-transform:uppercase;letter-spacing:.4mm;margin-bottom:1.5mm}
-.pcard ul.tick{font-size:8.8pt}
+.pcard ul.tick{font-size:8.6pt}
+.psat{margin-top:4mm;background:linear-gradient(90deg,#AD1457,#E65100);color:#fff;border-radius:3mm;padding:3mm 5mm;text-align:center}
+.psat b{display:block;font-family:Montserrat;font-size:10pt;color:#FFE082;text-transform:uppercase;letter-spacing:.4mm}.psat span{font-size:8.8pt;line-height:1.45}
 """
 WCSS="""
 table.ml td.t{width:10mm}table.ml td:nth-child(2){width:17mm}table.ml td:nth-child(3){width:19mm}
@@ -299,6 +303,8 @@ def back(pk,n,T,credits):
 <div style="display:inline-flex;gap:6mm;align-items:center"><div class="cvlogo"><img src="brand/hkgt_logo.png"></div>{center_logo(pk,'20mm','cvlogo') if pk.get('center_logo')!='seal' else ''}<div class="cvlogo"><img src="brand/pk_logo.png"></div></div>
 <div class="mont" style="font-size:10pt;font-weight:600;margin:6mm auto 0;width:160mm;line-height:1.5;color:#fff">{E(LEGACY_LINE)}</div>
 <div class="mont" style="font-size:11pt;font-weight:800;margin-top:2mm;color:var(--gold2)">{E(YATRIS)}</div>
+<div class="prem mont" style="margin-top:4mm"><span class="emo">✨</span> {E(PREMIUM)} <span class="emo">✨</span></div>
+<div class="mont" style="font-size:10pt;font-weight:700;margin-top:3mm;color:#fff"><span class="emo">👥</span> {E(GROUP_BATCH)}</div>
 <div class="script" style="font-size:34pt;color:var(--gold2);margin-top:9mm">{E(BACK_TAGLINE)}</div>
 <div class="orn" style="width:120mm;margin:3mm auto"><span></span></div>
 <div class="mont" style="font-size:13pt;font-weight:700;margin-top:4mm">For details &amp; registration</div>

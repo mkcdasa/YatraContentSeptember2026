@@ -5,6 +5,7 @@ from urllib.parse import quote_plus
 from common import *
 PK=load_pkg(sys.argv[1] if len(sys.argv)>1 else None)
 IMG=load_img(PK)
+WMCSS=''.join(l for l in open('style.css') if l.startswith(('.wm-fixed','.emo')))
 def m(q): return q if q.startswith("http") else "https://www.google.com/maps/search/?api=1&query="+quote_plus(q)
 
 def meals_table(pk):
@@ -88,7 +89,7 @@ def build(pk):
 <ul class="pl">{"".join(f'<li><a href="{m(q)}">{PIN}<span>{E(p)}<u>Map ↗</u></span></a><span>{E(w)}</span></li>' for p,q,w in d["places"])}</ul>
 <div class="acts">{"".join(f"<span>{E(a)}</span>" for a in d["acts"])}</div></div>''' for i,d in enumerate(it["days"]))
     spec="".join(f"<div><b>{E(a)}</b><span>{E(b)}</span></div>" for a,b in it["special"]+SPECIAL)
-    return f'''<!doctype html><html><head><meta charset="utf-8"><title>{E(pk["title"])} {E(pk["title2"])} – Yatri Itinerary</title><style>{CSS}</style></head><body>
+    return f'''<!doctype html><html><head><meta charset="utf-8"><title>{E(pk["title"])} {E(pk["title2"])} – Yatri Itinerary</title><style>{CSS}{WMCSS}</style></head><body class="wm-fixed">
 <div class="top"><div class="bg"><img src="{IMG[hero]["src"]}"></div>
 <div class="logos"><div><img src="brand/hkgt_logo.png"></div>{center_logo(pk,'15mm' if pk.get('center_logo')=='iskcon_global' else '13mm','') if pk.get('center_logo')!='seal' else ''}<div><img src="brand/pk_logo.png"></div></div>
 <div class="kick">{HELI if pk["show_heli_icon"] else ""}{E(it["kicker"])}</div>

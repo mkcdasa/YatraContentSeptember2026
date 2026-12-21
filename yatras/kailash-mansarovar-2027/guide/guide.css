@@ -294,3 +294,11 @@ ol.vlist{columns:4;column-gap:5mm;margin:0;padding:3mm 4mm 3mm 9mm;background:#f
 .tcard small{display:block;font-size:7.8pt;line-height:1.35;color:#4a3f50;margin-top:.5mm}
 .tch{display:flex;flex-wrap:wrap;gap:1mm;margin-top:1mm}.tch i{font-style:normal;font-family:Montserrat;font-weight:700;font-size:6.9pt;color:#5D2E00;background:linear-gradient(90deg,#FFE082,#FFB300);border-radius:3mm;padding:.5mm 2mm}
 .tphs{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:5mm}.tphs div{height:44mm;border-radius:3mm;overflow:hidden}.tphs img{width:100%;height:100%;object-fit:cover}
+.keyhl{margin:3mm 0;background:linear-gradient(90deg,#B71C1C,#E65100 60%,#FF8F00);color:#fff;border-radius:3mm;padding:3mm 5mm;box-shadow:0 1mm 3mm rgba(0,0,0,.2)}
+.keyhl b{display:block;font-family:Montserrat;font-size:11pt;color:#FFF3B0}.keyhl span{font-size:8.6pt;line-height:1.4}
+.back .prem{font-size:12pt;margin:3mm 0}
+.cover .prem{font-size:10pt}
+.tgrid.dense{gap:1.6mm 3mm}.tgrid.dense .tcard{min-height:12mm;padding:1.3mm 2mm}.tgrid.dense .tth{width:12mm;height:12mm}
+.tgrid.dense .tth span{width:5mm;height:5mm;font-size:6.5pt}.tgrid.dense .tcard b{font-size:8.7pt}.tgrid.dense .tcard small{font-size:7.4pt;line-height:1.3}
+.tgrid.dense .treg{margin-top:.5mm}
+.ie ul.tick li{font-size:8.2pt;line-height:1.32;margin-bottom:1mm}

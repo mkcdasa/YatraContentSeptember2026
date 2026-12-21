@@ -7,7 +7,7 @@ import json, re, sys, os
 from bs4 import BeautifulSoup, NavigableString, Comment, Doctype
 FILES=["brochure","poster","itinerary"]
 I18N="../i18n"
-KEEP=re.compile(r"^[\s\d:–\-—·/.,+%₹()|→⇄↗&×\"'’]*$")
+KEEP=re.compile(r"^[\s\d:–\-—·/.,+%₹()|→⇄↗&×\"'’\u2600-\u27BF\uFE0F\u200D\U0001F300-\U0001FAFF★✨]*$")
 NOTR=re.compile(r"(www\.|@|https?:|\.com|\.org|^\s*[\d\s]+\s*$|^\s*\d{2}:\d{2})")
 def nodes(soup):
     for t in soup.find_all(string=True):
@@ -49,7 +49,7 @@ POSTERFIT="""window.__fit=document.fonts.ready.then(()=>{
  const ex0=q('.po .ex'),eb=q('.po .ex .eb'),tr=q('.po .ex .trust'); if(eb&&tr){eb.style.whiteSpace='nowrap'; shrink(eb,()=>r(eb).width>1008,12);}
  const hl=q('.po .hl'),ex=q('.po .ex'); let f=19;
  while(r(hl).bottom>r(ex).top-6&&f>15){f-=0.5;hl.querySelectorAll('div').forEach(d=>d.style.fontSize=f+'px');}
- const cr=q('.po .ex .care'); let j=0; while(r(hl).bottom>r(ex).top-6&&j++<24){[tr,eb,cr].forEach(e=>{if(e)e.style.fontSize=(fs(e)-0.5)+'px';});}
+ const cr=q('.po .ex .care'),gp=q('.po .ex .grp'); let j=0; while(r(hl).bottom>r(ex).top-6&&j++<24){[tr,eb,cr,gp].forEach(e=>{if(e)e.style.fontSize=(fs(e)-0.5)+'px';});}
  while(r(hl).bottom>r(ex).top-6&&f>12){f-=0.5;hl.querySelectorAll('div').forEach(d=>d.style.fontSize=f+'px');}
 });"""
 BRAND_I18N=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","assets","i18n")

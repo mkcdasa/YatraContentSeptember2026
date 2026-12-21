@@ -20,7 +20,7 @@ BACK_TAGLINE="Pilgrimage is reconnection with God"
 PRABHUPADA_QUOTE=("The holy places all over the earth are meant for purifying the polluted consciousness of the human being by an atmosphere surcharged with the presence of the Lord's unalloyed devotees. If anyone visits a holy place, he must search out the pure devotees residing in such holy places, take lessons from them, try to apply such instructions in practical life and thus gradually prepare oneself for moksha.","Srimad Bhagavatam 1.13.10, Purport")
 
 # ---- Marketing highlights shown on every yatra (cover, poster, price card, Why page, back page) ----
-LEGACY_LINE="Srila Prabhupada's ISKCON Global – many decades of legacy in serving pilgrims. Every yatra is led by ISKCON devotees."
+LEGACY_LINE="Srila Prabhupada's ISKCON Global (International Society for Krishna Consciousness) – many decades of legacy in serving pilgrims. Every yatra is led by ISKCON devotees."
 LEGACY_SHORT="Srila Prabhupada's ISKCON Global · many decades of legacy · led by ISKCON devotees"
 EARLY="Early bird offer for the first 20 registrations – call 95053 88886 for details"
 ORIENT="Free orientation before you decide – on Zoom, Google Meet or in person, with the complete yatra details"
@@ -28,11 +28,16 @@ ORIENT_SHORT="Free orientation · Zoom, Google Meet or in person"
 # Standard promise points (master template points 3-4, 13-14, 19-21, 25-28, 34-36). Shown on the brochure promise page.
 YATRIS="10,000+ yatris served over more than a decade"
 TRUSTED="Trusted by business leaders, doctors, lawyers, IAS officers, government officials, school founders, software engineers and senior citizens"
-PROMISE=[("Safety & support",["Doctor with the group – first-aid kit and oxygen cylinders","Travel insurance included","24×7 helpline throughout the yatra","WhatsApp group for each batch"]),
+PROMISE=[("Safety & support",["24×7 medical support and medical aid; we try to arrange a doctor with the group","Travel insurance included","24×7 helpline throughout the yatra","WhatsApp group for each batch","Senior-citizen friendly – special care for senior citizens"]),
 ("Comfort & care",["Pony, palki and porter arranged well in advance – paid separately","Same-gender room sharing; single occupancy at extra cost","Escorted group flights from different cities","Welcome at the destination airport"]),
-("Easy booking",["Part payment and instalment plans","Special offers for families, groups and referrals","Early bird offer for the first 20 registrations","Free orientation before you decide"]),
+("Easy booking",["Part payment and instalment plans","Special offers for families, groups and referrals","Early bird offer for the first 20 registrations","Free orientation before you decide","Big groups: a special batch on any dates of your choice"]),
 ("Gifts & memories",["Welcome kit with lots of goodies","Take-home prasadam and goodies","Photo albums, videos, shorts and reels","Participation certificate"])]
-CARE_SHORT="Doctor & oxygen · Travel insurance · 24×7 helpline · Welcome kit & take-home prasadam"
+CARE_SHORT="24×7 medical support · Senior-citizen friendly · Travel insurance · 24×7 helpline · Welcome kit & take-home prasadam"
+PREMIUM="Premium Yatra"
+GROUP_BATCH="Big group? Request a special batch on any dates of your choice"
+SENIOR="Senior-citizen friendly – special care for senior citizens"
+SATSANG="Lively satsang and katha · stories from the Puranas and Vedas · Q&A sessions · melodious bhajans · divine dance · Vedic games and prizes · sthala purana in multiple languages"
+ISKCON_FULL="ISKCON – International Society for Krishna Consciousness"
 PAY_SHORT="Part payment & instalments · Family, group & referral offers · Travel insurance included"
 
 # Central Government gazetted holidays (DoPT O.M. 16 Jul 2026). Shown as a small line under batch dates.
@@ -58,7 +63,7 @@ WHY=[("ISKCON Global legacy","Srila Prabhupada's ISKCON Global – many decades 
 ("Sattvic food","Pure-vegetarian meals planned for every day; no onion-garlic on request"),
 ("Pre-approved stays","Hotels checked and approved by Punya Kshetras, not booked blind"),
 ("Comfortable transport","Clean, well-kept vehicles with experienced hill drivers"),
-("Care for seniors","Escorts throughout, unhurried pace, help at every step"),
+("Senior-citizen friendly","Special care for senior citizens – escorts, unhurried pace, help at every step"),
 ("Narration by devotees","Sthala purana and the glories of each holy place, in Telugu, Hindi and English"),
 ("Family-like yatra","Kirtan, japa and satsang every day with ISKCON Hare Krishna devotees"),
 ("No hidden charges","All-inclusive: stays, meals and transfers in one clear package price"),

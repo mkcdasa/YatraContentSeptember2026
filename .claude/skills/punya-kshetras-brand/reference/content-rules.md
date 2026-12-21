@@ -60,3 +60,12 @@ These rules come from the Hare Krishna Golden Temple yatra team. They apply to e
 
 - Every yatra lists **all** temples and holy places visited (package field `temples`), grouped by region and in route order, with the special pujas done at each (sankalpa, archana, Rudrabhishekam, homa, Pitru tarpanam, holy bath) shown as chips. Optional or add-on places say so (e.g. "optional add-on").
 - Porterage, pony and palki are **arranged in advance but paid separately** on every yatra – say so in exclusions.
+
+## Wording rules (Dec 2026)
+- Medical: "24×7 medical support and medical aid; we try to arrange a doctor with the group". Never say a doctor travels with the group.
+- Say "guest house", never "dormitory".
+- Say "packed lunch" – no list of contents.
+- Every yatra is a **Premium Yatra**, senior-citizen friendly, and big groups can ask for a special batch on any dates.
+- Write ISKCON's full form (International Society for Krishna Consciousness) wherever space allows.
+- Kailash: Rudrabhishekam and the holy bath at Manasarovar are the headline moments – highlight them on every Kailash poster and PDF. Age limit 10–70 applies to Indian passport holders only; foreign passport holders have no age restriction. Porter for the 3-day parikrama: approx. ₹20,000, paid separately (shown in priced and no-price versions).
+- Don't print "ambulances are limited" or "Tibetan guides can stop a yatri's parikrama".

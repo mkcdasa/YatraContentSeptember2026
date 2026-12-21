@@ -38,8 +38,8 @@ figure[style*="area:a"] figcaption{font-size:20px}
 .rt b{display:inline-flex;align-items:center;gap:6px;font-family:Montserrat;font-size:17px;letter-spacing:1px;text-transform:uppercase}
 .rt svg{width:28px;height:18px;fill:#fff}
 .h{background:linear-gradient(90deg,#00ACC1,#0277BD)}.o{background:linear-gradient(90deg,#43A047,#00897B)}
-.trust{position:absolute;top:1164px;left:22px;right:22px;text-align:center;font-family:Montserrat;font-weight:700;font-size:14.5px;line-height:1.3;color:#2A0D3D;background:linear-gradient(90deg,#FFE082,#FFD54F,#FFB300);border-radius:14px;padding:6px 14px}
-.eb{position:absolute;top:1218px;left:0;right:0;text-align:center}
+.trust{position:absolute;top:1150px;left:22px;right:22px;text-align:center;font-family:Montserrat;font-weight:700;font-size:14.5px;line-height:1.3;color:#2A0D3D;background:linear-gradient(90deg,#FFE082,#FFD54F,#FFB300);border-radius:14px;padding:6px 14px}
+.eb{position:absolute;top:1222px;left:0;right:0;text-align:center}
 .eb span{font-family:Montserrat;font-weight:800;font-size:15px;color:#2A0D3D;background:linear-gradient(90deg,#B9F6CA,#69F0AE);border-radius:30px;padding:4px 18px}
 .bar{position:absolute;left:0;right:0;bottom:0;height:84px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
 .book{background:linear-gradient(90deg,#E91E63,#FF6F00);color:#fff;border-radius:30px;padding:10px 20px;font-family:Montserrat;font-weight:800;font-size:20px;white-space:nowrap}
@@ -54,7 +54,7 @@ open("gallery.html", "w").write(f'''<!doctype html><html><head><meta charset="ut
 <div class="mo"><h3>Yatra batches in 2027</h3><div class="m">{months}</div></div>
 <div class="rt"><div class="h"><b>{HELI_SVG} By Helicopter</b><br>via Lucknow · Nepalgunj · Simikot<br>special puja at Bageshwari Shakti Peeth</div>
 <div class="o"><b>Overland by Road</b><br>via Kathmandu · 5-star hotel<br>Rudrabhishekam &amp; Rudra Homa at Pashupatinath</div></div>
-<div class="trust">Srila Prabhupada's ISKCON Global – many decades of legacy – 10,000+ yatris served over more than a decade. Free orientation on Zoom, Google Meet or in person.</div>
+<div class="trust">✨ PREMIUM YATRA ✨ ISKCON Global (International Society for Krishna Consciousness) · 10,000+ yatris served<br>🔱 Rudrabhishekam &amp; 🌊 holy bath at Manasarovar · 🧓 Senior-friendly · 👥 Group batches on any dates</div>
 <div class="eb"><span>★ {E(EARLY)}</span></div>
 <div class="bar"><span class="book">{E(brand.CTA)}</span><span class="ph">{PHONE_SVG.format(w="34",c="#3A1452",s="")}{CONTACT["phone"]}</span><span class="web"><b>✉&nbsp;{EMAIL}</b><br>{CONTACT["web1"]}<br>{CONTACT["social"]}</span></div>
 </div></body></html>''')

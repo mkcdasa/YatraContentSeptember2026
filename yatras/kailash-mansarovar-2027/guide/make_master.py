@@ -44,11 +44,11 @@ over_card = f'''<div class="card over"><div class="ch1"><span class="kick">Overl
 <div class="buf ov"><b>Overland highlights:</b> 5-star hotel in Kathmandu · 2 nights onward + 1 night on return · special Rudrabhishekam &amp; Rudra Homa at Pashupatinath · special puja, sankalpa &amp; archana at every temple · gradual acclimatisation via Nyalam and Saga.</div>
 <div class="eb">★ {E(EARLY)}</div></div>'''
 
-addt = "".join(f'<tr><td><b>{E(a)}</b>{"<br><small>complete 3 days · owner carries your luggage bag</small>" if a.startswith("Pony") else ""}</td><td>{c} Yuan</td><td>≈ ₹{x}</td></tr>' for a, b, c, x in ADDONS_TIBET)
+addt = "".join(f'<tr><td><b>{E(a)}</b>{"<br><small>complete 3 days · owner carries your luggage bag</small>" if a.startswith("Pony") else ""}</td><td>{c + " Yuan" if c != "—" else "—"}</td><td>≈ ₹{x}</td></tr>' for a, b, c, x in ADDONS_TIBET)
 addn = " · ".join(E(a) for a, b in ADDONS_NEPAL)
-USP = ["ISKCON Global · decades of legacy · led by ISKCON monks &amp; Swamijis", "Kirtan, satsang, katha &amp; sadhu sanga daily", "Special havan &amp; Rudrabhishekam at Kailash Manasarovar",
+USP = ["ISKCON Global · decades of legacy · led by ISKCON monks &amp; Swamijis", "🎶 Satsang, katha, bhajans, divine dance, Vedic games &amp; prizes", "🔱 Rudrabhishekam &amp; 🌊 holy bath at Kailash Manasarovar",
        "~20 goodies: ₹5,000 winter jacket, duffle bag, backpack, Kailash crystal, Rudraksha locket", "20+ sattvic snacks &amp; ready-to-eat food besides all meals",
-       "Online yoga prep for 2 months · doctor, first aid &amp; oxygen with the group", "Free orientation · Zoom, Google Meet or in person", "“I am Kailashi” certificate &amp; award ceremony"]
+       "Online yoga prep for 2 months · 24×7 medical support &amp; oxygen", "🧓 Senior-citizen friendly · 👥 special batch for big groups, any dates", "“I am Kailashi” certificate &amp; award ceremony"]
 UC = ["#E65100", "#C2185B", "#6A1B9A", "#0277BD", "#00838F", "#2E7D32", "#5D4037", "#AD1457"]
 usps = "".join(f'<div style="background:{c}">{t}</div>' for t, c in zip(USP, UC))
 
@@ -65,7 +65,7 @@ h1{font-size:86px;line-height:1;margin:6px 0 0;font-weight:800}.t2{font-family:'
 .with{display:inline-block;background:linear-gradient(90deg,#F6D58B,#FFB300);color:#2A0D3D;border-radius:30px;padding:5px 22px;font-family:Montserrat;font-weight:800;font-size:18px;text-shadow:none}
 .body{position:absolute;top:356px;left:28px;right:28px;bottom:110px;display:flex;flex-direction:column;justify-content:space-between}
 .care{text-align:center;font-family:Montserrat;font-weight:700;font-size:15px;line-height:1.3;color:#2A0D3D;background:#fff;border-radius:14px;padding:6px 14px;margin-top:8px}
-.trust{text-align:center;font-family:Montserrat;font-weight:700;font-size:15.5px;line-height:1.3;color:#2A0D3D;background:linear-gradient(90deg,#FFE082,#FFD54F,#FFB300);border-radius:16px;padding:6px 16px}
+.trust{text-align:center;font-family:Montserrat;font-weight:700;font-size:14.5px;line-height:1.3;color:#2A0D3D;background:linear-gradient(90deg,#FFE082,#FFD54F,#FFB300);border-radius:16px;padding:6px 16px}
 .trust .cs{display:block;font-size:13px;font-weight:600;color:#4A148C;margin-top:2px}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .card{background:rgba(255,255,255,.07);border:2px solid rgba(255,213,79,.45);border-radius:22px;padding:14px 14px 12px}
@@ -83,14 +83,15 @@ h1{font-size:86px;line-height:1;margin:6px 0 0;font-weight:800}.t2{font-family:'
 .pb p{margin:3px 0 0;font-size:11.5px;color:#FFE082;font-family:Montserrat;font-weight:600}
 .buf.ov{margin-top:14px;background:linear-gradient(90deg,#00897B,#43A047)}
 .buf{margin-top:8px;background:linear-gradient(90deg,#0E7C66,#12A37F);border-radius:12px;padding:7px 11px;font-size:12.5px;line-height:1.35}
-.card h3{margin:10px 0 8px;text-align:center;font-family:Montserrat;font-weight:800;font-size:16px;letter-spacing:1.5px;text-transform:uppercase;color:#FFD54F}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px 8px}
-.ch{position:relative;border-radius:11px;padding:6px 4px 5px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.card h3{margin:8px 0 6px;text-align:center;font-family:Montserrat;font-weight:800;font-size:16px;letter-spacing:1.5px;text-transform:uppercase;color:#FFD54F}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px 8px}
+.ch{position:relative;border-radius:11px;padding:4px 4px 3px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .ch.fm{background:linear-gradient(135deg,#FFF3B0,#FFD54F 55%,#FFB300);color:#1A0B3A;box-shadow:0 0 0 3px #fff,0 0 12px 2px rgba(255,213,79,.8)}
 .ch em{display:block;font-style:normal;font-family:Montserrat;font-weight:700;font-size:11px;line-height:1;opacity:.9}
 .ch small{display:block;font-size:10.5px;font-weight:600;color:#FFF3B0;line-height:1.2}.ch.fm small{color:#4A148C}
 .buf.orx{background:linear-gradient(90deg,#4527A0,#1565C0);text-align:center;font-size:13.5px}
 .buf.pj{background:linear-gradient(90deg,#AD1457,#E65100)}
+.prem{display:inline-block;margin-left:8px;background:linear-gradient(90deg,#FFF3B0,#FFD54F,#FFB300);color:#4A148C;border-radius:30px;padding:5px 18px;font-family:Montserrat;font-weight:800;font-size:17px;letter-spacing:2px;text-transform:uppercase;text-shadow:none;box-shadow:0 0 0 3px #fff}
 .lgd i.fmi{background:linear-gradient(135deg,#FFF3B0,#FFB300);box-shadow:0 0 0 2px #fff}
 .hol{text-align:center;font-size:12.5px;color:#E1BEE7;margin-top:-4px}
 .eb{margin-top:12px;text-align:center;line-height:1.3;font-family:Montserrat;font-weight:800;font-size:16px;color:#2A0D3D;background:linear-gradient(90deg,#B9F6CA,#69F0AE);border-radius:30px;padding:6px 20px}
@@ -111,7 +112,7 @@ svg.mn{fill:#FFF3B0;filter:drop-shadow(0 0 4px #FFD54F)}
 .adt{width:100%;border-collapse:collapse;font-size:13px}.adt td{padding:2px 4px;border-bottom:1px solid rgba(255,255,255,.12)}.adt td:nth-child(n+2){text-align:right;white-space:nowrap}
 .adn{font-size:12.5px;margin-top:5px;line-height:1.35}
 .usp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.usp div{border-radius:12px;padding:8px 8px;text-align:center;font-family:Montserrat;font-weight:700;font-size:13px;line-height:1.25;display:flex;align-items:center;justify-content:center;min-height:46px}
+.usp div{border-radius:12px;padding:8px 8px;text-align:center;font-family:Montserrat;font-weight:700;font-size:13px;line-height:1.25;display:flex;align-items:center;justify-content:center;min-height:40px}
 .bar{position:absolute;left:0;right:0;bottom:0;height:92px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 32px}
 .book{background:linear-gradient(90deg,#E91E63,#FF6F00);color:#fff;border-radius:30px;padding:12px 24px;font-family:Montserrat;font-weight:800;font-size:22px;white-space:nowrap}
 .ph{font-family:Montserrat;font-weight:800;font-size:44px;color:#3A1452;display:flex;align-items:center;gap:12px}
@@ -122,9 +123,9 @@ fmline = " · ".join(f"{a:%a %d %b}" for a in of)
 open("master.html", "w").write(f'''<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body><div class="po">
 <div class="bg"><img src="img/{HELI['hero']}.jpg"></div><div class="sh"></div>
 <div class="top"><div class="lg"><img src="brand/hkgt_logo.png"></div><div class="lg ig"><img src="img/iskcon_global.png"></div><div class="lg"><img src="brand/pk_logo.png"></div></div>
-<div class="tt"><span class="y">ALL BATCHES · ALL PRICES · MAY – SEPT 2027</span><h1>Kailash</h1><div class="t2">Manasa Sarovar Yatra</div><div class="with">{E(brand.WITH_LINE)}</div></div>
+<div class="tt"><span class="y">ALL BATCHES · ALL PRICES · MAY – SEPT 2027</span><h1>Kailash</h1><div class="t2">Manasa Sarovar Yatra</div><div class="with">{E(brand.WITH_LINE)}</div> <span class="prem">✨ {E(brand.PREMIUM)} ✨</span></div>
 <div class="body">
-<div class="trust">One of the toughest yatras in the Himalayan terrain – you need a very trusted partner. Srila Prabhupada's ISKCON Global – with many decades of legacy – has served 10,000+ yatris over more than a decade.<span class="cs">{E(brand.CARE_SHORT)} · Part payment &amp; instalments · Family, group &amp; referral offers</span></div>
+<div class="trust">One of the toughest yatras in the Himalayan terrain – you need a very trusted partner. Srila Prabhupada's ISKCON Global (International Society for Krishna Consciousness) – with many decades of legacy – has served 10,000+ yatris over more than a decade.<span class="cs">🩺 {E(brand.CARE_SHORT)} · Part payment &amp; instalments · Family, group &amp; referral offers</span></div>
 <div class="cols">{heli_card}{over_card}</div>
 <div class="lgd">{"".join(f'<span><i style="background:{MON[m]}"></i>{D.date(2027, m, 1):%B}</span>' for m in range(5, 10))}<span><i class="fmi"></i>Full-moon batch +{FULL_MOON_EXTRA}</span><span><u>NRI</u>Also open to NRIs</span></div>
 <div class="hol">Central Govt holidays in the season: {" · ".join(f"{v} {k:%a %d %b}" for k, v in HOL.items() if k.month <= 9)}</div>
