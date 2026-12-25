@@ -54,7 +54,7 @@ HL = {"heli": ["🛕 Special puja &amp; archana at Bageshwari Shakti Peeth", "�
                    "🏨 5-star in Kathmandu · twin-sharing hotels in Tibet", "🎶 Satsang, katha, bhajans, Vedic games &amp; prizes"]}[P["key"]]
 HLC = ["#FF6F00", "#0277BD", "#6A1B9A", "#2E7D32"]
 hl = "".join(f'<div style="background:{c}">{t}</div>' for t, c in zip(HL, HLC))
-cols = 6 if len(B) > 20 else (5 if len(B) > 16 else 4)
+cols = 6 if len(B) > 20 else (5 if len(B) > 8 else 4)
 small = cols >= 5
 css = open("style.css").read() + f"""
 html,body{{background:#000;margin:0}}
@@ -101,6 +101,9 @@ svg.mn{{fill:#FFFDE7;stroke:#F57F17;stroke-width:.8;filter:drop-shadow(0 0 4px #
 .prem{{display:inline-block;margin-left:8px;background:linear-gradient(90deg,#FFF3B0,#FFD54F,#FFB300);color:#4A148C;border-radius:40px;padding:6px 20px;font-family:Montserrat;font-weight:800;font-size:18px;letter-spacing:2px;text-transform:uppercase;text-shadow:none;box-shadow:0 0 0 3px #fff}}
 .grp{{font-family:Montserrat;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(90deg,#AD1457,#E65100);border-radius:14px;padding:5px 14px;text-align:center}}
 .eb{{font-family:Montserrat;font-weight:800;font-size:17px;color:#2A0D3D;background:linear-gradient(90deg,#B9F6CA,#69F0AE);border-radius:30px;padding:5px 20px}}
+.comp{{width:100%;box-sizing:border-box;text-align:center;font-family:Montserrat;font-weight:600;font-size:17px;line-height:1.3;color:#fff;background:linear-gradient(90deg,#00897B,#2E7D32);border-radius:16px;padding:7px 14px;box-shadow:0 0 0 2px #B9F6CA}}
+.comp b{{color:#FFF59D}}
+.incl{{font-family:Montserrat;font-weight:600;font-size:19px;color:#1A0B3A;background:#fff;border-radius:30px;padding:6px 22px;box-shadow:0 0 0 3px #69F0AE}}.incl b{{color:#C2185B}}
 .bar{{position:absolute;left:0;right:0;bottom:0;height:112px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 30px}}
 .book{{background:linear-gradient(90deg,#E91E63,#FF6F00);color:#fff;border-radius:40px;padding:12px 22px;font-family:Montserrat;font-weight:800;font-size:23px;white-space:nowrap}}
 .ph{{font-family:Montserrat;font-weight:800;font-size:42px;color:#3A1452;display:flex;align-items:center;gap:12px}}
@@ -112,13 +115,16 @@ open(f"poster_{V}.html", "w").write(f'''<!doctype html><html><head><meta charset
 <div class="bg"><img src="img/{P['hero']}.jpg"></div><div class="sh"></div>
 <div class="top"><div class="lg"><img src="brand/hkgt_logo.png"></div><div class="lg ig"><img src="img/iskcon_global.png"></div><div class="lg"><img src="brand/pk_logo.png"></div></div>
 <div class="tt"><div><span class="kick">{HELI_SVG if P["key"]=="heli" else ""}{mode} · 2027</span>{'<span class="nri">NRI Batches</span>' if NRIV else ""}</div>
-<h1>Kailash</h1><div class="t2">Manasa Sarovar Yatra</div><div class="with">{E(brand.WITH_LINE)}</div> <span class="prem">✨ {E(brand.PREMIUM)} ✨</span></div>
+<h1>Kailash</h1><div class="t2">Manasa Sarovar Yatra</div><div class="with">{E(brand.WITH_LINE)}</div></div>
+{brand.stamp("Premium Package", "5-Star", "font-size:15px;right:34px;top:268px", "★★★★★")}
 <div class="main">
-<div class="dur"><b>{E(P["duration"])}</b><div>{E(P["route"])}</div><div class="bufl">{BUFL}</div></div>
+<div class="dur"><b>{E(P["duration"])}</b><div>{E(P["route"])}</div>{"" if HELIB else f'<div class="bufl">{BUFL}</div>'}</div>
+{f'<div class="comp">🎁 <b>1 extra day COMPLIMENTARY</b> – stay, food &amp; travel · 🛕 <b>Ayodhya temple darshan complimentary</b>{" (NRIs ex KTM: Kathmandu temples)" if NRIV else ""}</div>' if HELIB else ""}
 <div class="trust">{TRUSTL}</div>
 <div class="bt"><h2>{"All " + str(len(B)) + (" NRI" if NRIV else "") + " batches"} · May – Sept 2027</h2><div class="grid">{chips}</div><div class="lgd">{legend}</div>
 <div class="hol">Govt holidays: {holl}</div></div>
 <div class="hl">{hl}</div>
+<div class="incl">✅ Price includes <b>Chinese visa</b>, <b>Kailash permit charges</b> &amp; <b>travel insurance</b></div>
 {seat}
 <div class="care">🩺 {E(brand.CARE_SHORT)}</div>
 <div class="grp">👥 {E(brand.GROUP_BATCH)} · 🧓 Senior-citizen friendly</div>

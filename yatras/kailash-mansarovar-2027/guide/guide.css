@@ -67,7 +67,7 @@ td.no{font-family:'Montserrat';font-weight:800;color:var(--coral);font-size:11pt
 td.bd{width:52mm;line-height:1.4}td.bd b{color:var(--plum)}
 td.bd .to{color:var(--muted);font-size:7.5pt}td.bd .dur{font-family:'Montserrat';font-size:7pt;font-weight:700;color:var(--orange)}
 .sp{line-height:1.35;margin-bottom:.8mm}.sp .sd{font-family:'Montserrat';font-weight:700;color:var(--plum);font-size:7.8pt;display:inline-block;min-width:20mm}
-.sp b{font-weight:600}.sp .sl{color:var(--muted);font-size:7.4pt}
+.sp b{font-weight:600}.sp .spl{color:var(--muted);font-size:7.4pt}
 .nri{color:var(--orange);font-size:9pt;margin-left:.5mm}
 /* journey */
 .jg{display:grid;grid-template-columns:72mm 1fr;gap:5mm}
@@ -127,7 +127,7 @@ ul.sp2 li{font-size:8.6pt;margin-bottom:1mm}
 .mom{height:34mm}
 .whys .why{padding:2mm 3mm}.why span{font-size:7.9pt}
 .jg .stop .sn{font-size:10pt}.jg .stop .leg{font-size:7.8pt;margin-bottom:2.4mm}
-.sp{display:grid;grid-template-columns:21mm 1fr}.sp .sl{white-space:nowrap}
+.sp{display:grid;grid-template-columns:21mm 1fr}.sp .spl{white-space:nowrap}
 /* ===== multi-colour theme ===== */
 :root{--saf:#FF7A00;--tea:#00897B;--sky:#1E88E5;--eme:#2E9E4F;--mag:#D81B60;--ind:#5E35B1;--gold3:#F9A825}
 .page{background:radial-gradient(circle at 100% 0,#FFE3EC 0,transparent 38%),radial-gradient(circle at 0 100%,#E0F4FF 0,transparent 40%),linear-gradient(180deg,#FFF9EF,#FFF4E4)}
@@ -186,7 +186,7 @@ table.btbl td{border-bottom:.6mm solid #fff}
 @font-face{font-family:'Noto Serif Devanagari';font-weight:600;src:url(fonts/indic/noto-serif-devanagari-600.woff2) format('woff2')}
 .sls{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:3mm}
 .sl{position:relative;border-radius:4mm;padding:4mm 4.5mm 3.5mm;color:#fff;box-shadow:0 1.5mm 4mm rgba(40,10,60,.25);overflow:hidden}
-.sl::after{content:"ॐ";position:absolute;right:2mm;bottom:-6mm;font-family:'Noto Serif Devanagari';font-size:40pt;opacity:.12}
+.sls .sl::after{content:"ॐ";position:absolute;right:2mm;bottom:-6mm;font-family:'Noto Serif Devanagari';font-size:40pt;opacity:.12}
 .sl.s0{background:linear-gradient(135deg,#FF6F00,#E91E63)}
 .sl.s1{background:linear-gradient(135deg,#0277BD,#00ACC1)}
 .sl.s2{background:linear-gradient(135deg,#6A1B9A,#AB47BC)}
@@ -302,3 +302,8 @@ ol.vlist{columns:4;column-gap:5mm;margin:0;padding:3mm 4mm 3mm 9mm;background:#f
 .tgrid.dense .tth span{width:5mm;height:5mm;font-size:6.5pt}.tgrid.dense .tcard b{font-size:8.7pt}.tgrid.dense .tcard small{font-size:7.4pt;line-height:1.3}
 .tgrid.dense .treg{margin-top:.5mm}
 .ie ul.tick li{font-size:8.2pt;line-height:1.32;margin-bottom:1mm}
+.cv-incl{position:absolute;left:12mm;right:12mm;bottom:36.5mm;text-align:center;color:#fff;font-weight:800;font-size:9.5pt;background:linear-gradient(90deg,#00897B,#43A047);border-radius:6mm;padding:1.4mm 3mm;box-shadow:0 1mm 3mm rgba(0,0,0,.3)}
+table.stt td{padding:1.2mm 2.5mm}table.stt td:first-child{white-space:nowrap}table.stt td:last-child{white-space:nowrap;width:14mm}
+.addn span{display:block;line-height:1.3}.addn b{line-height:1.3}
+.ie ul.tick li{font-size:8.1pt;line-height:1.32;margin-bottom:.7mm}
+table.stt{font-size:8.4pt}table.stt td{padding:1mm 2.2mm}

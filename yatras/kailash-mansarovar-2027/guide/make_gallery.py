@@ -51,10 +51,11 @@ open("gallery.html", "w").write(f'''<!doctype html><html><head><meta charset="ut
 <div class="top"><div class="lg"><img src="brand/hkgt_logo.png"></div><div class="lg ig"><img src="img/iskcon_global.png"></div><div class="lg"><img src="brand/pk_logo.png"></div></div>
 <div class="tt"><h1>Kailash</h1><div class="t2">Manasa Sarovar Yatra 2027</div><div class="with">{E(brand.WITH_LINE)}</div></div>
 <div class="grid">{tiles}</div>
+{brand.stamp("Premium Package", "5-Star", "font-size:14px;right:30px;top:96px", "★★★★★")}
 <div class="mo"><h3>Yatra batches in 2027</h3><div class="m">{months}</div></div>
 <div class="rt"><div class="h"><b>{HELI_SVG} By Helicopter</b><br>via Lucknow · Nepalgunj · Simikot<br>special puja at Bageshwari Shakti Peeth</div>
 <div class="o"><b>Overland by Road</b><br>via Kathmandu · 5-star hotel<br>Rudrabhishekam &amp; Rudra Homa at Pashupatinath</div></div>
-<div class="trust">✨ PREMIUM YATRA ✨ ISKCON Global (International Society for Krishna Consciousness) · 10,000+ yatris served<br>🔱 Rudrabhishekam &amp; 🌊 holy bath at Manasarovar · 🧓 Senior-friendly · 👥 Group batches on any dates</div>
+<div class="trust">✅ Visa, permit &amp; insurance included · ISKCON Global (International Society for Krishna Consciousness) · 10,000+ yatris served<br>🔱 Rudrabhishekam &amp; 🌊 holy bath at Manasarovar · 🧓 Senior-friendly · 👥 Group batches on any dates</div>
 <div class="eb"><span>★ {E(EARLY)}</span></div>
 <div class="bar"><span class="book">{E(brand.CTA)}</span><span class="ph">{PHONE_SVG.format(w="34",c="#3A1452",s="")}{CONTACT["phone"]}</span><span class="web"><b>✉&nbsp;{EMAIL}</b><br>{CONTACT["web1"]}<br>{CONTACT["social"]}</span></div>
 </div></body></html>''')

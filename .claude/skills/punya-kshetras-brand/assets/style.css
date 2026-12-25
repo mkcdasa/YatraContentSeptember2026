@@ -59,3 +59,11 @@ tr.air td{background:#FFF0F1}
 .emo{font-family:'Noto Color Emoji',sans-serif;font-style:normal;letter-spacing:0}
 .prem{display:inline-block;margin-top:2mm;background:linear-gradient(90deg,#FFF3B0,#FFD54F,#FFB300);color:#4A148C;border-radius:10mm;padding:1.2mm 6mm;font-weight:800;font-size:9.5pt;letter-spacing:.8mm;text-transform:uppercase;text-shadow:none;box-shadow:0 0 0 .6mm #fff,0 1mm 4mm rgba(0,0,0,.35)}
 .cv-grp{display:inline-block;margin:2mm 0 0 2mm;background:linear-gradient(90deg,#AD1457,#E65100);color:#fff;border-radius:8mm;padding:1.2mm 5mm;font-weight:800;font-size:8.4pt}
+/* Round "Premium Package" stamp (posters, covers). Size: set font-size on .pstamp (box = 9.4em). */
+.pstamp{position:absolute;z-index:8;width:9.4em;height:9.4em;font-size:16px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;padding:0 .9em;
+ background:radial-gradient(circle at 50% 40%,#FFFBE6 0%,#FFE082 45%,#FFB300 100%);color:#6A1B9A;font-family:Montserrat,sans-serif;font-weight:800;line-height:1.05;text-transform:uppercase;text-shadow:none;
+ box-shadow:0 0 0 .25em #fff,0 0 0 .55em #C2185B,0 .4em 1.2em rgba(0,0,0,.5);transform:rotate(-12deg)}
+.pstamp::before{content:"";position:absolute;inset:.45em;border-radius:50%;border:.14em dashed #C2185B;pointer-events:none}
+.pstamp .st{font-size:.95em;color:#C2185B;letter-spacing:.12em}
+.pstamp .sm{font-size:1.32em;letter-spacing:.03em;margin:.15em 0}
+.pstamp .sx{font-size:.8em;color:#C2185B}

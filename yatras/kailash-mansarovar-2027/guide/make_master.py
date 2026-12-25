@@ -31,7 +31,7 @@ def ptab(k):
 heli_card = f'''<div class="card heli"><div class="ch1"><span class="kick">{HELI_SVG} By Helicopter</span><span class="dur">{E(HELI["duration"])}</span></div>
 <div class="rt">{E(HELI["route"])}</div>
 <div class="prices"><div class="pb in"><h4>Indian yatris</h4><table>{ptab("heli")}</table><p>+ 5% GST + 2% TCS · per person</p></div>
-<div class="pb nr"><h4>NRI yatris</h4><table>{ptab("heli_nri")}</table><p>No GST · No TCS · per person</p></div></div>
+<div class="pb nr"><h4>NRI yatris</h4><table>{ptab("heli_nri")}</table><p>+ 5% GST · No TCS · per person</p></div></div>
 <div class="buf pj">Special puja, sankalpa &amp; archana at <b>Bageshwari Shakti Peeth, Nepalgunj</b></div>
 <div class="buf"><b>Day 11 = complimentary buffer day</b> (stay, food &amp; travel free). Used for the return if weather delays the helicopter / flights; if we return on time – Ayodhya temple darshan (NRIs ex Kathmandu: Kathmandu temples). <b>Book your return for Day 12.</b></div>
 <h3>All {len(HELI["batches"].split())} batches · start → end date</h3><div class="grid">{chips(HELI)}</div></div>'''
@@ -39,7 +39,7 @@ heli_card = f'''<div class="card heli"><div class="ch1"><span class="kick">{HELI
 over_card = f'''<div class="card over"><div class="ch1"><span class="kick">Overland by Road</span><span class="dur">{E(OVERLAND["duration"])}</span></div>
 <div class="rt">{E(OVERLAND["route"])}</div>
 <div class="prices"><div class="pb in"><h4>Indian yatris</h4><table>{ptab("overland")}</table><p>+ 5% GST + 2% TCS · per person</p></div>
-<div class="pb nr"><h4>NRI yatris · ex Kathmandu</h4><table class="sm">{ptab("overland_nri")}</table><p>Per person · min. 4 yatris · No GST · No TCS</p></div></div>
+<div class="pb nr"><h4>NRI yatris · ex Kathmandu</h4><table class="sm">{ptab("overland_nri")}</table><p>Per person · min. 4 yatris · + 5% GST · No TCS</p></div></div>
 <h3>All {len(OVERLAND["batches"].split())} batches · start → end date</h3><div class="grid">{chips(OVERLAND)}</div>
 <div class="buf ov"><b>Overland highlights:</b> 5-star hotel in Kathmandu · 2 nights onward + 1 night on return · special Rudrabhishekam &amp; Rudra Homa at Pashupatinath · special puja, sankalpa &amp; archana at every temple · gradual acclimatisation via Nyalam and Saga.</div>
 <div class="eb">★ {E(EARLY)}</div></div>'''
@@ -92,6 +92,7 @@ h1{font-size:86px;line-height:1;margin:6px 0 0;font-weight:800}.t2{font-family:'
 .buf.orx{background:linear-gradient(90deg,#4527A0,#1565C0);text-align:center;font-size:13.5px}
 .buf.pj{background:linear-gradient(90deg,#AD1457,#E65100)}
 .prem{display:inline-block;margin-left:8px;background:linear-gradient(90deg,#FFF3B0,#FFD54F,#FFB300);color:#4A148C;border-radius:30px;padding:5px 18px;font-family:Montserrat;font-weight:800;font-size:17px;letter-spacing:2px;text-transform:uppercase;text-shadow:none;box-shadow:0 0 0 3px #fff}
+.incl{text-align:center;font-family:Montserrat;font-weight:600;font-size:16px;color:#1A0B3A;background:#fff;border-radius:16px;padding:6px 14px;box-shadow:0 0 0 3px #69F0AE}.incl b{color:#C2185B}
 .lgd i.fmi{background:linear-gradient(135deg,#FFF3B0,#FFB300);box-shadow:0 0 0 2px #fff}
 .hol{text-align:center;font-size:12.5px;color:#E1BEE7;margin-top:-4px}
 .eb{margin-top:12px;text-align:center;line-height:1.3;font-family:Montserrat;font-weight:800;font-size:16px;color:#2A0D3D;background:linear-gradient(90deg,#B9F6CA,#69F0AE);border-radius:30px;padding:6px 20px}
@@ -123,8 +124,10 @@ fmline = " · ".join(f"{a:%a %d %b}" for a in of)
 open("master.html", "w").write(f'''<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body><div class="po">
 <div class="bg"><img src="img/{HELI['hero']}.jpg"></div><div class="sh"></div>
 <div class="top"><div class="lg"><img src="brand/hkgt_logo.png"></div><div class="lg ig"><img src="img/iskcon_global.png"></div><div class="lg"><img src="brand/pk_logo.png"></div></div>
-<div class="tt"><span class="y">ALL BATCHES · ALL PRICES · MAY – SEPT 2027</span><h1>Kailash</h1><div class="t2">Manasa Sarovar Yatra</div><div class="with">{E(brand.WITH_LINE)}</div> <span class="prem">✨ {E(brand.PREMIUM)} ✨</span></div>
+<div class="tt"><span class="y">ALL BATCHES · ALL PRICES · MAY – SEPT 2027</span><h1>Kailash</h1><div class="t2">Manasa Sarovar Yatra</div><div class="with">{E(brand.WITH_LINE)}</div></div>
+{brand.stamp("Premium Package", "5-Star", "font-size:16px;right:36px;top:128px", "★★★★★")}
 <div class="body">
+<div class="incl">✅ Price includes <b>Chinese visa</b>, <b>Kailash permit charges</b> &amp; <b>travel insurance</b> · 🎁 Helicopter: <b>1 extra day complimentary</b> (stay, food &amp; travel) + <b>Ayodhya darshan</b></div>
 <div class="trust">One of the toughest yatras in the Himalayan terrain – you need a very trusted partner. Srila Prabhupada's ISKCON Global (International Society for Krishna Consciousness) – with many decades of legacy – has served 10,000+ yatris over more than a decade.<span class="cs">🩺 {E(brand.CARE_SHORT)} · Part payment &amp; instalments · Family, group &amp; referral offers</span></div>
 <div class="cols">{heli_card}{over_card}</div>
 <div class="lgd">{"".join(f'<span><i style="background:{MON[m]}"></i>{D.date(2027, m, 1):%B}</span>' for m in range(5, 10))}<span><i class="fmi"></i>Full-moon batch +{FULL_MOON_EXTRA}</span><span><u>NRI</u>Also open to NRIs</span></div>

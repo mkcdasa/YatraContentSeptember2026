@@ -15,7 +15,7 @@ TAX = "+ 5% GST + 2% TCS"
 if NRIV:
     P["batches"] = P["nri"]
     P["slug"] = P["slug"].replace("-Batches", "-NRI-Batches")
-    TAX = "No GST · No TCS"
+    TAX = "+ 5% GST · No TCS"
     P["days_"] = [dict(d, pts=[x.replace("Please carry your <b>Voter ID card</b> along with your passport.",
                                          "Please carry your <b>original passport</b> at all times.") for x in d["pts"]]) for d in P["days_"]]
     if P["key"] == "heli":
@@ -30,7 +30,7 @@ YEAR = 2027
 HELIB = P["key"] == "heli"
 BUF = "Includes 1 complimentary buffer day (Day 11) on the return" + (" (Ayodhya darshan, or Kathmandu temples for NRIs ex KTM)" if NRIV else " (Ayodhya temple darshan if we return on time)")
 if HELIB:
-    P["stays"] = P["stays"] + [("Lucknow / Ayodhya" + (" or Kathmandu" if NRIV else ""), "Hotel · complimentary buffer night (Day 11)", "1 night")]
+    P["stays"] = P["stays"] + [("Lucknow / Ayodhya" + (" / KTM" if NRIV else ""), "Hotel · complimentary buffer night (Day 11)", "1 night")]
     P["day1_note"] = P["day1_note"] + (" NRIs ex Kathmandu: book your onward flight from Kathmandu for Day 12 or later." if NRIV else "")
 def dt(s): return D.date(YEAR, int(s[:2]), int(s[3:]))
 BATCH = [dt(x) for x in P["batches"].split()]
@@ -93,12 +93,12 @@ pages.append(f'''<div class="page cover"><div class="cv-bg">{img(P["hero"],"ph",
 <div class="cv-top"><div class="logo"><img src="brand/hkgt_logo.png"></div><div class="logo ig"><img src="img/iskcon_global.png"></div><div class="logo"><img src="brand/pk_logo.png"></div></div>
 <div class="cv-title"><div class="kick mont">{HELI_SVG if P["key"]=="heli" else ""}{E(P["mode"])} · 2027</div>
 <h1>Kailash</h1><div class="t2 script">Manasa Sarovar Yatra</div>
-<div class="pill with">{E(brand.WITH_LINE)}</div><div class="prem mont">✨ {E(brand.PREMIUM)} ✨</div><div class="guide mont">Travel Guide{" for NRIs" if NRIV else ""} · All {len(BATCH)} {"NRI " if NRIV else ""}batches · May – September 2027</div></div>
+<div class="pill with">{E(brand.WITH_LINE)}</div><div class="guide mont">Travel Guide{" for NRIs" if NRIV else ""} · All {len(BATCH)} {"NRI " if NRIV else ""}batches · May – September 2027</div></div>
 <div class="circs">{circ}</div>{trust_html("cv-trust")}
 <div class="cv-band"><div class="dur mont">{E(P["duration"])}</div><div class="route">{E(P["route"])}</div>
 {'<div class="price"><span class="amt" style="font-size:22pt">Limited Seats</span><span class="pn">Call us for package details<br>Excluding flight tickets</span></div>' if NP else (f'<div class="price"><span class="amt">{PR[0][1]}</span><span class="pn">{TAX} · per person · {E(PR[0][0].split(" · ")[1])}<br>excluding flight ticket charges</span></div>' if len(PR) == 1 else f'<div class="price"><span class="pn" style="text-align:center"><b class="amt2">{E(PRICE_SHORT)}</b><br>{TAX} · per person · excluding flight ticket charges</span></div>')}</div>
 <div class="cv-foot"><span class="book mont">{E(brand.CTA)}</span><span class="phn mont">{PHONE_SVG.format(w="17pt",c="#3A1452",s="vertical-align:-0.12em;margin-right:2mm")}{CONTACT["phone"]}</span><span class="web"><b class="em">✉ {EMAIL}</b><br>{CONTACT["web1"]} · {CONTACT["web2"]}</span></div>
-<div class="cv-early mont">★ {E(EARLY)}</div><div class="cv-grp mont">👥 {E(brand.GROUP_BATCH)}</div></div>''')
+{brand.stamp("Premium Package", "5-Star", "font-size:8.6pt;right:4mm;top:124mm", "★★★★★")}<div class="cv-incl mont">✅ Price includes visa, permit &amp; insurance{" · 🎁 1 extra day + Ayodhya darshan complimentary" if HELIB else ""}</div><div class="cv-early mont">★ {E(EARLY)}</div><div class="cv-grp mont">👥 {E(brand.GROUP_BATCH)}</div></div>''')
 
 # ---------- 2 welcome ----------
 stats = "".join(f'<div class="stat"><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in P["stats"])
@@ -156,23 +156,25 @@ else:
     PRICEL = '<table class="ptab">' + "".join(f'<tr><td>{E(a.replace("NRI · ", ""))}</td><td class="pa">{b}</td></tr>' for a, b, c in PR) + f'</table><div class="pn">per person · {TAX}</div>'
 nfm = len([b for b in BATCH if b in FULL])
 PRICER = "".join(f'<div class="mont">{x}</div>' for x in [
-    ("No GST or TCS is charged on NRI package prices." if NRIV else "5% GST and 2% TCS apply; TCS can be claimed in your Income Tax Return.") if not NP or not NRIV else "Taxes as applicable.",
-    ("NRI Overland bookings need a group of at least 4 yatris." if V == "overland_nri" else ("Ex Kathmandu: join the group from Kathmandu." if V == "heli_nri" else "Limited seats on every batch – permits, flights and stays are booked per group.")),
+    "✅ <b>Package price includes the Chinese visa, Kailash permit charges and travel insurance.</b>",
+    ("NRIs: 5% GST applies; TCS does not apply." if NRIV else "5% GST and 2% TCS apply; TCS can be claimed in your Income Tax Return."),
+    *(["NRI Overland bookings need a group of at least 4 yatris."] if V == "overland_nri" else []),
     f"{MOON} <b>{nfm} full-moon batches</b> – Purnima during the yatra at Kailash Manasarovar" + ("" if NP else f": +{FULL_MOON_EXTRA} per person."),
     f"★ <b>{E(EARLY)}</b>",
     f"👥 <b>{E(brand.GROUP_BATCH)}</b>",
-    f"🧓 {E(brand.SENIOR)}.",
     E(brand.PAY_SHORT) + ".",
     f"{len(BATCH)} batches from {f_short(BATCH[0])} to {f_short(BATCH[-1])} 2027 · free orientation on Zoom, Google Meet or in person."] + ([f"<b>{BUF}</b> – stay, food and travel free." ] if HELIB else []))
 stays = "".join(f"<tr><td><b>{E(a)}</b></td><td>{E(b)}</td><td>{E(c)}</td></tr>" for a, b, c in P["stays"])
 page("Package Details" if NP else "Package Price", f'''{head("Package","Details" if NP else "Price")}
 <div class="pricebox"><div class="l"><div class="lbl mont">{E(P["mode"])} · {E(P["duration"])}</div>{PRICEL}<div class="pn2">Excluding flight ticket charges to and from {E(P["start_city"])}</div></div>
 <div class="r">{PRICER}</div></div>
-<h3 class="h3">Where you stay</h3><table class="tbl"><tr><th>Place</th><th>Stay</th><th>Nights</th></tr>{stays}</table>
+<h3 class="h3">Where you stay</h3><table class="tbl stt"><tr><th>Place</th><th>Stay</th><th>Nights</th></tr>{stays}</table>
+<p class="small" style="margin-top:1.5mm"><b>Single occupancy</b> is available only in {"Lucknow and Nepalgunj" if HELIB else "Kathmandu"}, at extra charge. It is not available once we enter Tibet (China) – rooms there are shared as shown above.</p>
 <h3 class="h3">Before you book your tickets</h3><ul class="tick"><li>{E(P["day1_note"])}</li>
 <li>Mountain flights, border crossings and road conditions depend on weather and on Nepal and China authorities, so dates can shift by a day or two.</li>
 <li>Book travel to {E(P["start_city"])} only after we confirm your seat, visa and permit.</li>
-<li><b>Please book flexi tickets</b> that can be rescheduled, so your flights can be changed if weather delays the yatra.</li></ul>''')
+<li><b>Please book flexi tickets</b> that can be rescheduled, so your flights can be changed if weather delays the yatra.</li>
+<li>📱 <b>Activate international roaming</b> on your mobile phone before departure.</li></ul>''')
 
 # ---------- add-ons & full moon ----------
 at = "".join(f'<tr><td><b>{E(a)}</b><br><span class="muted">{E(b)}</span></td><td class="r">{c}</td><td class="r">₹{d}</td></tr>' for a, b, c, d in ADDONS_TIBET)
@@ -192,7 +194,7 @@ rows = []
 for i, st in enumerate(BATCH, 1):
     en = st + D.timedelta(P["days"] - 1)
     sp = specials(st)
-    spt = "".join(f'<div class="sp"><span class="sd">{f_short(d)}</span><span><b>{E(n)}</b> <span class="sl">· Day {k}, {E(pl)}</span></span></div>' for d, n, k, pl in sp) or '<span class="muted">—</span>'
+    spt = "".join(f'<div class="sp"><span class="sd">{f_short(d)}</span><span><b>{E(n)}</b> <span class="spl">· Day {k}, {E(pl)}</span></span></div>' for d, n, k, pl in sp) or '<span class="muted">—</span>'
     fm = (f'<br><span class="fmtag">{MOON} Full-moon batch{"" if NP else " · +" + FULL_MOON_EXTRA}</span>'
           f'<br><span class="fmp">Purnima {purn(st)[0]:%a %d %b} · Day {purn(st)[1]}, {E(purn(st)[2])}</span>') if st in FULL else ""
     off = f'<br><span class="off">{E(offline(st, en))}</span>'
@@ -255,9 +257,11 @@ if P["distance_chart"]:
 page("Kailash Parikrama", f'''{head("Kailash","Parikrama")}<p class="lead">The outer parikrama of Mount Kailash is about 44 km, walked over three days from Yam Dwar via Dirapuk, the Dolma La Pass and Zutulpuk. It is the heart of the yatra – walked with prayer, chanting and the holy names.</p>
 {ptab}{dist}
 <div class="grid2" style="margin-top:4mm"><div class="card"><h3 class="h3s">Good to know</h3><ul class="tick">
-<li>The parikrama is optional. Yatris who do not trek stay at Darchen{" / Purang" if P["key"]=="heli" else ""} and rejoin the group after the third parikrama day; the hotel stay for these nights is not included.</li>
-<li>Ponies / horses can be hired locally (approx. 4,615 Yuan, about ₹60,000). The steep 6 km descent after Dolma La is walked on foot by everyone.</li>
-<li>🎒 <b>Porter to carry your bag</b> for the 3-day parikrama: approx. <b>₹20,000</b> – arranged in advance, paid separately.</li>
+<li>The parikrama is optional. Yatris who do not trek stay at a hotel in Darchen and rejoin the group after the third parikrama day: the <b>first night is on us</b>; the second night (approx. 300–500 Yuan per person) is paid by the yatri.</li>
+<li>🐎 <b>Pony / horse with porter</b> for the 3 days: approx. <b>4,200–4,500 Yuan</b>. The steep 6 km descent after Dolma La is walked on foot by everyone.</li>
+<li>🎒 <b>Porter only</b> (for yatris not taking a pony) to carry one bag for the 3 days: approx. <b>1,200–1,500 Yuan</b> (up to about ₹20,000).</li>
+<li>Pony and porter charges are paid directly to the Chinese guide; we negotiate the best (lowest) price for you.</li>
+<li>📻 Walkie-talkies keep the group connected and coordinated on the trek.</li>
 <li>We try to provide portable toilets on the parikrama, subject to permission from the Chinese authorities.</li>
 <li>A packed lunch is given on parikrama days; carry dry fruits, protein bars and water.</li></ul></div>
 <div class="card"><h3 class="h3s">Health &amp; safety on the trek</h3><ul class="tick">
@@ -284,7 +288,7 @@ page("Spiritual Programme", f'''{head("Curated Special","Experiences")}
 
 # ---------- inclusions ----------
 inc = "".join(f"<li>{E(x)}</li>" for x in INCL_COMMON[:2] + P["incl_route"] + INCL_COMMON[2:])
-exc = "".join(f"<li>{E(x)}</li>" for x in P["excl_route"] + [x for x in EXCL_COMMON if not (NRIV and x.startswith("GST 5%"))])
+exc = "".join(f"<li>{E(x)}</li>" for x in P["excl_route"] + [("GST 5% (TCS does not apply to NRIs)" if NRIV and x.startswith("GST 5%") else x) for x in EXCL_COMMON])
 page("Inclusions & Exclusions", f'''{head("What's","Included")}<div class="grid2 ie"><div class="card"><h3 class="h3s ok">Included</h3><ul class="tick">{inc}</ul></div>
 <div class="card"><h3 class="h3s no">Not included</h3><ul class="tick cross">{exc}</ul></div></div>
 <p class="small" style="margin-top:3mm">Inclusions and exclusions may vary in unavoidable circumstances. Itinerary and details may change due to weather, flights, roads or government rules; any additional cost arising from such changes is borne by the yatris.</p>''')
@@ -332,7 +336,7 @@ page("Season, Health & Preparation", f'''{head("Season, Health","& Preparation")
 <div class="hs"><div class="hsi">{img("kora")}</div><div class="card"><h3 class="h3s">Best season &amp; climate</h3><p>The best time for Mount Kailash is May to September, when the weather is favourable for travel and parikrama: clear skies, excellent visibility and day temperatures of 10°C to 18°C, while nights can drop to 0°C to –5°C. Snow melts in this period and the parikrama routes become more accessible and safer.</p></div></div>
 <div class="card" style="margin-top:4mm"><h3 class="h3s">Altitude &amp; safety measures</h3><p>The Kailash region lies between 4,500 m and 5,645 m, where oxygen levels drop to 50–60%. Some yatris may feel mild altitude sickness – headache, breathlessness or fatigue. For your safety, medical fitness certificates are mandatory, 24×7 medical support and medical aid with oxygen are available and daily health monitoring is done; we also try to arrange a doctor to travel with the group. Senior citizens receive special care throughout.</p></div>
 <div class="card" style="margin-top:4mm"><h3 class="h3s">Preparation, clothing &amp; food</h3><p><b>We conduct online yoga preparation sessions with a yoga instructor for the 2 months before the yatra.</b> Begin preparing two months before the yatra: diet, yoga, a brisk 5 km walk daily, deep-breathing exercises and Anulom Vilom help the lungs. Proper cold-weather clothing, thermal wear and UV protection are essential. Only vegetarian meals are served, with safe drinking water at hotels, guest houses and authorised shops throughout the journey.</p></div>
-<div class="grid2" style="margin-top:4mm"><div class="card"><h3 class="h3s">Do's</h3><ul class="tick"><li>Carry your passport at all times</li><li>Drink plenty of water; walk slowly</li><li>Report any headache or breathlessness at once</li><li>Stay with the group and follow the guides at borders</li></ul></div>
+<div class="grid2" style="margin-top:4mm"><div class="card"><h3 class="h3s">Do's</h3><ul class="tick"><li>Activate international roaming on your mobile phone before departure</li><li>Carry your passport at all times</li><li>Drink plenty of water; walk slowly</li><li>Report any headache or breathlessness at once</li><li>Stay with the group and follow the guides at borders</li></ul></div>
 <div class="card"><h3 class="h3s">Don'ts</h3><ul class="tick cross"><li>No photography at border posts</li><li>Don't carry religious or political literature or pictures into Tibet</li><li>Don't rush or skip meals at altitude</li><li>Don't wear new shoes; don't wander off alone</li></ul></div></div>''')
 
 # ---------- packing ----------
@@ -369,7 +373,7 @@ page("Chinese Visa Photo", f'''{head("Photo Requirements","for the Chinese Visa"
 # ---------- terms ----------
 extra = [("High altitude & fitness","Kailash Manasa Sarovar is a high-altitude yatra up to 18,600 ft. A medical fitness certificate is mandatory. Yatris must follow the tour leader and guides on rest and acclimatisation; anyone unwell may be asked to stay back or return."),
  ("Weather, flights, roads & permits","Flights, helicopters, roads and border crossings depend on weather and on the rules of the Nepal and China authorities, which can change. Extra stay, food or transport caused by these is borne by the yatris" + (" beyond the 2 days covered" if P["key"]=="heli" else "") + ". Book return tickets only after our confirmation, preferably flexi fares."),
- (("Taxes","No GST or TCS is charged on NRI package prices.") if NRIV else ("GST & TCS","5% GST and 2% TCS apply to this overseas tour package in addition to the package price. TCS can be claimed in your Income Tax Return."))]
+ (("Taxes","5% GST applies to NRI package prices; TCS does not apply to NRIs.") if NRIV else ("GST & TCS","5% GST and 2% TCS apply to this overseas tour package in addition to the package price. TCS can be claimed in your Income Tax Return."))]
 CANCEL = ("Cancellation by yatri","Requests must be sent in writing to {cancel_email}. Cancelled 90 days or more before the travel date: 75% refunded. Cancelled 60 to 89 days before: 50% refunded. Cancelled less than 60 days before travel, no-show, or after the yatra starts: no refund. Refunds are paid after 30 days of cancellation.")
 T = [CANCEL if a == "Cancellation by yatri" else (a, b) for a, b in TERMS[:3]] + extra + TERMS[3:]
 assert CANCEL in T
@@ -379,7 +383,7 @@ page("Terms & Conditions", f'''{head("Terms","& Conditions")}<div class="terms">
 # ---------- back ----------
 pages.append(f'''<div class="page back"><div class="cv-bg">{img("kailash","ph","object-position:50% 40%")}</div><div class="bk-shade"></div>
 <div class="bk"><div class="cv-top" style="position:static;justify-content:center;gap:8mm"><div class="logo"><img src="brand/hkgt_logo.png"></div><div class="logo ig"><img src="img/iskcon_global.png"></div><div class="logo"><img src="brand/pk_logo.png"></div></div>
-<div class="prem mont">✨ {E(brand.PREMIUM)} ✨</div><div class="script tg">{E(brand.BACK_TAGLINE)}</div><p class="bl">👥 {E(brand.GROUP_BATCH)}</p><p class="bl">For details &amp; registration – please contact any temple devotee you are in touch with, or</p>
+<div class="prem mont">✨ 5-Star Premium Package ✨</div><div class="script tg">{E(brand.BACK_TAGLINE)}</div><p class="bl">👥 {E(brand.GROUP_BATCH)}</p><p class="bl">For details &amp; registration – please contact any temple devotee you are in touch with, or</p>
 <div class="bph mont">{PHONE_SVG.format(w="24pt",c="#F6D58B",s="vertical-align:-0.15em;margin-right:3mm")}{CONTACT["phone"]}</div>
 <p class="bl">{CONTACT["web1"]} · {CONTACT["web2"]}<br>{E(CONTACT["social_line"])}<br>{EMAIL}</p>
 <p class="addr">{E(CONTACT["address"])}</p><div class="script tg2">Har Har Mahadev! Hare Krishna!</div></div></div>''')

@@ -6,7 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "../../.claude/skills/punya-kshetras-brand/engine"))
 from package import BATCHES
-from brand import iskcon_global, offline, EARLY, LEGACY_SHORT, ORIENT_SHORT, YATRIS, CARE_SHORT
+from brand import stamp, STAMP_CSS, iskcon_global, offline, EARLY, LEGACY_SHORT, ORIENT_SHORT, YATRIS, CARE_SHORT
 import re, datetime as _d
 MON = {m: i for i, m in enumerate(["January","February","March","April","May","June","July","August","September","October","November","December"], 1)}
 def wd(txt):
@@ -40,6 +40,7 @@ html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 html,body{{width:1132px;height:{H}px;overflow:hidden}}
 body{{font-family:Poppins,sans-serif;color:#fff;background:#0A1F3C}}
 .bp{{position:relative;width:1132px;height:{H}px;background:linear-gradient(180deg,#0A1F3C 0%,#16244F 45%,#3B1352 100%)}}
+{STAMP_CSS}
 .hero{{position:absolute;left:0;top:0;width:1132px;height:560px;background:url(img/aarti2.jpg) center 60%/cover}}
 .hero:after{{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,31,60,.55) 0%,rgba(10,31,60,.05) 30%,rgba(10,31,60,.25) 60%,#0A1F3C 100%)}}
 .lg{{position:absolute;top:26px;left:50%;transform:translateX(-50%);background:#fff;border-radius:20px;padding:12px 26px;box-shadow:0 6px 20px rgba(0,0,0,.35);z-index:2;display:flex}}
@@ -80,6 +81,7 @@ body{{font-family:Poppins,sans-serif;color:#fff;background:#0A1F3C}}
 </style></head><body><div class="bp">
 <div class="hero"></div>
 <div class="lg">{iskcon_global(96)}</div>
+{stamp(style="font-size:15px;right:44px;top:40px;z-index:5")}
 <div class="tt"><h1>Haridwar</h1><br><h2>Ardha Kumbha Mela <b>2027</b></h2><br><div class="with">with ISKCON Hare Krishna Devotees</div></div>
 <div class="main">
 <div class="cd"><div class="k">Come on any date you choose!</div><div class="s">Customised dates · any day from 14 January to 20 April 2027</div><div class="n">2 Nights / 3 Days · not only the batches below – tell us your dates</div></div>

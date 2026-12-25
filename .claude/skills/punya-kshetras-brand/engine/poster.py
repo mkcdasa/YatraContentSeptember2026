@@ -1,6 +1,7 @@
 # Poster (1080x1350, WhatsApp/print). Usage (cwd = <workdir>/build): python3 poster.py <package.py>
 import json, html, sys
 from common import *
+from brand import stamp
 PK=load_pkg(sys.argv[1] if len(sys.argv)>1 else None)
 IMG=load_img(PK)
 CSS=open("style.css").read()+"""
@@ -52,7 +53,8 @@ def poster(pk):
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="po">
 <div class="bg"><img src="{IMG[c["hero"]]["src"]}" style="object-position:{c["pos"]}"></div><div class="sh"></div>
 <div class="top"><div class="lg"><img src="brand/hkgt_logo.png"></div>{center_logo(pk,96 if pk.get('center_logo')=='iskcon_global' else 80)}<div class="lg"><img src="brand/pk_logo.png"></div></div>
-<div class="tt"><div class="kick">{HELI if pk["show_heli_icon"] else ""}{E(c["kicker"])}</div><h1>{E(pk["title"])}</h1><div class="t2">{E(pk["title2"])}</div><div class="with">{E(WITH_LINE)}</div><div><span class="prem"><span class="emo">✨</span> {E(PREMIUM)} <span class="emo">✨</span></span></div></div>
+<div class="tt"><div class="kick">{HELI if pk["show_heli_icon"] else ""}{E(c["kicker"])}</div><h1>{E(pk["title"])}</h1><div class="t2">{E(pk["title2"])}</div><div class="with">{E(WITH_LINE)}</div></div>
+{stamp(style="font-size:15px;left:664px;top:532px")}
 {circ}
 <div class="when"><span class="dates">{E(pk["dates"])}{f'<small>{E(pk["dates_off"])}</small>' if pk["dates_off"] else ""}</span><span class="dur">{E(pk["duration"])}</span><div class="route">{E(pk["tagline"])}</div><div>{'<span class="price" style="font-size:34px;line-height:1.05;padding:6px 24px 8px">Limited Seats <small style="display:block;font-size:17px">Call for package details</small></span>' if __import__("os").environ.get("NOPRICE")=="1" else f'<span class="price">{E(pk["price"])} <small>{E(c["price_small"])}</small></span>'}{f'<span class="reg">{c["reg"]}</span>' if c["reg"] else ""}</div></div>
 <div class="hl">{hl}</div>

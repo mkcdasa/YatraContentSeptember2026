@@ -34,6 +34,13 @@ PROMISE=[("Safety & support",["24×7 medical support and medical aid; we try to 
 ("Gifts & memories",["Welcome kit with lots of goodies","Take-home prasadam and goodies","Photo albums, videos, shorts and reels","Participation certificate"])]
 CARE_SHORT="24×7 medical support · Senior-citizen friendly · Travel insurance · 24×7 helpline · Welcome kit & take-home prasadam"
 PREMIUM="Premium Yatra"
+PREMIUM_PKG="Premium Package"
+import os as _os
+STAMP_CSS="\n".join(l for l in open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),"..","assets","style.css")).read().split("\n") if l.startswith(".pstamp") or l.startswith(" "))
+def stamp(main=PREMIUM_PKG, top="★", style="", bottom="★ ★ ★"):
+    "Round premium stamp; CSS .stamp in assets/style.css"
+    import html as _h
+    return f'<div class="pstamp" style="{style}"><span class="st">{_h.escape(top)}</span><span class="sm">{_h.escape(main)}</span><span class="sx">{_h.escape(bottom)}</span></div>'
 GROUP_BATCH="Big group? Request a special batch on any dates of your choice"
 SENIOR="Senior-citizen friendly – special care for senior citizens"
 SATSANG="Lively satsang and katha · stories from the Puranas and Vedas · Q&A sessions · melodious bhajans · divine dance · Vedic games and prizes · sthala purana in multiple languages"
