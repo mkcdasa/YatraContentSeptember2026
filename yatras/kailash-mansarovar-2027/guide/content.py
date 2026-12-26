@@ -107,7 +107,7 @@ HELI = dict(
  incl_route=["5-star hotels in Lucknow and Nepalgunj",
    "One complimentary extra day (Day 11): stay, food and travel – with complimentary Ayodhya temple darshan if we return on time",
    "11 nights in hotels, twin sharing (incl. the buffer night); multiple sharing only at Simikot / Hilsa and the 2 new parikrama guest houses",
-   "Road transfers Lucknow ⇄ Nepalgunj, flights Nepalgunj ⇄ Simikot and helicopter Simikot ⇄ Hilsa",
+   "Transportation (flight, helicopter &amp; road) for the complete trip, as per the itinerary",
    "Up to 2 extra days caused by weather delays on the Nepal side, at no extra charge",
    "Portable toilet with toilet tent at Lake Mansarovar (if permitted)"],
  excl_route=["Air / rail fare from your home city to Lucknow and back",
@@ -258,6 +258,20 @@ HIGHLIGHTS={"heli":["Helicopter Simikot ⇄ Hilsa – the shortest route to Kail
  "overland":["Special Rudrabhishekam and Rudra Homa at the Pashupatinath Jyotirlinga","Special puja, sankalpa and archana at every Kathmandu temple","5-star hotel in Kathmandu (Taj Vivanta / Gokarna Resort / Hotel Everest or similar) – 2 nights onward and 1 night on return","Special darshan at Guhyeshwari Shakti Peeth",
              "Budhanilkantha (Jal Narayan) and Sri Radha Krishna Temple, ISKCON Kathmandu","Scenic drive across the Tibetan plateau along the Brahmaputra"]+HIGHLIGHTS_COMMON}
 
+MORE_CARDS={"heli":[("owngroup","We have our own group – we don't mix you with any other group"),("tracking","Offline tracking support during the Kora (parikrama)"),("priority","Priority access to flights &amp; helicopters"),("panchang","Panchang-based yatra dates"),("support","Indian support team on the ground"),("msv_yagya","Experience a virtual pooja at Mansarovar through our app")],
+ "overland":[("owngroup","We have our own group – we don't mix you with any other group"),("tracking","Offline tracking support during the Kora (parikrama)"),("msv_buses","2×2 push-back seat transport on the Tibet side"),("panchang","Panchang-based yatra dates"),("support","Indian support team on the ground"),("msv_yagya","Experience a virtual pooja at Mansarovar through our app")]}
+MORE_POINTS=["Your yatra is organized by India's most trusted Kailash Yatra planner!",
+ "Portable toilets with toilet tent facilities (based on permission) at Mansarovar ensure more comfort, especially for women and elderly pilgrims.",
+ "The tour is organized and guided by a team of our seasoned tour managers.",
+ "This yatra is offered at the most economical and cost-effective rates, with a one-day stay at Darchen for acclimatization.",
+ "Our tour managers carry an oxygen cylinder and an oximeter to give emergency aid in case of high-altitude sickness.",
+ "Our team is professionally trained to handle any emergency – you get full support and cooperation throughout the trip.",
+ "Some companies skip the stay in Darchen to cut costs, but our itinerary includes a Darchen stay before the Kailash parikrama."]
+MORE_POINTS_HELI=["No extra charges for up to 2 days of delay due to unfavourable weather or any other challenge on the Nepal side."]
+PICS_HELI=[("npj_hotel","Hotel, Nepalgunj"),("npj_airport","Nepalgunj Airport"),("airline","Flight to Simikot"),("heli","Helicopter to Hilsa"),("simikot_rw","Simikot runway &amp; helipad"),("hilsa_gh","Guest house, Hilsa"),("hilsa_bridge","Hanging bridge, Hilsa"),("purang_hotel","Hotel, Purang (Taklakot)"),("purang_hotel2","Hotel, Purang (Taklakot)")]
+PICS_MSV=[("road_kailash","On the way to Kailash Mansarovar"),("msv_ticket","Ticket point for Mansarovar"),("msv_buses","Lake Mansarovar"),("msv_yagya","Yagya puja at Mansarovar"),("rakshastal2","Rakshastal"),("yamdwar1","Yam Dwar")]
+FACES=[("face_s","South face"),("face_w","West face"),("face_n","North face"),("sunrise_dirapuk","Sunrise at Dirapuk")]
+PICS_KORA=[("yamdwar","Yam Dwar"),("kora_route","Parikrama route – Yam Dwar to Dirapuk"),("dirapuk_room","Guest house, Dirapuk"),("parikrama2","2nd day of the parikrama"),("dolma2","Dolma La Pass"),("gaurikund2","Gaurikund"),("zutulpuk_gh","Guest house, Zutulpuk"),("chortens","Chortens and prayer flags on the parikrama")]
 INCL_COMMON=["Chinese visa and Kailash Yatra permit charges – included in the package price",
  "Pure vegetarian sattvic meals – breakfast, lunch and dinner (packed lunch on parikrama days)",
  "1 Nepali tour guide / manager, 1 Chinese / Tibetan tour guide, Sherpas and cooks who prepare fresh food",
@@ -289,7 +303,7 @@ EXCL_COMMON=["Pony / horse with porter for the complete 3-day Kailash parikrama 
 
 GOODIES=["Sling bag","Winter jacket worth ₹5,000","Duffle bag","T-shirt","Cap","Pouch","Luggage tag","Key chain","Kailash crystal","Rudraksha locket with holy dust from Kailash Manasarovar","Haldi box",
  "Chandan box","Akshata (rice) box","Portable oxygen cylinders – 2 per person","Kumkum box","Holy water bottles",
- "Shivalinga for your own Abhishekam","Rudraksha mala","Backpack","Complete puja samagri kit",
+ "Shivalinga for your own Abhishekam","Rudraksha mala","Original Rudraksha band for each yatri","Backpack","Complete puja samagri kit",
  "Ready-to-eat sattvic food packets for the parikrama (in addition to fresh cooked meals)","More than 20 varieties of snacks"]
 
 CLOTHING=[("Sling bag","Provided in the yatra goodies kit","1"),("Duffle bag","Provided in the yatra goodies kit","1"),

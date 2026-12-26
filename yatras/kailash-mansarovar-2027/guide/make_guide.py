@@ -74,7 +74,7 @@ P["stats"] = [(str(len(BATCH)), ("NRI batches" if NRIV else b)) if b == "Batches
 pages = []
 THEME = {"Our Promise to Every Yatri": "t1", "Welcome": "t1", "Why Yatra with ISKCON": "t1", "Glories of Kailash": "t1", "Highlights": "t1",
          "Package Price": "t2", "Package Details": "t2", "Add-on Services": "t2", "Batch Dates & Special Days": "t2",
-         "Journey at a Glance": "t3", "Day-wise Itinerary": "t3", "Kailash Parikrama": "t3",
+         "Journey at a Glance": "t3", "Day-wise Itinerary": "t3", "Kailash Parikrama": "t3", "The Yatra in Pictures": "t3",
          "Spiritual Programme": "t4", "Inclusions & Exclusions": "t4", "Yatra Goodies": "t4"}
 def page(title, inner, sub=None):
     pages.append(f'''<div class="page {THEME.get(title, "t5")}"><div class="hdr"><div class="logo"><img src="brand/hkgt_logo.png"></div>
@@ -117,6 +117,12 @@ PC = ["#E65100", "#00897B", "#3949AB", "#C2185B"]
 pcards = "".join(f'<div class="pcard" style="background:{c}"><b>{E(t)}</b><ul>' + "".join(f"<li>{E(x)}</li>" for x in L) + "</ul></div>" for (t, L), c in zip(brand.PROMISE, PC))
 page("Our Promise to Every Yatri", f'''{head("Our Promise","to Every Yatri")}<div class="ptrust"><b>{E(brand.YATRIS)}</b><span>{E(brand.LEGACY_SHORT)}</span></div>
 <p class="pby">{E(brand.TRUSTED)}</p><div class="pgrid">{pcards}</div>''')
+# ---------- more reasons (photo cards + comfort & safety points) ----------
+def pics(L, cls="pics"):
+    return f'<div class="{cls}">' + "".join(f'<figure>{img("p_"+k)}<figcaption>{t}</figcaption></figure>' for k, t in L) + "</div>"
+mp = "".join(f"<li>{E(x)}</li>" for x in MORE_POINTS + (MORE_POINTS_HELI if P["key"] == "heli" else []))
+page("Why Yatra with ISKCON", f'''{head("More Reasons","to Yatra with Us")}{pics(MORE_CARDS[P["key"]], "pics p3 mrc")}
+<div class="card mrl"><h3 class="h3s">Comfort, safety &amp; care</h3><ul class="tick">{mp}</ul></div>''')
 
 # ---------- glories: shlokas ----------
 sl = "".join(f'''<div class="sl s{i}"><div class="sln mont">{i+1}</div><h3>{E(t)}</h3><div class="dev">{dv}</div><div class="tr">{E(tr)}</div>
@@ -233,6 +239,8 @@ svg = f'''<svg viewBox="0 0 {W} {H}" class="prof"><defs><linearGradient id="gr" 
 page("Journey at a Glance", f'''{head("Your Journey","at a Glance")}<div class="jg"><div class="stops">{stops}</div><div class="jr"><div class="card">{svg}</div>
 <div class="card acc"><h3>Acclimatisation is built in</h3><p>We climb slowly: {"Simikot / Hilsa and two nights at Purang come before Mansarovar, and a rest evening at Darchen before the parikrama." if P["key"]=="heli" else "two nights at Saga (4,640 m) come before Mansarovar, and a rest day at Darchen before the parikrama."} Rest, drink water often and tell the tour leader at once about headache or breathlessness.</p></div></div></div>''')
 
+if P["key"] == "heli":
+    page("Journey at a Glance", f'''{head("Route","Map")}<p class="lead">Lucknow to Nepalgunj by road, a flight to Simikot and a helicopter to Hilsa, then by road to Purang, Lake Mansarovar and Darchen – and the Kailash parikrama on foot via Dirapuk, Dolma La and Zutulpuk.</p><div class="rmap">{img("p_route_heli")}</div><h3 class="h3" style="margin-top:6mm">How you travel</h3><div class="tlegs"><div class="tleg" style="background:#E65100"><i>🚗</i><b>Lucknow → Nepalgunj</b><span>By road, about 180 km</span></div><div class="tleg" style="background:#00897B"><i>✈️</i><b>Nepalgunj → Simikot</b><span>Flight, 40–50 minutes</span></div><div class="tleg" style="background:#C2185B"><i>🚁</i><b>Simikot → Hilsa</b><span>Helicopter, about 20 minutes</span></div><div class="tleg" style="background:#3949AB"><i>🚌</i><b>Hilsa → Purang → Mansarovar → Darchen</b><span>By road on the Tibet side</span></div><div class="tleg" style="background:#6A1B9A"><i>🥾</i><b>Kailash parikrama</b><span>3 days on foot via Dirapuk, Dolma La &amp; Zutulpuk</span></div></div>''')
 # ---------- day pages: 2 per page ----------
 def dayblock(d):
     ims = "".join(f'<div class="dimg">{img(k)}</div>' for k in d["img"][:2])
@@ -273,6 +281,11 @@ page("Kailash Parikrama", f'''{head("Kailash","Parikrama")}<p class="lead">The o
 exp = "".join(f'<div class="exp"><div class="ic">{ICONS[i]}</div><span>{E(x)}</span></div>' for i, x in enumerate(EXPERIENCES))
 why = "".join(f'<div class="why"><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in WHY if a not in ("Free orientation", "Family-like yatra"))
 sp_extra = ("<li><b>Special Rudrabhishekam and Rudra Homa at Pashupatinath</b>; special puja, sankalpa and archana at every temple, incl. ISKCON Kathmandu</li>" if P["key"]=="overland" else "<li><b>Special puja, sankalpa and archana</b> at <b>Bageshwari Shakti Peeth</b>, Nepalgunj</li>")
+# ---------- the yatra in pictures ----------
+if P["key"] == "heli":
+    page("The Yatra in Pictures", f'''{head("The Yatra","in Pictures")}<p class="lead">From Nepalgunj by flight and helicopter to the Tibet border – the stays and the journey to Purang.</p>{pics(PICS_HELI, "pics p3")}''')
+page("The Yatra in Pictures", f'''{head("Lake Mansarovar","& the Faces of Kailash")}{pics(PICS_MSV, "pics p3 ps")}<h3 class="h3">The faces of Mount Kailash</h3>{pics(FACES, "pics p4")}''')
+page("The Yatra in Pictures", f'''{head("The Kailash Parikrama","in Pictures")}{pics(PICS_KORA, "pics p2")}''')
 page("Spiritual Programme", f'''{head("Curated Special","Experiences")}
 <div class="grid2"><div class="card"><h3 class="h3s">Our spiritual programme</h3><ul class="tick star sp2">
 <li><b>Sankalpa – Archana – Puja</b> for all your family members</li>{sp_extra}
@@ -296,7 +309,7 @@ page("Inclusions & Exclusions", f'''{head("What's","Included")}<div class="grid2
 # ---------- goodies ----------
 gl = "".join(f"<li>{E(x)}</li>" for x in GOODIES)
 page("Yatra Goodies", f'''{head("Yatra","Goodies")}<p class="lead">Every yatri receives almost 20 goodies – including a winter jacket worth ₹5,000, a duffle bag, a backpack, a Kailash crystal and a Rudraksha locket with holy dust from Kailash Manasarovar to wear – handed over at the start of the yatra{" at the Kathmandu briefing" if P["key"]=="overland" else ""}.</p>
-<div class="gd"><div class="gimg">{img("goodies","ph","object-fit:contain;background:#fff")}</div><div class="card"><h3 class="h3s">In your kit</h3><ul class="tick">{gl}</ul></div></div>''')
+<div class="gd"><div class="gcol"><div class="gimg">{img("goodies","ph","object-fit:contain;background:#fff")}</div><div class="gsm"><figure>{img("p_shivling","ph","object-fit:contain;background:#fff")}<figcaption>Shivling for your own Abhishekam</figcaption></figure><figure>{img("p_rudraband","ph","object-fit:contain;background:#fff")}<figcaption>Original Rudraksha band for each yatri</figcaption></figure></div></div><div class="card"><h3 class="h3s">In your kit</h3><ul class="tick">{gl}</ul></div></div>''')
 
 # ---------- registration & documents ----------
 page("Registration & Documents", f'''{head("Registration","& Documents")}
@@ -322,6 +335,8 @@ page("Registration & Documents", f'''{head("Registration","& Documents")}
 
 # ---------- visa & permit for foreign passport holders ----------
 vf = "".join(f"<li>{E(c)}</li>" for c in VISA_FREE)
+page("Registration & Documents", f'''{head("Yatra Permit","& Group Visa – Sample")}<p class="lead">For Indian passport holders the Chinese visa is a <b>group visa</b>, issued together with the Tibet entry permit (invitation letter) for the whole group. We apply for both after you register and submit your documents. Below is a sample of what these documents look like (personal details blurred).</p>
+<div class="vsamp"><figure>{img("p_visa1")}<figcaption>Group visa with the list of the group</figcaption></figure><figure>{img("p_visa2")}<figcaption>Tibet permit / invitation letter (PU)</figcaption></figure></div>''')
 page("Visa & Permit", f'''{head("Visa & Permit","for Foreign Passport Holders")}
 <div class="vgrid"><div class="vbox vin"><b>Indian passport holders</b><span>Both the Kailash Yatra permit and the Chinese visa are mandatory. We process both for you.</span></div>
 <div class="vbox vok"><b>Passport from a country listed below</b><span>No visa is required – your Kailash yatra is processed on a permit basis. <b>No early arrival needed.</b></span></div>
@@ -371,7 +386,7 @@ page("Chinese Visa Photo", f'''{head("Photo Requirements","for the Chinese Visa"
 <div class="vimg">{img("visaphotos","ph","object-fit:contain")}</div>''')
 
 # ---------- terms ----------
-extra = [("High altitude & fitness","Kailash Manasa Sarovar is a high-altitude yatra up to 18,600 ft. A medical fitness certificate is mandatory. Yatris must follow the tour leader and guides on rest and acclimatisation; anyone unwell may be asked to stay back or return."),
+extra = [("Itinerary changes","Itinerary & details are subject to change/modification in unavoidable circumstances. Any additional payments shall be borne by the yatris."),("High altitude & fitness","Kailash Manasa Sarovar is a high-altitude yatra up to 18,600 ft. A medical fitness certificate is mandatory. Yatris must follow the tour leader and guides on rest and acclimatisation; anyone unwell may be asked to stay back or return."),
  ("Weather, flights, roads & permits","Flights, helicopters, roads and border crossings depend on weather and on the rules of the Nepal and China authorities, which can change. Extra stay, food or transport caused by these is borne by the yatris" + (" beyond the 2 days covered" if P["key"]=="heli" else "") + ". Book return tickets only after our confirmation, preferably flexi fares."),
  (("Taxes","5% GST applies to NRI package prices; TCS does not apply to NRIs.") if NRIV else ("GST & TCS","5% GST and 2% TCS apply to this overseas tour package in addition to the package price. TCS can be claimed in your Income Tax Return."))]
 CANCEL = ("Cancellation by yatri","Requests must be sent in writing to {cancel_email}. Cancelled 90 days or more before the travel date: 75% refunded. Cancelled 60 to 89 days before: 50% refunded. Cancelled less than 60 days before travel, no-show, or after the yatra starts: no refund. Refunds are paid after 30 days of cancellation.")
