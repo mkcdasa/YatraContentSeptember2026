@@ -118,8 +118,9 @@ pcards = "".join(f'<div class="pcard" style="background:{c}"><b>{E(t)}</b><ul>' 
 page("Our Promise to Every Yatri", f'''{head("Our Promise","to Every Yatri")}<div class="ptrust"><b>{E(brand.YATRIS)}</b><span>{E(brand.LEGACY_SHORT)}</span></div>
 <p class="pby">{E(brand.TRUSTED)}</p><div class="pgrid">{pcards}</div>''')
 # ---------- more reasons (photo cards + comfort & safety points) ----------
+FOCUS = {"j_a41": "object-position:50% 0%"}  # keep faces in view on wide tiles
 def pics(L, cls="pics"):
-    return f'<div class="{cls}">' + "".join(f'<figure>{img(k if k.startswith("j_") else "p_"+k)}<figcaption>{t}</figcaption></figure>' for k, t in L) + "</div>"
+    return f'<div class="{cls}">' + "".join(f'<figure>{img(k if k.startswith("j_") else "p_"+k, style=FOCUS.get(k, ""))}<figcaption>{t}</figcaption></figure>' for k, t in L) + "</div>"
 mp = "".join(f"<li>{E(x)}</li>" for x in MORE_POINTS + (MORE_POINTS_HELI if P["key"] == "heli" else []))
 page("Why Yatra with ISKCON", f'''{head("More Reasons","to Yatra with Us")}{pics(MORE_CARDS[P["key"]], "pics p3 mrc")}
 <div class="card mrl"><h3 class="h3s">Comfort, safety &amp; care</h3><ul class="tick">{mp}</ul></div>''')
