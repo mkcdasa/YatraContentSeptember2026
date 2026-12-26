@@ -36,11 +36,12 @@ CARE_SHORT="24×7 medical support · Senior-citizen friendly · Travel insurance
 PREMIUM="Premium Yatra"
 PREMIUM_PKG="Premium Package"
 import os as _os
-STAMP_CSS="\n".join(l for l in open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),"..","assets","style.css")).read().split("\n") if l.startswith(".pstamp") or l.startswith(" "))
+STAMP_CSS="\n".join(l for l in open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),"..","assets","style.css")).read().split("\n") if l.startswith(".pstamp"))
 def stamp(main=PREMIUM_PKG, top="★", style="", bottom="★ ★ ★"):
-    "Round premium stamp; CSS .stamp in assets/style.css"
+    "Premium seal stamp (gold rosette + ribbons); CSS .pstamp in assets/style.css"
     import html as _h
-    return f'<div class="pstamp" style="{style}"><span class="st">{_h.escape(top)}</span><span class="sm">{_h.escape(main)}</span><span class="sx">{_h.escape(bottom)}</span></div>'
+    return (f'<div class="pstamp" style="{style}"><div class="pkr"></div><div class="pkb"></div><div class="pko"><div class="pki">'
+            f'<span class="pkt">{_h.escape(top)}</span><span class="pkm">{_h.escape(main)}</span><span class="pkx">{_h.escape(bottom)}</span></div></div></div>')
 GROUP_BATCH="Big group? Request a special batch on any dates of your choice"
 SENIOR="Senior-citizen friendly – special care for senior citizens"
 SATSANG="Lively satsang and katha · stories from the Puranas and Vedas · Q&A sessions · melodious bhajans · divine dance · Vedic games and prizes · sthala purana in multiple languages"
