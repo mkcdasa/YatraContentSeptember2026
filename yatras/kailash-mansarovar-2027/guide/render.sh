@@ -48,4 +48,8 @@ for p in $(python3 "$G/make_photo_posters.py"); do f=${p%%:*}; N=Kailash-Yatra-2
   node "$ENG/rposter.js" "$f" "$PD/$N.png" "$PD/$N.pdf"
   python3 -c "from PIL import Image;Image.open('$PD/$N.png').convert('RGB').save('$PD/$N.jpg',quality=90)"; rm "$PD/$N.png"
 done
+for p in $(python3 "$G/make_heli_posters.py"); do f=${p%%:*}; N=Kailash-Yatra-2027-Helicopter-Photo-Poster-${p#*:}
+  node "$ENG/rposter.js" "$f" "$PD/$N.png" "$PD/$N.pdf"
+  python3 -c "from PIL import Image;Image.open('$PD/$N.png').convert('RGB').save('$PD/$N.jpg',quality=90)"; rm "$PD/$N.png"
+done
 fi

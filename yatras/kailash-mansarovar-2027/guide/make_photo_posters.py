@@ -98,9 +98,14 @@ POSTERS.append(("Join-the-Family", f'<div style="position:absolute;inset:0;backg
     + '<div class="l">Our June 2026 yatris – one family on the path to Kailash</div><span class="pill">Next batches: May – September 2027</span></div>'
     + STAMP("font-size:14px;right:30px;top:700px") + BAR))
 
-names = []
-for i, (n, body) in enumerate(POSTERS, 1):
-    f = f"photo_{i:02d}.html"
-    open(f, "w").write(f'<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body><div class="po">{body}</div></body></html>')
-    names.append(f"{f}:{i:02d}-{n}")
-print(" ".join(names))
+def write(posters, prefix="photo"):
+    names = []
+    for i, (n, body) in enumerate(posters, 1):
+        f = f"{prefix}_{i:02d}.html"
+        open(f, "w").write(f'<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body><div class="po">{body}</div></body></html>')
+        names.append(f"{f}:{i:02d}-{n}")
+    return " ".join(names)
+
+
+if __name__ == "__main__":
+    print(write(POSTERS))
