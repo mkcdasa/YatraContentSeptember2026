@@ -42,3 +42,10 @@ fi
 cd "$B"; python3 "$G/make_gallery.py"; N=Kailash-Manasa-Sarovar-Yatra-2027-Pictures-Poster
 node "$ENG/rposter.js" gallery.html "$OD/$N.png" "$OD/$N.pdf"
 python3 -c "from PIL import Image;Image.open('$OD/$N.png').convert('RGB').save('$OD/$N.jpg',quality=90)"; rm "$OD/$N.png"
+# Photo posters from our own June 2026 yatra photos (no dates/prices) -> out/[no-price/]photo-posters/*.{jpg,pdf}
+if [ "${NOPRICE:-0}" != 1 ]; then cd "$B"; PD="$G/out/photo-posters"; mkdir -p "$PD"
+for p in $(python3 "$G/make_photo_posters.py"); do f=${p%%:*}; N=Kailash-Yatra-2027-Photo-Poster-${p#*:}
+  node "$ENG/rposter.js" "$f" "$PD/$N.png" "$PD/$N.pdf"
+  python3 -c "from PIL import Image;Image.open('$PD/$N.png').convert('RGB').save('$PD/$N.jpg',quality=90)"; rm "$PD/$N.png"
+done
+fi

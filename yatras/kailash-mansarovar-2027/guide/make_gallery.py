@@ -8,10 +8,10 @@ from brand import CONTACT, PHONE_SVG, HELI as HELI_SVG
 from content import EARLY, EMAIL
 E = html.escape
 # (image, caption, grid-area)
-PICS = [("kailash", "Mount Kailash", "a"), ("mansarovar2", "Lake Manasarovar", "b"), ("dolma", "Dolma La Pass", "c"),
-        ("southface", "Kailash South Face", "d"), ("dirapuk", "Dirapuk · North Face", "e"), ("chortens", "Prayer flags & chortens", "f"),
-        ("kora", "Kailash parikrama", "g"), ("gaurikund", "Gauri Kund", "h"), ("rakshastal", "Rakshas Tal", "i"),
-        ("kailash2", "Kailash darshan", "j"), ("darchen", "Darchen", "k"), ("karnali", "Karnali river valley", "l")]
+PICS = [("j_t11", "Mount Kailash", "a"), ("j_t12", "Lake Mansarovar", "b"), ("j_t3", "Dolma La Pass", "c"),
+        ("j_t5", "Our yatris at Kailash", "d"), ("j_a35", "Rudrabhishekam", "e"), ("j_t4", "Joy at Dolma La", "f"),
+        ("j_t8", "Kailash parikrama", "g"), ("j_a42", "Kirtan with our yatris", "h"), ("j_s7", "'I am a Kailashi'", "i"),
+        ("j_t9", "Mansarovar", "j"), ("j_s3", "Temple darshan", "k"), ("j_a36", "Our June 2026 group", "l")]
 tiles = "".join(f'<figure style="grid-area:{g}"><img src="img/{i}.jpg"><figcaption>{E(c)}</figcaption></figure>' for i, c, g in PICS)
 MONTHS = [("May", "#E65100"), ("June", "#C2185B"), ("July", "#6A1B9A"), ("August", "#00838F"), ("September", "#2E7D32")]
 months = "".join(f'<span style="background:{c}">{m}</span>' for m, c in MONTHS)

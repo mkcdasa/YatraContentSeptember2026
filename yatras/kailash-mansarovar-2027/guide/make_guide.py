@@ -74,7 +74,7 @@ P["stats"] = [(str(len(BATCH)), ("NRI batches" if NRIV else b)) if b == "Batches
 pages = []
 THEME = {"Our Promise to Every Yatri": "t1", "Welcome": "t1", "Why Yatra with ISKCON": "t1", "Glories of Kailash": "t1", "Highlights": "t1",
          "Package Price": "t2", "Package Details": "t2", "Add-on Services": "t2", "Batch Dates & Special Days": "t2",
-         "Journey at a Glance": "t3", "Day-wise Itinerary": "t3", "Kailash Parikrama": "t3", "The Yatra in Pictures": "t3",
+         "Journey at a Glance": "t3", "Day-wise Itinerary": "t3", "Kailash Parikrama": "t3", "The Yatra in Pictures": "t3", "Our Yatris – June 2026": "t3",
          "Spiritual Programme": "t4", "Inclusions & Exclusions": "t4", "Yatra Goodies": "t4"}
 def page(title, inner, sub=None):
     pages.append(f'''<div class="page {THEME.get(title, "t5")}"><div class="hdr"><div class="logo"><img src="brand/hkgt_logo.png"></div>
@@ -119,7 +119,7 @@ page("Our Promise to Every Yatri", f'''{head("Our Promise","to Every Yatri")}<di
 <p class="pby">{E(brand.TRUSTED)}</p><div class="pgrid">{pcards}</div>''')
 # ---------- more reasons (photo cards + comfort & safety points) ----------
 def pics(L, cls="pics"):
-    return f'<div class="{cls}">' + "".join(f'<figure>{img("p_"+k)}<figcaption>{t}</figcaption></figure>' for k, t in L) + "</div>"
+    return f'<div class="{cls}">' + "".join(f'<figure>{img(k if k.startswith("j_") else "p_"+k)}<figcaption>{t}</figcaption></figure>' for k, t in L) + "</div>"
 mp = "".join(f"<li>{E(x)}</li>" for x in MORE_POINTS + (MORE_POINTS_HELI if P["key"] == "heli" else []))
 page("Why Yatra with ISKCON", f'''{head("More Reasons","to Yatra with Us")}{pics(MORE_CARDS[P["key"]], "pics p3 mrc")}
 <div class="card mrl"><h3 class="h3s">Comfort, safety &amp; care</h3><ul class="tick">{mp}</ul></div>''')
@@ -136,7 +136,7 @@ page("Glories of Kailash", f'''{head("More Glories of","Kailash Manasa Sarovar")
 
 # ---------- 3 highlights ----------
 hl = "".join(f"<li>{E(x)}</li>" for x in HIGHLIGHTS[P["key"]])
-ph3 = "".join(f'<div class="hp">{img(k)}</div>' for k in (["kailash","mansarovar","dolma"] if P["key"]=="heli" else ["pashupatinath","mansarovar","dolma"]))
+ph3 = "".join(f'<div class="hp">{img(k)}</div>' for k in ["j_t11","j_t12","j_t4"])
 page("Highlights", f'''{head("Yatra","Highlights")}<div class="hlwrap"><ul class="tick star hl">{hl}</ul><div class="hphotos">{ph3}</div></div>''')
 
 # ---------- temples & holy places ----------
@@ -282,6 +282,8 @@ exp = "".join(f'<div class="exp"><div class="ic">{ICONS[i]}</div><span>{E(x)}</s
 why = "".join(f'<div class="why"><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in WHY if a not in ("Free orientation", "Family-like yatra"))
 sp_extra = ("<li><b>Special Rudrabhishekam and Rudra Homa at Pashupatinath</b>; special puja, sankalpa and archana at every temple, incl. ISKCON Kathmandu</li>" if P["key"]=="overland" else "<li><b>Special puja, sankalpa and archana</b> at <b>Bageshwari Shakti Peeth</b>, Nepalgunj</li>")
 # ---------- the yatra in pictures ----------
+for t1,t2,L in JUNE26:
+    page("Our Yatris – June 2026", f'''{head(t1,t2)}<p class="lead">From our own Kailash Manasa Sarovar Yatra, June 2026.</p>{pics([("j_"+k,c) for k,c in L], "pics p2")}''')
 if P["key"] == "heli":
     page("The Yatra in Pictures", f'''{head("The Yatra","in Pictures")}<p class="lead">From Nepalgunj by flight and helicopter to the Tibet border – the stays and the journey to Purang.</p>{pics(PICS_HELI, "pics p3")}''')
 page("The Yatra in Pictures", f'''{head("Lake Mansarovar","& the Faces of Kailash")}{pics(PICS_MSV, "pics p3 ps")}<h3 class="h3">The faces of Mount Kailash</h3>{pics(FACES, "pics p4")}''')
@@ -296,7 +298,7 @@ page("Spiritual Programme", f'''{head("Curated Special","Experiences")}
 <li>Special mantras and special havan at Kailash Manasarovar</li>
 <li>Yatra led by ISKCON leaders – monks, senior Swamijis and devotees</li>
 <li>“I am Kailashi” certificate at the award ceremony on the last day</li></ul></div>
-<div class="card"><h3 class="h3s">Curated experiences</h3><div class="exps">{exp}</div><div class="mom">{img("moments1")}</div></div></div>
+<div class="card"><h3 class="h3s">Curated experiences</h3><div class="exps">{exp}</div><div class="mom">{img("j_a35")}</div></div></div>
 <h3 class="h3">How we are different</h3><div class="whys">{why}</div>''')
 
 # ---------- inclusions ----------
@@ -348,7 +350,7 @@ page("Visa & Permit", f'''{head("Visa & Permit","for Foreign Passport Holders")}
 <div class="orient"><b>Free orientation before you decide</b><span>{E(ORIENT)} Call {CONTACT["phone"]} or write to {EMAIL}.</span></div>''')
 # ---------- health & season ----------
 page("Season, Health & Preparation", f'''{head("Season, Health","& Preparation")}
-<div class="hs"><div class="hsi">{img("kora")}</div><div class="card"><h3 class="h3s">Best season &amp; climate</h3><p>The best time for Mount Kailash is May to September, when the weather is favourable for travel and parikrama: clear skies, excellent visibility and day temperatures of 10°C to 18°C, while nights can drop to 0°C to –5°C. Snow melts in this period and the parikrama routes become more accessible and safer.</p></div></div>
+<div class="hs"><div class="hsi">{img("j_t5")}</div><div class="card"><h3 class="h3s">Best season &amp; climate</h3><p>The best time for Mount Kailash is May to September, when the weather is favourable for travel and parikrama: clear skies, excellent visibility and day temperatures of 10°C to 18°C, while nights can drop to 0°C to –5°C. Snow melts in this period and the parikrama routes become more accessible and safer.</p></div></div>
 <div class="card" style="margin-top:4mm"><h3 class="h3s">Altitude &amp; safety measures</h3><p>The Kailash region lies between 4,500 m and 5,645 m, where oxygen levels drop to 50–60%. Some yatris may feel mild altitude sickness – headache, breathlessness or fatigue. For your safety, medical fitness certificates are mandatory, 24×7 medical support and medical aid with oxygen are available and daily health monitoring is done; we also try to arrange a doctor to travel with the group. Senior citizens receive special care throughout.</p></div>
 <div class="card" style="margin-top:4mm"><h3 class="h3s">Preparation, clothing &amp; food</h3><p><b>We conduct online yoga preparation sessions with a yoga instructor for the 2 months before the yatra.</b> Begin preparing two months before the yatra: diet, yoga, a brisk 5 km walk daily, deep-breathing exercises and Anulom Vilom help the lungs. Proper cold-weather clothing, thermal wear and UV protection are essential. Only vegetarian meals are served, with safe drinking water at hotels, guest houses and authorised shops throughout the journey.</p></div>
 <div class="grid2" style="margin-top:4mm"><div class="card"><h3 class="h3s">Do's</h3><ul class="tick"><li>Activate international roaming on your mobile phone before departure</li><li>Carry your passport at all times</li><li>Drink plenty of water; walk slowly</li><li>Report any headache or breathlessness at once</li><li>Stay with the group and follow the guides at borders</li></ul></div>
