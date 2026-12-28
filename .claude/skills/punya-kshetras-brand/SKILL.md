@@ -1,16 +1,23 @@
 ---
 name: punya-kshetras-brand
-description: Create branded yatra marketing collateral for Punya Kshetras / Hare Krishna Golden Temple (ISKCON, Hyderabad) – A4 brochure PDFs, 1080×1350 WhatsApp/Instagram posters and no-timing yatri itinerary PDFs with Google Maps links and a meal plan – in English plus Telugu, Hindi, Kannada and Tamil. Uses the official logos, colours, fonts, phone/website/social call-to-action, Srila Prabhupada quote, "Why Punya Kshetras" points, terms and the team's content rules (all-inclusive pricing wording, pure-veg meals, daily rhythm). Use whenever someone asks for a yatra/pilgrimage/tour brochure, poster, flyer, itinerary PDF or translation for Punya Kshetras, Hare Krishna Golden Temple or HKM Hyderabad, even if they don't name the skill.
+description: Master skill for every Punya Kshetras / Hare Krishna Golden Temple / ISKCON Hyderabad (HKM Hyderabad) yatra – all branding (logos, colours, fonts, contact, watermark, premium stamp, standard highlights, terms) and the team's general rules, plus engines that build A4 guide/brochure PDFs, batch and photo posters, world-class social media posters (Instagram/Facebook/WhatsApp feed, square, story; Tailwind colour themes), yatri itinerary PDFs, no-price versions and Telugu/Hindi/Kannada/Tamil translations. Use whenever someone asks for a yatra, pilgrimage or tour brochure, guide, poster, flyer, social post, itinerary, WhatsApp text or translation for Punya Kshetras, Hare Krishna Golden Temple, HKGT, ISKCON or HKM Hyderabad, even if they don't name the skill.
 ---
 
-# Punya Kshetras yatra collateral
+# Punya Kshetras – master yatra skill
 
-Everything brand-related is fixed here, so every yatra looks and reads the same. Only the yatra content changes.
+One skill for every yatra. Branding and general rules live here; **yatra-specific facts never do** – they go in the yatra's own folder (`package.py` / `content.py`, `NOTES.md`).
 
-- `reference/brand.md`: logos, colours, fonts, contact and call-to-action details, page formats. **Read first.**
-- `reference/content-rules.md`: the team's rules on price wording, meals, timings, maps and translations. **Read before writing any content.**
+Read in this order:
+- `reference/master-playbook.md`: **the general playbook** – ISKCON-only branding, collateral set, photos, NRI, priced/no-price, translation process, QA, delivery, working style. **Read first.**
+- `reference/brand.md`: logos, colours, fonts, contact and call-to-action details, page formats.
+- `reference/content-rules.md`: price wording, meals, timings, maps, temples, wording rules. **Read before writing any content.**
+- `reference/social-posters.md`: senior-designer social poster system (Tailwind palette, 7 layouts, 6 themes, 3 formats) – `engine/social.sh`.
 - `engine/PACKAGE_SPEC.md`: every field of a yatra's `package.py`.
-- `examples/vaishno-devi-helicopter-4d/`: a complete worked example (3N/4D Vaishno Devi helicopter yatra, March 2027).
+- `examples/vaishno-devi-helicopter-4d/`: a complete worked example.
+
+Engine files: `build.sh` (guide + poster + itinerary, all languages), `social.sh` / `social.py` / `tw.py` (social posters), `i18n_fit.py` (fit fixes for translated custom HTML), `rposter.js` (any HTML → PNG/PDF at poster size), `brand.py` (all brand constants – never re-type them).
+
+Paths: in the content repo the skill is at `.claude/skills/punya-kshetras-brand/`; when installed as a plugin, use this SKILL.md's own folder as `<skill>` in the commands below.
 
 ## What you need from the team (ask only for what's missing)
 1. Yatra name, route, dates, duration, and the batch/registration-close date
@@ -28,9 +35,9 @@ Everything brand-related is fixed here, so every yatra looks and reads the same.
 5. **Content:** fill `package.py` (title, dates, price, kicker, highlights, day pages, inclusions/exclusions, flights, poster block, itinerary block). Brand constants (phone, websites, quote, Why us, terms) come from `engine/brand.py`. **Never re-type them in a package.** Use the `why`, `extra_terms`, `faq` overrides only for yatra-specific lines.
 6. **Build:**
    ```bash
-   bash .claude/skills/punya-kshetras-brand/engine/build.sh <workdir>            # English
-   bash .claude/skills/punya-kshetras-brand/engine/build.sh <workdir> te hi kn ta # + languages
-   NOPRICE=1 bash .claude/skills/punya-kshetras-brand/engine/build.sh <workdir> ... # no package amount: price box becomes "Limited Seats · Call for package details"
+   bash <skill>/engine/build.sh <workdir>            # English
+   bash <skill>/engine/build.sh <workdir> te hi kn ta # + languages
+   NOPRICE=1 bash <skill>/engine/build.sh <workdir> ... # no package amount: price box becomes "Limited Seats · Call for package details"
    ```
    Outputs go to `<workdir>/out/`: `<slug>-Brochure.pdf`, `-Poster.jpg/.png/.pdf`, `-Yatri-Itinerary.pdf`, and `out/<Language>/…`.
 7. **Check:** the build reports overflowing pages. Fix them by shortening text. Look at the cover, the price page and the poster PNG (`build/prev_brochure-NN.png`, `out/*Poster.png`). Grep the text for banned payment words and for places the team removed.
@@ -44,6 +51,12 @@ Everything brand-related is fixed here, so every yatra looks and reads the same.
 - Write all-inclusive wording only: never "group pays", "complimentary", "MAP", "pay at counter", "optional (book online)".
 - Say "probable" for restaurants and "as allotted" for anything a temple board controls.
 - If the team changes a fact (a place removed, a price, an Aarti arrangement), change it everywhere: brochure, poster, itinerary, translations, and any living doc, Excel sheet or SQL content made for that yatra.
+
+## Social posters
+```bash
+bash <skill>/engine/social.sh <workdir>   # <workdir>/social.py spec + <workdir>/img/
+```
+See reference/social-posters.md.
 
 ## Requirements
 python3 with `bs4` and `Pillow`, node, and Playwright with Chromium (present in Claude Code cloud sessions). `engine/package.json` must stay: it keeps the renderers CommonJS inside this ES-module repo.

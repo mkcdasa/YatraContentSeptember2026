@@ -67,5 +67,5 @@ These rules come from the Hare Krishna Golden Temple yatra team. They apply to e
 - Say "packed lunch" – no list of contents.
 - Every yatra is a **Premium Yatra**, senior-citizen friendly, and big groups can ask for a special batch on any dates.
 - Write ISKCON's full form (International Society for Krishna Consciousness) wherever space allows.
-- Kailash: Rudrabhishekam and the holy bath at Manasarovar are the headline moments – highlight them on every Kailash poster and PDF. Age limit 10–70 applies to Indian passport holders only; foreign passport holders have no age restriction. Porter for the 3-day parikrama: approx. ₹20,000, paid separately (shown in priced and no-price versions).
-- Don't print "ambulances are limited" or "Tibetan guides can stop a yatri's parikrama".
+- Each yatra's headline spiritual moments (e.g. a special abhishekam or holy bath) go on **every** poster and PDF of that yatra. Age limits apply only where the authorities set them, and say who they apply to (e.g. Indian vs foreign passport holders). Porter/pony charges are shown in both priced and no-price versions.
+- Don't print lines that frighten yatris without helping them (e.g. "ambulances are limited", "guides can stop your parikrama").

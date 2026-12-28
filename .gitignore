@@ -20,3 +20,4 @@ yatras/*/build/
 yatras/*/out/
 .handoff/.injected
 __pycache__/
+yatras/*/social-build/
