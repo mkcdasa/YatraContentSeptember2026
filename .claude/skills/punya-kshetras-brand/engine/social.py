@@ -113,6 +113,41 @@ html,body{margin:0;background:#000}
 .tk b{display:block;font:800 40px 'Playfair Display',serif;color:#be123c}.tk span{display:block;font:700 24px Montserrat,sans-serif;margin-top:6px;color:#44403c}
 .big{font:900 150px/0.92 'Playfair Display',serif;letter-spacing:-.03em;margin-top:26px}
 .big em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---- image-first: shared info blocks ---- */
+.mo{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.mo span{font:800 21px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:9px 16px;border-radius:999px}
+.rt{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rt>div{border-radius:24px;padding:14px 18px;display:flex;align-items:center;gap:14px;min-width:0}
+.rt i{font-style:normal;font-size:40px;flex:none}
+.rt small{display:block;font:800 18px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.rt b{display:block;font:800 44px/1.05 'Playfair Display',serif;white-space:nowrap}
+.rt em{display:block;font:600 16px Montserrat,sans-serif;font-style:normal;opacity:.8;white-space:nowrap}
+.tax{font:600 17px Montserrat,sans-serif;opacity:.8;text-align:center;margin-top:8px}
+/* classic */
+.cl-ph{position:absolute;left:44px;right:44px;overflow:hidden;z-index:2;
+       box-shadow:0 0 0 6px var(--bg0),0 0 0 9px var(--accent),0 24px 50px rgba(2,6,23,.45)}
+.cl-ph.arch{border-radius:520px 520px 30px 30px}.cl-ph.frame{border-radius:30px}
+.cl{position:absolute;left:52px;right:52px;z-index:10;text-align:center}
+.cl .ttl{margin:0;text-align:center}.cl .scr{margin-top:0}
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--accent);margin:10px 0 12px;font-size:20px}
+.orn:before,.orn:after{content:"";height:2px;width:140px;background:linear-gradient(90deg,transparent,var(--accent))}.orn:after{transform:scaleX(-1)}
+.cl .mo span{color:var(--accent);border:1.5px solid var(--glass-line);padding:7px 14px}
+.cl .rt>div{background:var(--glass);border:1.5px solid var(--glass-line);text-align:left}
+.cl .rt small{color:var(--accent)}
+/* trendy */
+.tr-sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,6,23,.55) 0%,rgba(2,6,23,0) 20%,rgba(2,6,23,0) 50%,rgba(2,6,23,.78) 80%)}
+.tr{position:absolute;left:40px;right:40px;z-index:10;color:#fff}
+.gl{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.32);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px)}
+.tr .mo span{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.35);backdrop-filter:blur(10px)}
+.tr .mo span.on{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.tr .rt>div{color:#fff}.tr .rt small{color:var(--accent2)}
+.tr .rt>div.solid{background:#fff;color:#0f172a;border:0}.tr .rt>div.solid small{color:#be123c}
+.huge{font:900 168px/0.86 'Playfair Display',serif;letter-spacing:-.03em;color:#fff;text-shadow:0 8px 40px rgba(2,6,23,.45)}
+.outl{color:var(--accent);font-family:'Great Vibes',cursive;font-weight:400;letter-spacing:0;line-height:1.1}
+.stk{position:absolute;z-index:12;background:var(--accent);color:var(--on-accent);border-radius:22px;padding:14px 22px;
+     font:800 24px/1.15 Montserrat,sans-serif;text-align:center;box-shadow:0 12px 30px rgba(2,6,23,.4)}
+.stk b{display:block;font:900 40px 'Playfair Display',serif}
 """
 
 # Fit: shrink text so nothing overflows the canvas, its box, the footer or the round stamp (works for every language).
@@ -121,7 +156,7 @@ FIT = """window.__fit=document.fonts.ready.then(()=>{
  const txt=e=>[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());
  const ft=P.querySelector('.ft'),fb=ft?ft.getBoundingClientRect().top-24:R.bottom-24;
  // footer: one line, shrink the Book Now pill until the card fits
- if(ft){const c=ft.querySelector('.cta');let g=0;while(ft.scrollWidth>ft.clientWidth+1&&g++<40&&fs(c)>14)c.style.fontSize=(fs(c)-1)+'px';}
+ if(ft){const c=ft.querySelector('.cta'),w=ft.querySelector('.web'),t=ft.querySelector('.tel');const over=()=>{const kids=[...ft.children].map(x=>x.getBoundingClientRect());return ft.scrollWidth>ft.clientWidth+1||kids.some((r,i)=>i&&r.left<kids[i-1].right+14);};let g=0;while(over()&&g++<40&&fs(w)>12)w.style.fontSize=(fs(w)-1)+'px';g=0;while(over()&&g++<40&&fs(c)>18)c.style.fontSize=(fs(c)-1)+'px';g=0;while(over()&&g++<40&&fs(t)>30)t.style.fontSize=(fs(t)-1)+'px';}
  // titles: at most data-fit lines and never wider than their box
  for(const e of P.querySelectorAll('[data-fit]')){const n=+e.dataset.fit;let k=0;
   const lh=()=>parseFloat(getComputedStyle(e).lineHeight)||fs(e)*1.1;
@@ -249,28 +284,121 @@ def L_offer(p, W, H, T, B):
             + (f'<div class="tk"><b>{E(tk[0])}</b><span>{E(tk[1])}</span></div>' if tk else "") + '</div>')
 
 
+def months(p, on=()):
+    return '<div class="mo">' + "".join(f'<span class="{"on" if i in on else ""}">{E(x)}</span>' for i, x in enumerate(p["months"])) + '</div>'
+
+
+def routes(p, solid=()):
+    return '<div class="rt">' + "".join(
+        f'<div class="{"solid" if i in solid else "gl"}"><i>{E(r[0])}</i><span><small>{E(r[1])}</small><b>{E(r[2])}</b>'
+        f'{f"<em>{E(r[3])}</em>" if len(r) > 3 and r[3] else ""}</span></div>' for i, r in enumerate(p["routes"])) + '</div>'
+
+
+def L_classic(p, W, H, T, B):
+    "Image-first classic: framed / arched photo on a rich background, serif title, months, two route prices."
+    ftop = B + 108 + 32 + 26                      # space kept for the footer card
+    info = 330 if H > 1100 else 300               # height of the text block under the photo
+    ph_top, ph_bot = T + 128, H - ftop - info
+    return (f'<div class="cl-ph {p.get("frame", "arch")}" style="top:{ph_top}px;height:{ph_bot - ph_top}px">{img(p["photo"], p.get("pos", "50% 50%"))}</div>'
+            f'<div class="stack up cl" style="top:{ph_bot + 22}px;bottom:{ftop}px;display:flex;flex-direction:column;justify-content:space-between">'
+            f'<div><div class="ttl" data-fit="1" style="font-size:{p.get("title_px", 78)}px">{E(p["title"])}</div>'
+            + (f'<div class="scr" data-fit="1" style="font-size:46px">{E(p["script"])}</div>' if p.get("script") else "")
+            + f'<div class="orn">✦ {E(p.get("ornament", ""))} ✦</div>{months(p)}</div>'
+            f'<div>{routes(p)}' + (f'<div class="tax">{E(p["tax"])}</div>' if p.get("tax") else "") + '</div></div>')
+
+
+def L_trendy(p, W, H, T, B):
+    "Image-first trendy: full-bleed photo; look = glass | bold | sticker."
+    look = p.get("look", "glass"); ftop = B + 108 + 32 + 20
+    out = img(p["photo"], p.get("pos", "50% 50%")) + '<div class="tr-sh"></div>'
+    if look == "bold":
+        out += (f'<div class="stack tr" style="top:{T + 150}px">' + (f'<span class="kick">{E(p["kicker"])}</span>' if p.get("kicker") else "")
+                + f'<div class="huge" data-fit="1" style="margin-top:14px">{E(p["title"])}</div>'
+                + (f'<div class="huge outl" data-fit="1" style="font-size:120px">{E(p["title2"])}</div>' if p.get("title2") else "") + '</div>')
+    else:
+        out += (f'<div class="stack tr" style="top:{T + 150}px">' + (f'<span class="kick">{E(p["kicker"])}</span>' if p.get("kicker") else "")
+                + f'<div class="ttl shadow" data-fit="1" style="font-size:{p.get("title_px", 104)}px;margin-top:14px">{E(p["title"])}</div>'
+                + (f'<div class="scr shadow" data-fit="1">{E(p["script"])}</div>' if p.get("script") else "") + '</div>')
+    if look == "sticker":
+        st = p.get("sticker", ("", ""))
+        out += f'<div class="stk" style="right:52px;top:{int(H * .47)}px;transform:rotate(-6deg)"><b>{E(st[0])}</b>{E(st[1])}</div>'
+    solid = (0, 1) if look == "sticker" else ()
+    panel = "gl" if look == "glass" else ""
+    out += (f'<div class="stack up tr {panel}" style="bottom:{ftop}px;{"border-radius:30px;padding:20px 20px 16px" if panel else ""}">'
+            f'{months(p, on=range(9) if look == "bold" else ())}<div style="height:14px"></div>{routes(p, solid)}'
+            + (f'<div class="tax">{E(p["tax"])}</div>' if p.get("tax") else "") + '</div>')
+    return out
+
+
 LAYOUTS = {k[2:]: v for k, v in globals().items() if k.startswith("L_")}
 
 
-def page(p, yatra):
+# ---- Translation ----------------------------------------------------------------------------------------
+TEXT_KEYS = {"months", "routes", "tax", "ornament", "title2", "sticker", "kicker", "title", "script", "line", "chips", "points", "price", "quote", "source", "number", "label",
+             "dates", "note", "big", "ticket", "stamp", "footer"}
+LANG_NAMES = {"te": "Telugu", "hi": "Hindi", "kn": "Kannada", "ta": "Tamil"}
+
+
+def strings(m):
+    "Every visible English string of a spec (order kept, no duplicates) – the list to translate."
+    out = [brand.CTA, brand.PREMIUM_PKG, getattr(m, "YATRA", "")]
+    def walk(v):
+        if isinstance(v, str): out.append(v)
+        elif isinstance(v, (list, tuple)): [walk(x) for x in v]
+        elif isinstance(v, dict): [walk(x) for x in v.values()]
+    for p in m.POSTERS:
+        for k, v in p.items():
+            if k in TEXT_KEYS: walk(v)
+    return [s for s in dict.fromkeys(out) if s and s.strip() and any(c.isalpha() for c in s)]
+
+
+def translate(m, tr):
+    "Apply an {English: translation} dict to the spec, brand CTA and stamp text. Missing strings stay English."
+    t = lambda s: tr.get(s, s) if isinstance(s, str) else s
+    def walk(v):
+        if isinstance(v, str): return t(v)
+        if isinstance(v, list): return [walk(x) for x in v]
+        if isinstance(v, tuple): return tuple(walk(x) for x in v)
+        if isinstance(v, dict): return {k: walk(x) for k, x in v.items()}
+        return v
+    m.POSTERS = [{k: (walk(v) if k in TEXT_KEYS else v) for k, v in p.items()} for p in m.POSTERS]
+    m.YATRA = t(getattr(m, "YATRA", ""))
+    brand.CTA = t(brand.CTA); brand.PREMIUM_PKG = t(brand.PREMIUM_PKG)
+
+
+def page(p, yatra, lang="en"):
     W, H = SIZES[p.get("size", "feed")]; T, B = SAFE[p.get("size", "feed")]
     t = THEMES[p.get("theme", "midnight")]
     body = LAYOUTS[p["layout"]](p, W, H, T, B)
-    return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"><style>{CSS}</style></head>'
+    fonts = ""
+    if lang != "en":
+        import i18n
+        fonts = i18n.fontcss(lang, "").replace("format('woff2');", "format('woff2');size-adjust:90%;")
+    return (f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"><style>{CSS}{fonts}</style></head>'
             f'<body><div class="po" style="width:{W}px;height:{H}px;{theme_css(t)}">{body}{header(T + 36)}{stamp(p, T + 150)}'
             f'{footer(B + 32, p.get("footer", yatra))}</div><script>{FIT}</script></body></html>')
 
 
-def main(spec):
+def main(spec, lang="en"):
     s = importlib.util.spec_from_file_location("spec", spec); m = importlib.util.module_from_spec(s); s.loader.exec_module(m)
+    i18n_dir = os.path.join(os.path.dirname(spec), "i18n")
+    if lang == "extract":
+        os.makedirs(i18n_dir, exist_ok=True)
+        json.dump(strings(m), open(f"{i18n_dir}/social_en.json", "w"), ensure_ascii=False, indent=0)
+        print(len(strings(m)), "strings ->", f"{i18n_dir}/social_en.json"); return
+    if lang != "en":
+        tr = json.load(open(f"{i18n_dir}/social_{lang}.json"))
+        miss = [x for x in strings(m) if x not in tr]
+        if miss: print(f"TRANSLATION MISSING ({lang}):", miss)
+        translate(m, tr)
     names = []
     for i, p in enumerate(m.POSTERS, 1):
         n = f'{i:02d}-{p["name"]}'
-        open(f"social_{n}.html", "w").write(page(p, getattr(m, "YATRA", "")))
+        open(f"social_{n}.html", "w").write(page(p, getattr(m, "YATRA", ""), lang))
         names.append((n, *SIZES[p.get("size", "feed")]))
     json.dump(names, open("social_list.json", "w"))
     print("\n".join(f"{n} {w}x{h}" for n, w, h in names))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else "en")

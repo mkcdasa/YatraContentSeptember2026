@@ -4,10 +4,14 @@ Instagram / Facebook / WhatsApp posters built by `engine/social.py`. Every colou
 
 ## Build
 ```bash
-bash .claude/skills/punya-kshetras-brand/engine/social.sh <workdir>     # reads <workdir>/social.py
+bash <skill>/engine/social.sh <workdir>                  # English, reads <workdir>/social.py
+bash <skill>/engine/social.sh <workdir> te hi kn ta      # + Telugu, Hindi, Kannada, Tamil
+bash <skill>/engine/social.sh <workdir> extract          # writes <workdir>/i18n/social_en.json (strings to translate)
+SPEC=path/to/other_spec.py bash <skill>/engine/social.sh <workdir> ...   # a second spec (use a different <workdir>: the build folder is per workdir)
 ```
+Translations live next to the spec: `i18n/social_<lang>.json` = {"English": "translation"}; one subagent per language, reuse the yatra guide's approved terms; the build prints `TRANSLATION MISSING` for gaps. Languages render to `out/social/<Language>/<PREFIX>-<Language>-NN-Name.*`. Indic fonts and size-adjust are added automatically; the footer shrinks the website line first, then Book Now, so long yatra names never collide with the phone.
 Photos go in `<workdir>/img/`. Output: `<workdir>/out/social/<PREFIX>-NN-Name.jpg` + `.pdf` (PDF page = poster size).
-Worked example: `yatras/kailash-mansarovar-2027/social.py` in the content repo (10 posters, every layout and format).
+Worked examples in the content repo: `yatras/kailash-mansarovar-2027/social.py` (10 posters, every info layout) and `social_photo.py` (10 image-first classic + trendy posters with branding, both route prices and the season months), each in 5 languages.
 
 Spec file:
 ```python
@@ -33,6 +37,8 @@ POSTERS = [dict(name="Hero", layout="hero", theme="midnight", size="feed", photo
 | `stat` | one big number (10,000+, 12 Days, 63 countries) + 3-photo strip | number, label, line, kicker, photos |
 | `quote` | Srila Prabhupada / scripture quote with round portrait | quote, source, photo, kicker |
 | `dates` | batch calendar cards; gold card = special (full moon) | dates=[(weekday, "13 May", "Full moon", True)], cols, note |
+| `classic` | **image-first classic**: photo in an arch (`frame="arch"`) or gold-ruled frame (`frame="frame"`) ~55 % of the poster, serif title + script, ornament line, month chips, two route price tiles, tax line | photo, pos, frame, title, script, ornament, months, routes=[(emoji, label, price, note)], tax |
+| `trendy` | **image-first trendy**: full-bleed photo; `look="glass"` (frosted price panel), `"bold"` (huge title + gold script second line, gold month pills), `"sticker"` (rotated badge + white price tiles) | photo, pos, look, kicker, title, script / title2, sticker=(big, small), months, routes, tax |
 | `offer` | early bird / limited seats, ticket-shaped coupon | big ("Early [bird] offer" – brackets = gradient word), line, ticket=(head, sub), photo (dimmed bg) |
 
 Every poster gets automatically: logo row (HKGT · ISKCON Global · Punya Kshetras on white pills), the round premium stamp (`stamp=` dict with main/top/bottom, or `stamp=False` on photo-proof and quote posters), the footer card (Book Now · phone · website · yatra line) and fit-to-box text shrinking for every language.
@@ -47,6 +53,9 @@ Every poster gets automatically: logo row (HKGT · ISKCON Global · Punya Kshetr
 | `saffron` | orange-50 → amber-100 (light) | rose-700 | quotes, scripture, soft |
 | `lotus` | rose-50 → pink-100 → fuchsia-100 (light) | fuchsia-700 | festive, family, dates |
 Add a theme by adding a dict in `THEMES` – Tailwind tokens only.
+
+## Image-first posters (the team's favourite brief)
+"Less text, more image" + mandatory branding + price + season + routes → use `classic` / `trendy`. Every one carries: 3 logos, premium stamp, watermark, footer CTA; months of the season as chips; one price tile per route (from the yatra content file) with the tax line. Make a campaign of ~4 classic + ~4 trendy feed posters plus a story and a square; vary themes and photos; only high-res photos (≥1600 px wide) full-bleed; crop camera date stamps.
 
 ## Design rules (world-class, low text)
 1. **One message per poster.** One headline (≤ 4 words if possible), one support line, max 4 points or 4 chips. Everything else lives in the PDF guide.
