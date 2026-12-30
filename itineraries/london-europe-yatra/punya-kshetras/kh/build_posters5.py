@@ -84,7 +84,7 @@ def build(pal="Teal-Amber"):
             f'<div class="un"><b>{len(A["unesco"])} UNESCO World Heritage Sites on this tour</b><div>{un}</div></div></div>'
             f'<div class="ft"><div class="pr"><small>ALL-INCLUSIVE · PER PERSON</small><b>{E(PK["price"])}</b><span>+ 5% GST + 2% TCS · flights &amp; visas incl.</span></div>'
             f'<span class="bk">Book Now →</span><span class="ph">{ic(I["phone"], "#F6D58B", 2)}{C["phone"]}</span>'
-            f'<span class="web">{C["web1"]}<br>{C["web2"]}<br>17 Apr – 2 May 2027</span></div>')
+            f'<span class="web">{C["web1"]}<br>{C["web2"]}<br>14 – 29 Apr 2027</span></div>')
     html = f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS.replace("%(vars)s", PALETTES[pal].replace("%", "%%")) % K.FONTS}</style></head><body><div class="po">{body}</div></body></html>'
     open(os.path.join(HERE, f"p5_headline_{pal}.html"), "w").write(html)
     print("wrote", pal)

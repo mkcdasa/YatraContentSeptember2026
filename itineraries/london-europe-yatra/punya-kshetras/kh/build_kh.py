@@ -135,7 +135,7 @@ def departure():
 {title("DEPARTURE DATE", "FROM HYDERABAD & BANGALORE")}
 <div class="sub2">London &amp; Europe Grand Tour · Group Departure</div>
 <div class="card datebox"><div class="mon">APRIL – MAY 2027</div>
-<div class="dates2"><div><small>Departure</small><b>Sat 17 April</b></div><div class="arrow">→</div><div><small>Return</small><b>Sun 2 May</b><em>landing Mon 3 May</em></div></div>
+<div class="dates2"><div><small>Departure</small><b>Wed 14 April</b></div><div class="arrow">→</div><div><small>Return</small><b>Thu 29 April</b><em>landing Fri 30 April</em></div></div>
 <div class="dur">{E(PK["duration"])} · 8 Countries</div></div>
 <div class="card flights"><div class="ch">{ic(I["plane"],"#F28C28")} Flights · booked by us</div>{fl}</div>
 <div class="pillh">Why travel with us?</div>
@@ -319,7 +319,7 @@ def why():
 <div><img src="{rel(os.path.join(mo,"moments2.jpg"))}"><span>Travellers with Punya Kshetras</span></div></div>''', cls="whyp")
 
 # ---------- payments ----------
-VISA = [("Passport", "valid 3+ months after 3 May 2027, 2 blank pages, plus old passports"),
+VISA = [("Passport", "valid 3+ months after 30 April 2027, 2 blank pages, plus old passports"),
         ("Photos", "35 × 45 mm, white background, 2 copies (Schengen size)"),
         ("Income-tax returns", "ITR-V for the last 3 financial years"),
         ("Bank statement", "last 3 months, sealed and signed by the bank"),

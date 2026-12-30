@@ -55,13 +55,17 @@ EXTRA = """
 .uc em{font-style:normal;font:700 12px Montserrat;margin-top:8px;color:var(--g2)}
 """
 
-PRICE = "₹4,60,000"
+PRICE = "₹5,49,000"
 
 def flights():
     pl = ic(I["plane"], "#fff")
-    return (f'<div class="fb"><div class="fx"><span class="fic">{pl}</span><div><small>ARRIVE</small><b>London Heathrow</b><span>before 6:30 PM · 17 Apr 2027</span></div></div>'
-            f'<div class="fx"><span class="fic dep">{pl}</span><div><small>DEPART</small><b>Milan Malpensa</b><span>after 11 AM · 2 May 2027</span></div></div>'
-            f'<div class="fj"><b>{ic(I["globe"], "#F6D58B")}JOIN FROM ANYWHERE IN THE WORLD</b><span>Need flights? We book at the actual fare on your booking day.</span><span class="fn">Return fare approx. ₹80,000 as of Nov 2026 · fares change daily</span></div></div>')
+    if BR == "bhakti":  # Bhakti Yatra creatives name no departure city or airline
+        out, home, via = "India → London Heathrow", "Milan Malpensa → India", "Economy group fares · details shared at booking"
+    else:
+        out, home, via = "Hyderabad &amp; Bangalore → London", "Milan → Hyderabad &amp; Bangalore", "Emirates via Dubai · Etihad via Abu Dhabi"
+    return (f'<div class="fb"><div class="fx"><span class="fic">{pl}</span><div><small>FLY OUT</small><b>Wed 14 Apr 2027</b><span>{out}</span></div></div>'
+            f'<div class="fx"><span class="fic dep">{pl}</span><div><small>FLY HOME</small><b>Thu 29 Apr 2027</b><span>{home}</span></div></div>'
+            f'<div class="fj"><b>{ic(I["globe"], "#F6D58B")}INTERNATIONAL FLIGHTS INCLUDED</b><span>{via}</span><span class="fn">UK &amp; Schengen visas also included</span></div></div>')
 
 def page(pal, body, cls=""):
     css = (P.CSS + EXTRA).replace("%(vars)s", PALETTES[pal].replace("%", "%%")) % K.FONTS
@@ -85,12 +89,12 @@ def logos():
 
 def footer():
     if BR == "bhakti":
-        return (f'<div class="ft"><div class="pr"><small>TOUR COST · PER PERSON</small><b>{PRICE}</b><span>Incl. UK &amp; Schengen visas</span><span>+ GST &amp; TCS · flights extra</span></div>'
+        return (f'<div class="ft"><div class="pr"><small>TOUR COST · PER PERSON</small><b>{PRICE}</b><span>Incl. flights &amp; UK/Schengen visas</span><span>+ 5% GST &amp; 2% TCS</span></div>'
                 f'<span class="bk">Book Now →</span><span class="ph ph2">{ic(I["phone"], "#F6D58B", 2)}<span>+91 72248 64316<br>+91 92570 45200</span></span>'
-                f'<span class="web">Bhakti Yatra · HKM Indore<br>FB · Instagram · YouTube: <b>Bhaktiyatra</b><br>17 Apr – 2 May 2027</span></div>')
-    return (f'<div class="ft"><div class="pr"><small>TOUR COST · PER PERSON</small><b>{PRICE}</b><span>Incl. UK &amp; Schengen visas</span><span>+ GST &amp; TCS · flights extra</span></div>'
+                f'<span class="web">Bhakti Yatra · HKM Indore<br>FB · Instagram · YouTube: <b>Bhaktiyatra</b><br>14 – 29 Apr 2027</span></div>')
+    return (f'<div class="ft"><div class="pr"><small>TOUR COST · PER PERSON</small><b>{PRICE}</b><span>Incl. flights &amp; UK/Schengen visas</span><span>+ 5% GST &amp; 2% TCS</span></div>'
             f'<span class="bk">Book Now →</span><span class="ph">{ic(I["phone"], "#F6D58B", 2)}{C["phone"]}</span>'
-            f'<span class="web">{C["web1"]}<br>{C["web2"]}<br>17 Apr – 2 May 2027</span></div>')
+            f'<span class="web">{C["web1"]}<br>{C["web2"]}<br>14 – 29 Apr 2027</span></div>')
 
 def countries(pal):
     w3 = "".join(f'<div class="wc"><div class="ph"><img src="{IMG(k)}"><span>{E(b)}</span></div><b>{E(t)}</b></div>' for k, t, b in ICONS3)
@@ -109,7 +113,7 @@ def unesco(pal):
     tiles = "".join(f'<div class="ut"><img src="{IMG(k)}"><i>{n}</i><div><b>{E(t)}</b><small>{E(c)}</small></div></div>'
                     for n, (k, t, c) in enumerate(UNESCO, 1))
     names = " · ".join(E(c) for c, _ in A["countries"])
-    tiles += f'<div class="uc"><b>8 Countries<br>{TOTAL} Attractions</b><span>{names}</span><em>16 days · 17 Apr – 2 May 2027</em></div>'
+    tiles += f'<div class="uc"><b>8 Countries<br>{TOTAL} Attractions</b><span>{names}</span><em>16 days · 14 – 29 Apr 2027</em></div>'
     body = (logos() + f'<div class="hd u"><div class="sc">London &amp; Europe Grand Tour</div>'
             f'<div class="big"><span class="n">8</span> COUNTRIES · <span class="n">{TOTAL}</span> ATTRACTIONS</div>'
             f'<div class="big"><span class="n">{len(UNESCO)}</span> UNESCO WORLD HERITAGE SITES</div>'

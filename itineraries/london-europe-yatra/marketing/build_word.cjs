@@ -72,9 +72,9 @@ children.push(
   new Paragraph({ spacing: { before: BHAKTI ? 0 : 1800, after: 120 }, alignment: AlignmentType.CENTER, children: [t(BHAKTI ? 'HARE KRISHNA MOVEMENT INDORE PRESENTS' : 'HARE KRISHNA GOLDEN TEMPLE · HYDERABAD', { color: GOLD, bold: true, size: 22, characterSpacing: 40 })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 80 }, children: [t('London Europe Yatra 2027', { font: 'Georgia', bold: true, size: 64, color: MAROON })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 400 }, children: [t('Detailed itinerary and yatri information', { font: 'Georgia', italics: true, size: 30, color: MUTED })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 100 }, children: [t('17 April – 2 May 2027 · 15 nights / 16 days', { bold: true, size: 30, color: SAFFRON })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 100 }, children: [t('14 – 29 April 2027 · 15 nights / 16 days', { bold: true, size: 30, color: SAFFRON })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 600 }, children: [t(D.yatra.countries.join(' · '), { size: 22 })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 60 }, children: [t(BHAKTI ? `${D.price.base} per person, including international flights` : `${D.price.base} per person, including UK & Schengen visas`, { bold: true, size: 32, color: MAROON })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 60 }, children: [t(`${D.price.base} per person, including flights & visas`, { bold: true, size: 32, color: MAROON })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 900 }, children: [t('+ 5% GST + 2% TCS (TCS refunded or credited through your income-tax return)', { size: 20, color: MUTED })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 60 }, children: [t(D.yatra.organiser, { size: 20 })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, children: [t(D.yatra.contact, { size: 20, bold: true })] }),
@@ -93,20 +93,20 @@ children.push(h1('Contents'),
 children.push(h1('1. The yatra at a glance'),
   p('A 16-day pilgrimage and sightseeing tour with Hare Krishna devotees through eight countries. The group takes darshan at ten ISKCON temples, visits the Akshaya Patra kitchen in Watford, and sees the great sights of London, Paris, the Netherlands, Switzerland and Italy. All meals are Satvik prasadam, and the group travels together by private coach with a tour manager.'),
   kv([
-    ['Dates', '17 April – 2 May 2027 (15 nights / 16 days)'],
+    ['Dates', '14 – 29 April 2027 (15 nights / 16 days)'],
     ['Countries', D.yatra.countries.join(', ')],
     ['Route', 'London (3 nights) → Eurostar under the Channel → Paris (2) → Brussels → Amsterdam → Cologne → Black Forest (Titisee) → Zurich → Interlaken → Milan → Venice-Mestre → Rome → Pisa → Milan Malpensa. Private coaches throughout, with the Eurostar to Paris and the Luzern–Interlaken Express train to Interlaken.'],
-    BHAKTI ? ['Flights', 'International flights included (into London Heathrow; home from Milan Malpensa)'] : ['Flights', 'Join from anywhere in the world: reach London Heathrow before 18:30 on 17 April 2027; fly home from Milan Malpensa after 11:00 on 2 May 2027. Flights are not included; we can book them for you at the actual fare.'],
+    BHAKTI ? ['Flights', 'International flights included (into London Heathrow; home from Milan Malpensa)'] : ['Flights', 'International flights included: Hyderabad and Bangalore → London Heathrow on Wed 14 April 2027; Milan Malpensa → Hyderabad and Bangalore on Thu 29 April 2027 (landing early on Fri 30 April).'],
     ['Temples', D.temples.join(', ')],
-    ['Yatra amount', BHAKTI ? `${D.price.base} per person, including international flights, + 5% GST + 2% TCS` : `${D.price.base} per person, including UK & Schengen visas, + 5% GST + 2% TCS (international flights extra)`],
-    ['Meals', 'Breakfast, lunch and dinner every day: Satvik prasadam, no onion or garlic. Ekadasi meals on 17 April and 2 May.'],
+    ['Yatra amount', BHAKTI ? `${D.price.base} per person, including international flights and UK & Schengen visas, + 5% GST + 2% TCS` : `${D.price.base} per person, including international flights and UK & Schengen visas, + 5% GST + 2% TCS`],
+    ['Meals', 'Breakfast, lunch and dinner every day: Satvik prasadam, no onion or garlic. Ekadasi meals on Kamada Ekadasi (17 April).'],
     ['Organiser', `${D.yatra.organiser}. ${D.yatra.contact}`],
   ]),
 );
 
 // ---------------------------------------------------------------- 2. price
 children.push(h1('2. Yatra amount, inclusions and exclusions'),
-  p([t(BHAKTI ? `${D.price.base} per person, including international flights` : `${D.price.base} per person, including UK & Schengen visas`, { bold: true }), t(BHAKTI ? ', plus 5% GST and 2% TCS.' : ', plus 5% GST and 2% TCS. International flights are extra.')]),
+  p([t(`${D.price.base} per person, including international flights and UK & Schengen visas`, { bold: true }), t(', plus 5% GST and 2% TCS.')]),
   table([6000, W - 6000], ['What you pay (per person)', 'Amount'], [
     ['Yatra amount', D.price.base], ['GST 5%', D.price.gst], ['Sub-total', D.price.subtotal],
     ['TCS 2% (refunded or credited through your income-tax return)', D.price.tcs],
@@ -121,8 +121,8 @@ children.push(h1('2. Yatra amount, inclusions and exclusions'),
 const flightRows = [];
 for (const d of [D.days[0], D.days[15]]) for (const r of d.rows) if (r.what.startsWith('Flight') || /EY 82|EY 232|EK 102|EK 524/.test(r.detail)) flightRows.push([dayDate(d), r.time, r.detail]);
 children.push(h1('3. Flights'),
-  p(BHAKTI ? 'International flights are included in the yatra amount (economy, group fares). Flight details are shared at booking.' : 'International flights are not included, so you can join from anywhere in the world. Arrive at London Heathrow before 18:30 on Saturday 17 April 2027, and book your return from Milan Malpensa for after 11:00 on Sunday 2 May 2027.'),
-  ...(BHAKTI ? [] : [p('Need help with flights? We book them at the actual fare on the day you ask. Onward and return together were about ₹80,000 as of November 2026, but fares change every day, so the price is whatever the airline charges on your booking day. The suggested group flights below fit the timings; flight numbers and times may change. Times are local.')]),
+  p(BHAKTI ? 'International flights are included in the yatra amount (economy, group fares). Flight details are shared at booking.' : 'International flights are included in the yatra amount (economy, group fares): out on Wednesday 14 April 2027 to London Heathrow, back on Thursday 29 April 2027 from Milan Malpensa, landing in India early on Friday 30 April.'),
+  ...(BHAKTI ? [] : [p('The shortlisted group flights are below. Flight numbers and times are re-confirmed at ticketing. Times are local.')]),
   table([2000, 1500, W - 3500], ['Date', 'Time', 'Flight'], flightRows),
 );
 
@@ -237,7 +237,7 @@ const doc = new Document({
   numbering: { config: [{ reference: 'bul', levels: [{ level: 0, format: LevelFormat.BULLET, text: '•', alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 400, hanging: 260 } } } }] }] },
   sections: [{
     properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1000, bottom: 1000, left: 1020, right: 1020 } }, titlePage: true },
-    headers: { default: new Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [t('London Europe Yatra 2027 · 17 April – 2 May 2027', { size: 16, color: MUTED })] })] }) },
+    headers: { default: new Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [t('London Europe Yatra 2027 · 14 – 29 April 2027', { size: 16, color: MUTED })] })] }) },
     footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [t(`${B.footer_org} · ${B.phone} · page `, { size: 16, color: MUTED }), new TextRun({ children: [PageNumber.CURRENT], size: 16, color: MUTED, font: FONT })] })] }) },
     children,
   }],

@@ -90,7 +90,7 @@ def readme(wb):
                 "Hare Krishna! Everything here can be edited. Durations and daily km recalculate automatically.")
     rows = [
         ("Yatra", f"{D.YATRA['title']} {D.YATRA['subtitle']}"),
-        ("Dates", D.YATRA["dates"] + ". Out: Bangalore EY 233/EY 63 via Abu Dhabi (LHR 12:45) and Hyderabad EK 527/EK 3 via Dubai (LHR T3 18:40) on 17 Apr. Back on 2 May: Hyderabad EK 102 Malpensa 11:30 → Dubai → EK 524 Hyderabad 03:05; Bangalore EY 82 Malpensa 11:40 → Abu Dhabi → EY 232 Bangalore 03:15 (3 May)."),
+        ("Dates", D.YATRA["dates"] + ". Out: Bangalore EY 233/EY 63 via Abu Dhabi (LHR 12:45) and Hyderabad EK 527/EK 3 via Dubai (LHR T3 18:40) on Wed 14 Apr. Back on Thu 29 Apr: Hyderabad EK 102 Malpensa 11:30 → Dubai → EK 524 Hyderabad 03:05; Bangalore EY 82 Malpensa 11:40 → Abu Dhabi → EY 232 Bangalore 03:15 (Fri 30 Apr). Flight numbers and times to be re-confirmed for the new dates."),
         ("Countries", ", ".join(D.YATRA["countries"])),
         ("Organised by", D.YATRA["organiser"]),
         ("Contact", D.YATRA["contact"]),
@@ -99,7 +99,7 @@ def readme(wb):
         ("Meals", "Breakfast: hotel (complimentary). Lunch: Indian restaurant or ISKCON temple prasadam near the sightseeing. Dinner: at the hotel (Satvik menu pre-agreed or an Indian caterer delivering). The 'Provided by' column names the provider for every meal."),
         ("Distances & times", "Coach estimates from route knowledge, NOT live Google Maps results. Click the 'Route' link on each movement to verify km and time, then overwrite the numbers. Coaches are slower than cars."),
         ("Time zones", "Times are local. UK = BST (IST − 4:30). Continent = CEST (IST − 3:30). Abu Dhabi = GST (IST − 1:30). Flight and Eurostar rows show local clock times; their Duration is the real elapsed time."),
-        ("Ekadasi", "Kamada Ekadasi 17 Apr (travel day; break fast London 18 Apr 05:59–10:40). Varuthini Ekadasi 2 May (flight home; break fast in India 3 May before ~10:00)."),
+        ("Ekadasi & festivals", "Sri Rama Navami 14/15 Apr (London; confirm the date with ISKCON UK). Kamada Ekadasi Sat 17 Apr (Day 4, Eurostar and Paris: grain-free meals all day; break fast at breakfast on Day 5, Paris parana time from the ISKCON calendar). Balarama Rasayatra 20 Apr (Day 7, Radhadesh). Varuthini Ekadasi (2 May) is after the yatra."),
         ("Status column", "Use the dropdown: Draft → To verify → Booked → Confirmed. Filter on it to see what is still open."),
         ("Sheets", "Budget · Day summary · Minute-by-minute · Meal plan · Places & maps · Entry tickets · Pros & cons · Challenges · Do's & don'ts · Visa documents · Inclusions · Practical info"),
         ("Source", "2024 posters (15N/16D, 8 countries), brochure PDF, inclusions/exclusions sheet, Schengen biometric guidelines, shortlisted 2027 flights, team budget sheet; prices and events checked 22 Oct 2026."),

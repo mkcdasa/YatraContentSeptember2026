@@ -2,10 +2,10 @@
  "yatra": {
   "title": "London Europe Yatra",
   "subtitle": "with Hare Krishna Devotees — 8 countries",
-  "dates": "17 April – 2 May 2027 (15 nights / 16 days)",
-  "organiser": "Bhakti Yatra by Hare Krishna Movement Indore · ISKCON Vijay Nagar, Indore, Madhya Pradesh",
-  "contact": "+91 72248 64316 · +91 92570 45200 · Facebook · Instagram · YouTube: Bhaktiyatra",
-  "price": "₹4,60,000 per person (including UK and Schengen visas; international flights extra) + 5% GST + 2% TCS (TCS refunded/credited through your income-tax return)",
+  "dates": "14 April – 29 April 2027 (15 nights / 16 days)",
+  "organiser": "Hare Krishna Golden Temple, Banjara Hills, Hyderabad (Punya Kshetras)",
+  "contact": "+91 95053 88886 · www.punyakshetras.com · www.hkmhyderabad.org",
+  "price": "₹5,49,000 per person (including international flights and UK and Schengen visas) + 5% GST + 2% TCS (TCS refunded/credited through your income-tax return)",
   "countries": [
    "United Kingdom",
    "France",
@@ -18,81 +18,151 @@
   ]
  },
  "price": {
-  "base": "₹4,60,000",
-  "gst": "₹23,000",
-  "subtotal": "₹4,83,000",
-  "tcs": "₹9,660",
-  "total": "₹4,92,660"
+  "base": "₹5,49,000",
+  "gst": "₹27,450",
+  "subtotal": "₹5,76,450",
+  "tcs": "₹11,529",
+  "total": "₹5,87,979"
  },
  "days": [
   {
    "day": 1,
-   "date": "2027-04-17",
-   "dow": "Sat",
-   "title": "Fly to London Heathrow · Kamada Ekadasi",
+   "date": "2027-04-14",
+   "dow": "Wed",
+   "title": "Hyderabad & Bangalore → London Heathrow",
    "overnight": "London (Heathrow)",
    "tz": "BST",
-   "summary": "International flight to London Heathrow (included), arriving in the afternoon or evening. Kamada Ekadasi: fruit meals on board. Welcome kirtan and dinner at an Indian restaurant near Heathrow.",
+   "summary": "Bangalore group flies Etihad via Abu Dhabi (dep 04:35, arrive Heathrow 12:45); Hyderabad group flies Emirates via Dubai (dep 10:15, arrive 18:40). Welcome kirtan and dinner at an Indian restaurant near Heathrow.",
    "short": "Fly to London",
-   "coach_km": 25,
+   "coach_km": 32,
    "walk_km": 0,
    "rows": [
     {
-     "time": "As per flight",
+     "time": "01:35–04:00",
      "what": "Reporting",
-     "where": "Departure airport in India",
-     "link": "",
-     "meal": false,
-     "move": false,
+     "where": "Kempegowda International Airport (BLR), T2",
+     "link": "https://www.google.com/maps/search/?api=1&query=Kempegowda+International+Airport+Terminal+2+Bengaluru",
+     "detail": "BANGALORE GROUP: report at Kempegowda T2 (3 h before). Tour manager hands over tickets, insurance, kit (cap, bag, ID card, name badge). Group check-in on Etihad; confirm bags are checked through to London. Vegetarian (Asian veg, no onion/garlic where possible) meals pre-ordered on both flights.",
      "note": "",
-     "detail": "Report 3 hours before the flight. Group check-in; the tour manager hands over the kit (cap, bag, ID card, name badge). Today is Kamada Ekadasi: fruit meals are pre-ordered on the flight."
+     "meal": false,
+     "move": false
     },
     {
-     "time": "Sat 17 April",
-     "what": "Flight",
-     "where": "International flight to London Heathrow (included)",
-     "link": "https://www.google.com/maps/search/?api=1&query=Heathrow+Airport+London",
+     "time": "04:35–12:45",
+     "what": "Flight · 8000 km",
+     "where": "Kempegowda International Airport (BLR), T2 → Heathrow Terminal 4",
+     "link": "https://www.google.com/maps/search/?api=1&query=Heathrow+Terminal+4",
+     "detail": "BANGALORE GROUP: Etihad EY 233 Bengaluru 04:35 → Abu Dhabi 07:00; 1 h 10 m layover; EY 63 Abu Dhabi 08:10 → Heathrow 12:45. Vegetarian meals pre-ordered; carry dry fruits and snacks.",
+     "note": "Suggested flight; booked on request at the actual fare.",
      "meal": false,
-     "move": true,
-     "note": "",
-     "detail": "Economy group fare; flight details are shared at booking. Arrive at Heathrow in the afternoon or evening. Ekadasi: fruit meals on board; carry dry fruits and nuts."
+     "move": true
     },
     {
-     "time": "On arrival",
+     "time": "07:15–09:30",
+     "what": "Reporting",
+     "where": "Rajiv Gandhi International Airport (HYD)",
+     "link": "https://www.google.com/maps/search/?api=1&query=Rajiv+Gandhi+International+Airport+Hyderabad",
+     "detail": "HYDERABAD GROUP: report at RGIA departures (3 h before). Tour manager hands over tickets, insurance and kit. Group check-in on Emirates; bag drop. Vegetarian meals pre-ordered.",
+     "note": "",
+     "meal": false,
+     "move": false
+    },
+    {
+     "time": "10:15–18:40",
+     "what": "Flight · 7700 km",
+     "where": "Rajiv Gandhi International Airport (HYD) → Heathrow Terminal 3",
+     "link": "https://www.google.com/maps/search/?api=1&query=Heathrow+Terminal+3",
+     "detail": "HYDERABAD GROUP: Emirates EK 527 Hyderabad 10:15 → Dubai 12:25; 1 h 50 m layover; EK 3 Dubai 14:15 → Heathrow T3 18:40. Vegetarian meals on board.",
+     "note": "Suggested flight; booked on request at the actual fare.",
+     "meal": false,
+     "move": true
+    },
+    {
+     "time": "12:45–14:00",
      "what": "Arrival",
-     "where": "London Heathrow",
-     "link": "https://www.google.com/maps/search/?api=1&query=Heathrow+Airport+London",
-     "meal": false,
-     "move": false,
+     "where": "Heathrow Terminal 4",
+     "link": "https://www.google.com/maps/search/?api=1&query=Heathrow+Terminal+4",
+     "detail": "BANGALORE GROUP: UK Border (eVisa linked to passport), baggage claim, meet the tour manager at the T4 coach park. Headcount.",
      "note": "",
-     "detail": "UK Border (eVisa linked to the passport), baggage claim, meet the tour manager. Headcount."
+     "meal": false,
+     "move": false
     },
     {
-     "time": "After arrival",
+     "time": "14:00–14:30",
      "what": "Coach · 8 km",
-     "where": "London Heathrow → Hotel near Heathrow",
-     "link": "https://www.google.com/maps/dir/?api=1&origin=Heathrow+Airport+London&destination=Park+Grand+London+Heathrow%2C+Bath+Road%2C+Hounslow&travelmode=driving",
-     "meal": false,
-     "move": true,
+     "where": "Heathrow Terminal 4 → Atrium / Park Grand London Heathrow (or similar)",
+     "link": "https://www.google.com/maps/dir/?api=1&origin=Heathrow+Terminal+4&destination=Park+Grand+London+Heathrow%2C+Bath+Road%2C+Hounslow&travelmode=driving",
+     "detail": "Coach run 1: Bangalore group to the hotel near Heathrow. Welcome talk, group rules, WhatsApp group, SIM/eSIM help.",
      "note": "",
-     "detail": "Coach to the hotel. Welcome talk, group rules, WhatsApp group, SIM/eSIM help. Check-in and rest."
+     "meal": false,
+     "move": true
     },
     {
-     "time": "Evening",
-     "what": "Dinner",
+     "time": "14:30–17:30",
+     "what": "Hotel check-in",
      "where": "Atrium / Park Grand London Heathrow (or similar)",
      "link": "https://www.google.com/maps/search/?api=1&query=Park+Grand+London+Heathrow%2C+Bath+Road%2C+Hounslow",
-     "meal": true,
-     "move": false,
+     "detail": "Bangalore group: early check-in (requested in advance) and rest after the overnight flight.",
      "note": "",
-     "detail": "Hotel / Indian caterer – Ekadasi (grain-free) menu: fruit, potato, sabudana, paneer, nuts, milk."
+     "meal": false,
+     "move": false
+    },
+    {
+     "time": "18:00–18:30",
+     "what": "Coach · 8 km",
+     "where": "Atrium / Park Grand London Heathrow (or similar) → Heathrow Terminal 3",
+     "link": "https://www.google.com/maps/dir/?api=1&origin=Park+Grand+London+Heathrow%2C+Bath+Road%2C+Hounslow&destination=Heathrow+Terminal+3&travelmode=driving",
+     "detail": "Coach run 2 (empty) to Heathrow T3 for the Hyderabad group.",
+     "note": "",
+     "meal": false,
+     "move": true
+    },
+    {
+     "time": "18:40–20:00",
+     "what": "Arrival",
+     "where": "Heathrow Terminal 3",
+     "link": "https://www.google.com/maps/search/?api=1&query=Heathrow+Terminal+3",
+     "detail": "HYDERABAD GROUP: UK Border, baggage claim, meet the coach at the T3 coach park. Headcount.",
+     "note": "",
+     "meal": false,
+     "move": false
+    },
+    {
+     "time": "20:00–20:30",
+     "what": "Coach · 10 km",
+     "where": "Heathrow Terminal 3 → Indian vegetarian restaurant near Heathrow (Hounslow, TBC)",
+     "link": "https://www.google.com/maps/dir/?api=1&origin=Heathrow+Terminal+3&destination=Indian+vegetarian+restaurant+Hounslow+London&travelmode=driving",
+     "detail": "Coach run 2: Hyderabad group to the Indian restaurant near Heathrow; the Bangalore group joins from the hotel.",
+     "note": "",
+     "meal": false,
+     "move": true
+    },
+    {
+     "time": "20:30–21:30",
+     "what": "Dinner",
+     "where": "Indian vegetarian restaurant near Heathrow (Hounslow, TBC)",
+     "link": "https://www.google.com/maps/search/?api=1&query=Indian+vegetarian+restaurant+Hounslow+London",
+     "detail": "Indian vegetarian restaurant near Heathrow – welcome dinner (Satvik menu pre-ordered). Both groups. No onion or garlic.",
+     "note": "",
+     "meal": true,
+     "move": false
+    },
+    {
+     "time": "21:30–21:50",
+     "what": "Coach · 6 km",
+     "where": "Indian vegetarian restaurant near Heathrow (Hounslow, TBC) → Atrium / Park Grand London Heathrow (or similar)",
+     "link": "https://www.google.com/maps/dir/?api=1&origin=Indian+vegetarian+restaurant+Hounslow+London&destination=Park+Grand+London+Heathrow%2C+Bath+Road%2C+Hounslow&travelmode=driving",
+     "detail": "Short coach hop to the hotel with the Hyderabad group's luggage; Hyderabad group check-in.",
+     "note": "",
+     "meal": false,
+     "move": true
     },
     {
      "time": "21:50–22:20",
      "what": "Briefing",
      "where": "Atrium / Park Grand London Heathrow (or similar)",
      "link": "https://www.google.com/maps/search/?api=1&query=Park+Grand+London+Heathrow%2C+Bath+Road%2C+Hounslow",
-     "detail": "Welcome kirtan and introduction to the tour programme. Tomorrow: break fast (Dvadasi parana) 05:59–10:40 at breakfast (08:00–09:00); coach 09:00. Jet lag: sleep by 23:00.",
+     "detail": "Welcome kirtan and introduction to the tour programme. Tomorrow: breakfast 08:00–09:00; coach 09:00. Jet lag: sleep by 23:00.",
      "note": "",
      "meal": false,
      "move": false
@@ -101,17 +171,17 @@
    "meals": {
     "Breakfast": "On the flight",
     "Lunch": "On the flight",
-    "Dinner": "Evening · Indian restaurant near Heathrow · Ekadasi (grain-free) menu"
+    "Dinner": "20:30 · Indian vegetarian restaurant near Heathrow (Hounslow, TBC) · Indian vegetarian restaurant near Heathrow – welcome dinner (Satvik menu pre-ordered)"
    }
   },
   {
    "day": 2,
-   "date": "2027-04-18",
-   "dow": "Sun",
-   "title": "Madame Tussauds · ISKCON Soho · Akshaya Patra · Bhaktivedanta Manor Sunday programme",
+   "date": "2027-04-15",
+   "dow": "Thu",
+   "title": "Madame Tussauds · ISKCON Soho · Akshaya Patra · Bhaktivedanta Manor",
    "overnight": "London (Heathrow)",
    "tz": "BST",
-   "summary": "Morning at Madame Tussauds; darshan and prasadam lunch at ISKCON Soho, where Srila Prabhupada installed Radha-Londonishvara in 1969; a short stop at the Akshaya Patra kitchen in Watford; the Sunday programme and kirtan at Bhaktivedanta Manor, George Harrison's gift to Srila Prabhupada.",
+   "summary": "Morning at Madame Tussauds; darshan and prasadam lunch at ISKCON Soho, where Srila Prabhupada installed Radha-Londonishvara in 1969; a short stop at the Akshaya Patra kitchen in Watford; evening darshan and kirtan at Bhaktivedanta Manor in the Rama Navami season, George Harrison's gift to Srila Prabhupada.",
    "short": "Madame Tussauds · ISKCON Soho · Akshaya Patra · Bhaktivedanta Manor",
    "coach_km": 98,
    "walk_km": 0.4,
@@ -131,7 +201,7 @@
      "what": "Breakfast",
      "where": "Atrium / Park Grand London Heathrow (or similar)",
      "link": "https://www.google.com/maps/search/?api=1&query=Park+Grand+London+Heathrow%2C+Bath+Road%2C+Hounslow",
-     "detail": "Hotel – complimentary buffet (08:00–09:00) – Dvadasi break fast between 05:59 and 10:40 (London). Break the Ekadasi fast with grains at breakfast.",
+     "detail": "Hotel – complimentary buffet (08:00–09:00).",
      "note": "",
      "meal": true,
      "move": false
@@ -211,7 +281,7 @@
      "what": "Coach · 30 km",
      "where": "Coach set-down, Soho Square / Charing Cross Road → Akshaya Patra UK central kitchen, Watford",
      "link": "https://www.google.com/maps/dir/?api=1&origin=Soho+Square%2C+London&destination=Akshaya+Patra%2C+Penfold+Trading+Estate%2C+Imperial+Way%2C+Watford+WD24+4YY&travelmode=driving",
-     "detail": "Coach north-west via the A41 to Watford (Sunday traffic).",
+     "detail": "Coach north-west via the A41 to Watford (weekday traffic).",
      "note": "",
      "meal": false,
      "move": true
@@ -221,7 +291,7 @@
      "what": "Seva visit",
      "where": "Akshaya Patra UK central kitchen, Watford",
      "link": "https://www.google.com/maps/search/?api=1&query=Akshaya+Patra%2C+Penfold+Trading+Estate%2C+Imperial+Way%2C+Watford+WD24+4YY",
-     "detail": "Akshaya Patra UK central kitchen, Watford: short visit. Cooks up to 9,000 free school meals a day; founded by ISKCON Bangalore.",
+     "detail": "Akshaya Patra UK central kitchen, Watford: short visit on a school day. Cooks up to 9,000 free school meals a day; founded by ISKCON Bangalore.",
      "note": "",
      "meal": false,
      "move": false
@@ -241,8 +311,8 @@
      "what": "Temple darshan",
      "where": "Bhaktivedanta Manor, ISKCON (Watford)",
      "link": "https://www.google.com/maps/search/?api=1&query=Bhaktivedanta+Manor%2C+Hilfield+Lane%2C+Watford+WD25+8HE",
-     "detail": "INSIDE VISIT – Bhaktivedanta Manor: darshan of Sri Sri Radha-Gokulananda and Sita-Rama-Lakshmana-Hanuman, the Sunday programme and kirtan, Srila Prabhupada's rooms, gardens and goshala. Story of George Harrison's gift of the Manor.",
-     "note": "",
+     "detail": "INSIDE VISIT – Bhaktivedanta Manor: darshan of Sri Sri Radha-Gokulananda and Sita-Rama-Lakshmana-Hanuman, evening arati and kirtan, Srila Prabhupada's rooms, gardens and goshala. Story of George Harrison's gift of the Manor.",
+     "note": "Sri Rama Navami falls on 14/15 April 2027: a special darshan at the Manor, home of Sri Sri Sita-Rama-Lakshmana-Hanuman (festival programme to be confirmed with the Manor).",
      "meal": false,
      "move": false
     },
@@ -278,15 +348,15 @@
     }
    ],
    "meals": {
-    "Breakfast": "08:00 · Atrium / Park Grand London Heathrow (or similar) · Hotel – complimentary buffet (08:00–09:00) – Dvadasi break fast between 05:59 and 10:40 (London)",
+    "Breakfast": "08:00 · Atrium / Park Grand London Heathrow (or similar) · Hotel – complimentary buffet (08:00–09:00)",
     "Lunch": "13:30 · Radha-Krishna Temple, ISKCON Soho (10 Soho Street) · ISKCON Soho / Govinda's – prasadam lunch (group booking)",
     "Dinner": "18:30 · Bhaktivedanta Manor, ISKCON (Watford) · Indian restaurant, Watford (group booking) – or prasadam at the Manor"
    }
   },
   {
    "day": 3,
-   "date": "2027-04-19",
-   "dow": "Mon",
+   "date": "2027-04-16",
+   "dow": "Fri",
    "title": "Royal London: Changing of the Guard · Tower of London (Koh-i-Noor) · Tower Bridge · Trafalgar Square · London Eye · Westminster",
    "overnight": "London (Heathrow)",
    "tz": "BST",
@@ -321,7 +391,7 @@
      "where": "Atrium / Park Grand London Heathrow (or similar) → Coach set-down, Buckingham Palace Road (Royal Mews)",
      "link": "https://www.google.com/maps/dir/?api=1&origin=Park+Grand+London+Heathrow%2C+Bath+Road%2C+Hounslow&destination=Royal+Mews%2C+Buckingham+Palace+Road%2C+London&travelmode=driving",
      "detail": "Coach via A40/Park Lane to the set-down on Buckingham Palace Road (by the Royal Mews). Coaches may not wait on The Mall: the coach parks in a booked bay.",
-     "note": "Monday rush hour: leave on time. Coach must be ULEZ-compliant (Euro VI); the Congestion Charge applies 07:00–18:00.",
+     "note": "Friday rush hour: leave on time. Coach must be ULEZ-compliant (Euro VI); the Congestion Charge applies 07:00–18:00.",
      "meal": false,
      "move": true
     },
@@ -491,7 +561,7 @@
      "where": "Westminster – Big Ben & Houses of Parliament",
      "link": "https://www.google.com/maps/search/?api=1&query=Parliament+Square%2C+London",
      "detail": "PHOTO STOP – Big Ben (Elizabeth Tower), the Houses of Parliament and Westminster Bridge lit up after sunset (~20:07). Parliament Square statues including Mahatma Gandhi.",
-     "note": "Outside only: nobody goes inside Parliament on a sitting Monday.",
+     "note": "Outside only: no visit inside Parliament.",
      "meal": false,
      "move": false
     },
@@ -534,12 +604,12 @@
   },
   {
    "day": 4,
-   "date": "2027-04-20",
-   "dow": "Tue",
-   "title": "Eurostar to Paris · Paris orientation · Notre-Dame · Seine cruise · ISKCON Paris · Balarama Rasayatra",
+   "date": "2027-04-17",
+   "dow": "Sat",
+   "title": "Kamada Ekadasi · Eurostar to Paris · Paris orientation · Notre-Dame · Seine cruise · ISKCON Paris",
    "overnight": "Paris",
    "tz": "BST→CEST",
-   "summary": "The 08:00 Eurostar under the English Channel to Paris (packed breakfast). A guided Paris orientation: the Arc de Triomphe, the Champs-Élysées, Notre-Dame and the Île de la Cité; a Seine cruise; evening arati and dinner at ISKCON Paris. Balarama Rasayatra.",
+   "summary": "The 08:00 Eurostar under the English Channel to Paris (packed breakfast). A guided Paris orientation: the Arc de Triomphe, the Champs-Élysées, Notre-Dame and the Île de la Cité; a Seine cruise; evening arati and Ekadasi prasadam at ISKCON Paris. Kamada Ekadasi.",
    "short": "Eurostar → Paris · Notre-Dame · Seine · ISKCON Paris",
    "coach_km": 105,
    "walk_km": 0,
@@ -549,7 +619,7 @@
      "what": "Breakfast",
      "where": "Atrium / Park Grand London Heathrow (or similar)",
      "link": "https://www.google.com/maps/search/?api=1&query=Park+Grand+London+Heathrow%2C+Bath+Road%2C+Hounslow",
-     "detail": "Packed breakfast from the hotel: one fruit, one juice and a bread roll or sandwich (thepla to be added if possible). EXCEPTION to the 08:00–09:00 breakfast: the 08:01 Eurostar needs a 05:15 departure from the Heathrow hotel.",
+     "detail": "Packed Ekadasi breakfast from the hotel: fruit, juice, nuts and yoghurt (no grains). EXCEPTION to the 08:00–09:00 breakfast: the 08:01 Eurostar needs a 05:15 departure from the Heathrow hotel.",
      "note": "",
      "meal": true,
      "move": false
@@ -569,7 +639,7 @@
      "what": "Coach · 30 km",
      "where": "Atrium / Park Grand London Heathrow (or similar) → London St Pancras International (Eurostar)",
      "link": "https://www.google.com/maps/dir/?api=1&origin=Park+Grand+London+Heathrow%2C+Bath+Road%2C+Hounslow&destination=St+Pancras+International%2C+London&travelmode=driving",
-     "detail": "Coach to St Pancras International (the UK coach's last run). Today is Balarama Rasayatra: kirtan on the train.",
+     "detail": "Coach to St Pancras International (the UK coach's last run). Today is Kamada Ekadasi: japa and kirtan on the way.",
      "note": "",
      "meal": false,
      "move": true
@@ -609,7 +679,7 @@
      "what": "Lunch",
      "where": "Saravanaa Bhavan Paris (Rue du Faubourg Saint-Denis)",
      "link": "https://www.google.com/maps/search/?api=1&query=Saravanaa+Bhavan%2C+170+Rue+du+Faubourg+Saint-Denis%2C+Paris",
-     "detail": "Saravanaa Bhavan Paris – early lunch, group booking. South Indian vegetarian meals.",
+     "detail": "Saravanaa Bhavan Paris – early lunch, group booking. Ekadasi (grain-free) menu pre-ordered: fruit, potato, sabudana, paneer, nuts, milk.",
      "note": "",
      "meal": true,
      "move": false
@@ -699,7 +769,7 @@
      "what": "Dinner",
      "where": "ISKCON Paris temple (Sevran)",
      "link": "https://www.google.com/maps/search/?api=1&query=ISKCON+Paris%2C+230+Avenue+de+la+Division+Leclerc%2C+Sevran",
-     "detail": "ISKCON Paris temple – prasadam dinner (pre-arranged; donation).",
+     "detail": "ISKCON Paris temple – Ekadasi prasadam dinner (pre-arranged; donation).",
      "note": "",
      "meal": true,
      "move": false
@@ -726,15 +796,15 @@
     }
    ],
    "meals": {
-    "Breakfast": "04:45 · Atrium / Park Grand London Heathrow (or similar) · Packed breakfast from the hotel: one fruit, one juice and a bread roll or sandwich (thepla to be added if possible)",
+    "Breakfast": "04:45 · Atrium / Park Grand London Heathrow (or similar) · Packed Ekadasi breakfast from the hotel: fruit, juice, nuts and yoghurt (no grains)",
     "Lunch": "11:35 · Saravanaa Bhavan Paris (Rue du Faubourg Saint-Denis) · Saravanaa Bhavan Paris – early lunch, group booking",
-    "Dinner": "19:30 · ISKCON Paris temple (Sevran) · ISKCON Paris temple – prasadam dinner (pre-arranged; donation)"
+    "Dinner": "19:30 · ISKCON Paris temple (Sevran) · ISKCON Paris temple – Ekadasi prasadam dinner (pre-arranged; donation)"
    }
   },
   {
    "day": 5,
-   "date": "2027-04-21",
-   "dow": "Wed",
+   "date": "2027-04-18",
+   "dow": "Sun",
    "title": "Paris: Louvre (Mona Lisa) · Eiffel Tower 2nd floor · Trocadéro",
    "overnight": "Paris",
    "tz": "CEST",
@@ -758,7 +828,7 @@
      "what": "Breakfast",
      "where": "Millennium Hotel Paris CDG / Holiday Inn Express Paris CDG Airport (or similar)",
      "link": "https://www.google.com/maps/search/?api=1&query=Roissy-en-France",
-     "detail": "Hotel – complimentary buffet (08:00–09:00).",
+     "detail": "Hotel – complimentary buffet (08:00–09:00) – Dvadasi break fast with grains (parana time for Paris from the ISKCON calendar). Break the Kamada Ekadasi fast at breakfast.",
      "note": "",
      "meal": true,
      "move": false
@@ -779,7 +849,7 @@
      "where": "Louvre Museum (Mona Lisa)",
      "link": "https://www.google.com/maps/search/?api=1&query=Louvre+Museum%2C+Paris",
      "detail": "INSIDE VISIT – Louvre with licensed guides (whisper headsets): Mona Lisa, Venus de Milo, Winged Victory, the Egyptian antiquities and the Pyramid.",
-     "note": "Open Wednesday (closed Tuesdays). Two groups of 20 with two guides; timed slot 09:30.",
+     "note": "Open Sunday (closed Tuesdays); Sunday crowds, so keep the timed slot. Two groups of 20 with two guides; timed slot 09:30.",
      "meal": false,
      "move": false
     },
@@ -865,15 +935,15 @@
     }
    ],
    "meals": {
-    "Breakfast": "08:00 · Millennium Hotel Paris CDG / Holiday Inn Express Paris CDG Airport (or similar) · Hotel – complimentary buffet (08:00–09:00)",
+    "Breakfast": "08:00 · Millennium Hotel Paris CDG / Holiday Inn Express Paris CDG Airport (or similar) · Hotel – complimentary buffet (08:00–09:00) – Dvadasi break fast with grains (parana time for Paris from the ISKCON calendar)",
     "Lunch": "12:50 · Krishna Bhavan, Rue Cail (South Indian vegetarian) · Krishna Bhavan, Rue Cail – group booking",
     "Dinner": "19:15 · Millennium Hotel Paris CDG / Holiday Inn Express Paris CDG Airport (or similar) · Indian restaurant near the hotel – group booking (TBC); Satvik menu, no onion or garlic"
    }
   },
   {
    "day": 6,
-   "date": "2027-04-22",
-   "dow": "Thu",
+   "date": "2027-04-19",
+   "dow": "Mon",
    "title": "Paris → Brussels: Atomium · Grand Place · Manneken Pis · Galeries Saint-Hubert",
    "overnight": "Brussels",
    "tz": "CEST",
@@ -1011,12 +1081,12 @@
   },
   {
    "day": 7,
-   "date": "2027-04-23",
-   "dow": "Fri",
-   "title": "ISKCON Radhadesh (Château de Petite Somme) → Amsterdam · canal cruise",
+   "date": "2027-04-20",
+   "dow": "Tue",
+   "title": "ISKCON Radhadesh (Château de Petite Somme) · Balarama Rasayatra → Amsterdam · canal cruise",
    "overnight": "Amsterdam",
    "tz": "CEST",
-   "summary": "Darshan, kirtan and prasadam at ISKCON Radhadesh, a castle temple in the Ardennes hills, with its Museum of Sacred Art; on to Amsterdam for an evening canal cruise.",
+   "summary": "Darshan, kirtan and prasadam at ISKCON Radhadesh, a castle temple in the Ardennes hills, with its Museum of Sacred Art, on Balarama Rasayatra; on to Amsterdam for an evening canal cruise.",
    "short": "Radhadesh → Amsterdam canal cruise",
    "coach_km": 465,
    "walk_km": 0,
@@ -1066,7 +1136,7 @@
      "what": "Temple darshan",
      "where": "ISKCON Radhadesh – Château de Petite Somme",
      "link": "https://www.google.com/maps/search/?api=1&query=Radhadesh%2C+Petite+Somme+5%2C+6940+Durbuy",
-     "detail": "INSIDE VISIT – Radhadesh, Château de Petite Somme: ISKCON's Benelux temple in a neo-gothic château. Darshan, the château, the Museum of Sacred Art; kirtan and meeting the local devotees.",
+     "detail": "INSIDE VISIT – Radhadesh, Château de Petite Somme: ISKCON's Benelux temple in a neo-gothic château. Darshan, the château, the Museum of Sacred Art; kirtan and meeting the local devotees. Today is Balarama Rasayatra (Chaitra Purnima).",
      "note": "",
      "meal": false,
      "move": false
@@ -1160,8 +1230,8 @@
   },
   {
    "day": 8,
-   "date": "2027-04-24",
-   "dow": "Sat",
+   "date": "2027-04-21",
+   "dow": "Wed",
    "title": "Zaanse Schans windmills · Keukenhof tulip gardens → Cologne Cathedral",
    "overnight": "Cologne",
    "tz": "CEST",
@@ -1216,7 +1286,7 @@
      "where": "Zaanse Schans windmills",
      "link": "https://www.google.com/maps/search/?api=1&query=Zaanse+Schans",
      "detail": "Zaanse Schans: working windmills, wooden houses, cheese farm and clog-making demonstration.",
-     "note": "Coach parking €35–55; card only. Saturday crowds build after 11:00.",
+     "note": "Coach parking €35–55; card only. Crowds build after 11:00.",
      "meal": false,
      "move": false
     },
@@ -1309,12 +1379,12 @@
   },
   {
    "day": 9,
-   "date": "2027-04-25",
-   "dow": "Sun",
-   "title": "ISKCON Cologne → Goloka Dham Sunday programme → Black Forest → Titisee",
+   "date": "2027-04-22",
+   "dow": "Thu",
+   "title": "ISKCON Cologne → Goloka Dham → Black Forest → Titisee",
    "overnight": "Titisee (Black Forest)",
    "tz": "CEST",
-   "summary": "Darshan at ISKCON Cologne, then the Sunday programme at Goloka Dham; through the Black Forest to Lake Titisee.",
+   "summary": "Darshan at ISKCON Cologne, then darshan and prasadam at Goloka Dham; through the Black Forest to Lake Titisee.",
    "short": "ISKCON Cologne · Goloka Dham → Black Forest",
    "coach_km": 528,
    "walk_km": 0,
@@ -1394,8 +1464,8 @@
      "what": "Temple darshan",
      "where": "ISKCON Goloka Dham (Abentheuer, near Trier)",
      "link": "https://www.google.com/maps/search/?api=1&query=Goloka+Dham%2C+Abentheuer%2C+Germany",
-     "detail": "ISKCON Goloka Dham near Trier: darshan, Sunday programme and kirtan, goshala and farm community (if time permits).",
-     "note": "Tel. +49 6782 2214. Inform them of a 40-person group.",
+     "detail": "ISKCON Goloka Dham near Trier: darshan and kirtan, goshala and farm community (if time permits).",
+     "note": "Tel. +49 6782 2214. Thursday, so no Sunday feast: book the prasadam lunch for a 40-person group in advance.",
      "meal": false,
      "move": false
     },
@@ -1438,8 +1508,8 @@
   },
   {
    "day": 10,
-   "date": "2027-04-26",
-   "dow": "Mon",
+   "date": "2027-04-23",
+   "dow": "Fri",
    "title": "Lake Titisee · cuckoo clocks → Rhine Falls → Zurich city tour · ISKCON Zurich",
    "overnight": "Zurich",
    "tz": "CEST",
@@ -1607,8 +1677,8 @@
   },
   {
    "day": 11,
-   "date": "2027-04-27",
-   "dow": "Tue",
+   "date": "2027-04-24",
+   "dow": "Sat",
    "title": "Mount Titlis (Rotair, Glacier Cave, Cliff Walk, Ice Flyer) · Lucerne · lake cruise → Luzern–Interlaken Express",
    "overnight": "Interlaken",
    "tz": "CEST",
@@ -1652,7 +1722,7 @@
      "what": "Coach · 85 km",
      "where": "Thessoni Classic Zurich / Holiday Inn Express Luzern-Neuenkirch (or similar) → Mount Titlis – Engelberg valley station",
      "link": "https://www.google.com/maps/dir/?api=1&origin=Regensdorf%2C+Z%C3%BCrich&destination=Titlis+Talstation%2C+Engelberg&travelmode=driving",
-     "detail": "Coach via A4/A2 to Engelberg. Today is the disappearance day of Sri Abhirama Thakura.",
+     "detail": "Coach via A4/A2 to Engelberg.",
      "note": "",
      "meal": false,
      "move": true
@@ -1776,8 +1846,8 @@
   },
   {
    "day": 12,
-   "date": "2027-04-28",
-   "dow": "Wed",
+   "date": "2027-04-25",
+   "dow": "Sun",
    "title": "Interlaken → Gotthard → Villaggio Hare Krishna (Bergamo) → Milan city tour",
    "overnight": "Milan",
    "tz": "CEST",
@@ -1822,7 +1892,7 @@
      "where": "Hotel, Interlaken (TBC) → Villaggio Hare Krishna (near Bergamo)",
      "link": "https://www.google.com/maps/dir/?api=1&origin=H%C3%B6heweg%2C+Interlaken&destination=Villaggio+Hare+Krishna%2C+Bergamo&travelmode=driving",
      "detail": "Coach through the Swiss Alps via Lucerne and the Gotthard road tunnel, then Lugano and Como to Bergamo (4 h + 45 min break). Italy border check possible.",
-     "note": "Gotthard tunnel queues: check TCS traffic info.",
+     "note": "Sunday 25 April is Liberation Day in Italy (public holiday): Gotthard tunnel queues and Milan crowds; check TCS traffic info.",
      "meal": false,
      "move": true
     },
@@ -1905,8 +1975,8 @@
   },
   {
    "day": 13,
-   "date": "2027-04-29",
-   "dow": "Thu",
+   "date": "2027-04-26",
+   "dow": "Mon",
    "title": "Milan → Prabhupada Desh → Padova → Venice (St Mark's, Doge's Palace, gondola)",
    "overnight": "Venice-Mestre",
    "tz": "CEST",
@@ -2074,8 +2144,8 @@
   },
   {
    "day": 14,
-   "date": "2027-04-30",
-   "dow": "Fri",
+   "date": "2027-04-27",
+   "dow": "Tue",
    "title": "Coach to Rome · Vatican Museums · Sistine Chapel · St Peter's Basilica & Square",
    "overnight": "Rome",
    "tz": "CEST",
@@ -2089,7 +2159,7 @@
      "what": "Breakfast",
      "where": "Hotel, Venice-Mestre (TBC)",
      "link": "https://www.google.com/maps/search/?api=1&query=Mestre%2C+Venezia",
-     "detail": "Hotel – early breakfast / breakfast boxes (ordered the evening before). EXCEPTION to the 08:00–09:00 breakfast: the long drive to Rome. The Vatican must be visited on 30 April because it is closed on 1 May.",
+     "detail": "Hotel – early breakfast / breakfast boxes (ordered the evening before). EXCEPTION to the 08:00–09:00 breakfast: the long drive to Rome.",
      "note": "",
      "meal": true,
      "move": false
@@ -2109,7 +2179,7 @@
      "what": "Coach · 530 km",
      "where": "Hotel, Venice-Mestre (TBC) → Indian restaurant near the Vatican (TBC)",
      "link": "https://www.google.com/maps/dir/?api=1&origin=Mestre%2C+Venezia&destination=Indian+restaurant+near+Vatican+Rome&travelmode=driving",
-     "detail": "Coach via A13/A1 past Bologna and Florence (5 h 45 m driving + two breaks). Morning programme on board: japa, kirtan, class.",
+     "detail": "Coach via A13/A1 past Bologna and Florence (5 h 45 m driving + two breaks). Morning programme on board: japa, kirtan, class (disappearance day of Sri Abhirama Thakura).",
      "note": "",
      "meal": false,
      "move": true
@@ -2140,7 +2210,7 @@
      "where": "Vatican Museums, Sistine Chapel & St Peter's Basilica",
      "link": "https://www.google.com/maps/search/?api=1&query=Vatican+Museums%2C+Vatican+City",
      "detail": "INSIDE VISIT – Vatican Museums with licensed guides (max 20 per guide; headsets): Raphael Rooms, Gallery of Maps and the Sistine Chapel (silence, no photos).",
-     "note": "Open Friday 30 April; CLOSED on 1 May. Group slot 13:45 (last entry 16:00). Dress code: knees and shoulders covered.",
+     "note": "Open Tuesday 27 April. Group slot 13:45 (last entry 16:00). Dress code: knees and shoulders covered.",
      "meal": false,
      "move": false
     },
@@ -2203,9 +2273,9 @@
   },
   {
    "day": 15,
-   "date": "2027-05-01",
-   "dow": "Sat",
-   "title": "Labour Day: Colosseum & Roman Forum (outside) · Trevi Fountain · Pantheon → Villa Vrindavan → Leaning Tower of Pisa",
+   "date": "2027-04-28",
+   "dow": "Wed",
+   "title": "Colosseum & Roman Forum (outside) · Trevi Fountain · Pantheon → Villa Vrindavan → Leaning Tower of Pisa",
    "overnight": "Pisa",
    "tz": "CEST",
    "summary": "The Colosseum and the Roman Forum, the Trevi Fountain and the Pantheon; prasadam at ISKCON Villa Vrindavan near Florence; the Leaning Tower of Pisa; farewell dinner in Pisa.",
@@ -2218,7 +2288,7 @@
      "what": "Morning programme",
      "where": "IH Hotel Roma Z3 (or similar)",
      "link": "https://www.google.com/maps/search/?api=1&query=Roma+Termini",
-     "detail": "Japa (16 rounds at own pace), short kirtan and Bhagavatam reading in the hotel hall or lobby (before breakfast; optional). Disappearance day of Sri Vrindavana Dasa Thakura: reading from Chaitanya Bhagavata.",
+     "detail": "Japa (16 rounds at own pace), short kirtan and Bhagavatam reading in the hotel hall or lobby (before breakfast; optional).",
      "note": "",
      "meal": false,
      "move": false
@@ -2279,7 +2349,7 @@
      "where": "Trevi Fountain & Pantheon",
      "link": "https://www.google.com/maps/search/?api=1&query=Trevi+Fountain%2C+Rome",
      "detail": "Trevi Fountain (€2 basin access, coin toss) and the Pantheon (€7), a 5-minute walk apart.",
-     "note": "1 May is a public holiday: check the Pantheon's opening that day; expect crowds.",
+     "note": "Pantheon: timed entry; book online for the group.",
      "meal": false,
      "move": false
     },
@@ -2329,7 +2399,7 @@
      "where": "Square of Miracles – Leaning Tower of Pisa",
      "link": "https://www.google.com/maps/search/?api=1&query=Piazza+dei+Miracoli%2C+Pisa",
      "detail": "Square of Miracles (UNESCO): Leaning Tower of Pisa, Cathedral and Baptistery; group photos and leisure time.",
-     "note": "Coach park ~10 min walk. Holiday crowds.",
+     "note": "Coach park ~10 min walk.",
      "meal": false,
      "move": false
     },
@@ -2358,7 +2428,7 @@
      "what": "Hotel check-in",
      "where": "B&B Hotel, Pisa / Florence area (or similar)",
      "link": "https://www.google.com/maps/search/?api=1&query=Pisa+Centrale",
-     "detail": "Check-in and farewell gathering. Final packing: 30 kg check-in + 7 kg cabin. Tomorrow is Varuthini Ekadasi and a 04:30 departure to Malpensa.",
+     "detail": "Check-in and farewell gathering. Final packing: 30 kg check-in + 7 kg cabin. Tomorrow: 04:30 departure to Malpensa.",
      "note": "",
      "meal": false,
      "move": false
@@ -2372,12 +2442,12 @@
   },
   {
    "day": 16,
-   "date": "2027-05-02",
-   "dow": "Sun",
-   "title": "Varuthini Ekadasi · Pisa → Milan Malpensa → home",
-   "overnight": "On flight (land 3 May)",
+   "date": "2027-04-29",
+   "dow": "Thu",
+   "title": "Pisa → Milan Malpensa → Dubai / Abu Dhabi → Hyderabad / Bangalore",
+   "overnight": "On flight (land 30 Apr)",
    "tz": "CEST",
-   "summary": "Early drive from Pisa to Milan Malpensa and the international flight home (included); arrive in India early on Monday 3 May. Varuthini Ekadasi: fruit meals on board.",
+   "summary": "Early drive from Pisa to Milan Malpensa. Hyderabad group: Emirates via Dubai, landing 03:05; Bangalore group: Etihad via Abu Dhabi, landing 03:15 on Friday 30 April.",
    "short": "Fly home",
    "coach_km": 335,
    "walk_km": 0,
@@ -2387,7 +2457,7 @@
      "what": "Breakfast",
      "where": "B&B Hotel, Pisa / Florence area (or similar)",
      "link": "https://www.google.com/maps/search/?api=1&query=Pisa+Centrale",
-     "detail": "Hotel – Ekadasi breakfast boxes (fruit, nuts, milk; ordered in advance). EXCEPTION: overnight in Pisa means a 04:30 start for the 11:30 and 11:40 flights.",
+     "detail": "Hotel – breakfast boxes (ordered the evening before). EXCEPTION: overnight in Pisa means a 04:30 start for the 11:30 and 11:40 flights.",
      "note": "",
      "meal": true,
      "move": false
@@ -2417,24 +2487,54 @@
      "what": "Airport formalities",
      "where": "Milan Malpensa Airport (MXP), T1",
      "link": "https://www.google.com/maps/search/?api=1&query=Milano+Malpensa+Terminal+1",
-     "detail": "Group check-in, VAT refund at customs (before check-in for goods in checked bags), EES exit, security. Farewell and feedback forms. Tour concludes.",
+     "detail": "Group check-in on Emirates (Hyderabad group) and Etihad (Bangalore group), VAT refund at customs (before check-in for goods in checked bags), EES exit, security. Farewell and feedback forms. Tour concludes.",
      "note": "",
      "meal": false,
      "move": false
     },
     {
-     "time": "11:40",
-     "what": "Flight",
-     "where": "Milan Malpensa → India (included)",
-     "link": "https://www.google.com/maps/search/?api=1&query=Milano+Malpensa+Terminal+1",
-     "meal": false,
-     "move": true,
+     "time": "11:30–19:30",
+     "what": "Flight · 4600 km",
+     "where": "Milan Malpensa Airport (MXP), T1 → Dubai International Airport (DXB)",
+     "link": "https://www.google.com/maps/search/?api=1&query=Dubai+International+Airport",
+     "detail": "HYDERABAD GROUP: Emirates EK 102 Milan Malpensa 11:30 → Dubai 19:30 (6 h). Vegetarian meals pre-ordered.",
      "note": "",
-     "detail": "International flight home (economy group fare). Arrive in India early on Monday 3 May. Varuthini Ekadasi: fruit meals on board; break fast on 3 May after landing."
+     "meal": false,
+     "move": true
+    },
+    {
+     "time": "21:50–03:05",
+     "what": "Flight · 2600 km",
+     "where": "Dubai International Airport (DXB) → Rajiv Gandhi International Airport (HYD)",
+     "link": "https://www.google.com/maps/search/?api=1&query=Rajiv+Gandhi+International+Airport+Hyderabad",
+     "detail": "HYDERABAD GROUP: Emirates EK 524 Dubai 21:50 → Hyderabad 03:05 on Fri 30 Apr (2 h 20 m layover).",
+     "note": "Arrange airport pickups for seniors at 03:45.",
+     "meal": false,
+     "move": true
+    },
+    {
+     "time": "11:40–19:40",
+     "what": "Flight · 4900 km",
+     "where": "Milan Malpensa Airport (MXP), T1 → Abu Dhabi International Airport (AUH)",
+     "link": "https://www.google.com/maps/search/?api=1&query=Abu+Dhabi+International+Airport",
+     "detail": "BANGALORE GROUP: Etihad EY 82 Malpensa T1 11:40 → Abu Dhabi 19:40 (6 h). Vegetarian meals pre-ordered.",
+     "note": "",
+     "meal": false,
+     "move": true
+    },
+    {
+     "time": "21:35–03:15",
+     "what": "Flight · 2700 km",
+     "where": "Abu Dhabi International Airport (AUH) → Kempegowda International Airport (BLR), T2",
+     "link": "https://www.google.com/maps/search/?api=1&query=Kempegowda+International+Airport+Terminal+2+Bengaluru",
+     "detail": "BANGALORE GROUP: Etihad EY 232 Abu Dhabi 21:35 → Bangalore T2 03:15 on Fri 30 Apr (1 h 55 m layover).",
+     "note": "Hare Krishna! Yatra complete.",
+     "meal": false,
+     "move": true
     }
    ],
    "meals": {
-    "Breakfast": "04:00 · B&B Hotel, Pisa / Florence area (or similar) · Hotel – Ekadasi breakfast boxes (fruit, nuts, milk; ordered in advance)",
+    "Breakfast": "04:00 · B&B Hotel, Pisa / Florence area (or similar) · Hotel – breakfast boxes (ordered the evening before)",
     "Lunch": "On the flight",
     "Dinner": "On the flight"
    }
@@ -2503,6 +2603,7 @@
   ]
  ],
  "inclusions": [
+  "International flights (economy group fares): to London Heathrow, and home from Milan Malpensa",
   "All transfers by private coach, plus the Eurostar (London → Paris) and the Luzern–Interlaken Express train",
   "All meals",
   "UK and Schengen visa charges",
@@ -2511,17 +2612,16 @@
   "All hotels"
  ],
  "exclusions": [
-  "International flights: join from anywhere; on request we book them at the actual fare on your booking day (about ₹80,000 return as of Nov 2026; fares change daily)",
   "Personal expenses"
  ],
  "visa": [
   [
    "Timing",
-   "UK visa: apply from about 17 Jan 2027 (max 3 months before); decision usually 3 weeks after biometrics. Schengen: apply to Italy (longest stay) between Jan and early Mar 2027 (max 6 months, min 15 days before); normally 15 days, up to 45. Do UK first, then Schengen."
+   "UK visa: apply from about 14 Jan 2027 (max 3 months before); decision usually 3 weeks after biometrics. Schengen: apply to Italy (longest stay) between Jan and late Feb 2027 (max 6 months, min 15 days before); normally 15 days, up to 45. Do UK first, then Schengen."
   ],
   [
    "Passport",
-   "Current passport + previous passports if any. Print the first and last pages, plus pages with travel history (black & white is fine). Valid 3+ months beyond 3 May 2027 and 2 blank pages."
+   "Current passport + previous passports if any. Print the first and last pages, plus pages with travel history (black & white is fine). Valid 3+ months beyond 30 Apr 2027 and 2 blank pages."
   ],
   [
    "Photos",
@@ -2605,7 +2705,7 @@
   ],
   [
    "Time zones",
-   "UK = IST − 4 h 30 m (BST). France to Italy = IST − 3 h 30 m (CEST)."
+   "UK = IST − 4 h 30 m (BST). France to Italy = IST − 3 h 30 m (CEST). Dubai and Abu Dhabi = IST − 1 h 30 m."
   ],
   [
    "Emergency numbers",
@@ -2617,7 +2717,7 @@
   ],
   [
    "Packing",
-   "Warm jacket + fleece + thermal layer, gloves, woollen cap (Titlis), Ekadasi snacks for 17 Apr and 2 May, 4–5 sets of clothes + 1 dhoti/saree set for temples, raincoat or umbrella, cap, sunglasses, walking shoes + slippers, tulasi beads, japa bag, small Gita, medicines for 20 days, ORS, sunscreen, an empty bottle, a small towel, a lock for suitcases, a laundry bag."
+   "Warm jacket + fleece + thermal layer, gloves, woollen cap (Titlis), Ekadasi snacks for 17 Apr, 4–5 sets of clothes + 1 dhoti/saree set for temples, raincoat or umbrella, cap, sunglasses, walking shoes + slippers, tulasi beads, japa bag, small Gita, medicines for 20 days, ORS, sunscreen, an empty bottle, a small towel, a lock for suitcases, a laundry bag."
   ],
   [
    "Water & toilets",
@@ -2630,8 +2730,8 @@
  ],
  "challenges": [
   [
-   "Vatican day has no backup",
-   "Vatican Museums are closed on 1 May and on Sundays, so Fri 30 April is the only day. It depends on the 05:45 coach from Venice-Mestre reaching Rome by 12:30.",
+   "Vatican day depends on the drive",
+   "Vatican Museums are visited on Tue 27 April (open; closed on Sundays). It depends on the 05:45 coach from Venice-Mestre reaching Rome by 12:30; Wed 28 April morning is the fallback.",
    "Book the group slot early; leave on time; a second driver if the day slips."
   ],
   [
@@ -2640,9 +2740,9 @@
    "Reach St Pancras by 06:15 for the 08:01 train; passports and visa copies in hand."
   ],
   [
-   "Two Ekadasis on travel days",
-   "Kamada Ekadasi on 17 Apr (outbound flights) and Varuthini Ekadasi on 2 May (flights home).",
-   "Pre-order fruit meals (FPML); carry Ekadasi snacks; grain-free hotel dinner on 17 Apr; break fast in London 05:59–10:40 on 18 Apr and in India before ~10:00 on 3 May."
+   "Ekadasi and festivals on the road",
+   "Sri Rama Navami on 14/15 Apr (London, Day 1–2); Kamada Ekadasi on Sat 17 Apr (Eurostar and Paris, Day 4); Balarama Rasayatra on 20 Apr (Radhadesh, Day 7). Varuthini Ekadasi (2 May) is after the yatra.",
+   "Grain-free packed breakfast, Ekadasi lunch at Saravanaa Bhavan and Ekadasi prasadam at ISKCON Paris on Day 4; break fast at breakfast on Day 5 (Paris parana time from the ISKCON calendar); confirm the Rama Navami date with ISKCON UK."
   ],
   [
    "Cold and wet spring weather",
@@ -2651,7 +2751,7 @@
   ],
   [
    "Holidays and events",
-   "1 May Labour Day in Italy (Rome/Pisa crowds; Colosseum closed); French presidential election 18 Apr and 2 May; Keukenhof and Zaanse Schans busy on Saturday.",
+   "25 April Liberation Day in Italy (Sunday, Day 12: Gotthard and Milan traffic); Paris on Saturday–Sunday 17–18 April (weekend crowds at the Louvre and Eiffel Tower); the French presidential election falls in April 2027 (check dates).",
    "Pre-book all timed entries; go early; avoid political rallies in Paris."
   ],
   [
@@ -2677,7 +2777,7 @@
   [
    "Visas and biometrics",
    "UK visa can be applied for only 3 months before travel; Schengen up to 6 months before. Passports are held during processing.",
-   "UK first (mid-to-late Jan 2027), then Schengen via Italy (by late Feb / early Mar 2027)."
+   "UK first (from about 14 Jan 2027), then Schengen via Italy (by late Feb 2027)."
   ],
   [
    "Lost passport or luggage",
@@ -2693,7 +2793,7 @@
   ],
   [
    2,
-   "Bhaktivedanta Manor Sunday programme",
+   "Bhaktivedanta Manor evening darshan",
    true
   ],
   [
@@ -2828,7 +2928,7 @@
   ],
   [
    15,
-   "Colosseum + Forum + Palatine (inside – not possible on 1 May)",
+   "Colosseum + Forum + Palatine (inside, optional)",
    false
   ],
   [
@@ -2852,7 +2952,7 @@
   ],
   [
    2,
-   "Bhaktivedanta Manor Sunday programme",
+   "Bhaktivedanta Manor evening darshan",
    "https://www.krishnatemple.com/",
    "Free; tell the Manor the numbers and arrival time (tel. 01923 851000); prasadam by donation.",
    "1 month before"
@@ -2985,13 +3085,6 @@
   ],
   [
    15,
-   "Colosseum (outside only on 1 May)",
-   "https://ticketing.colosseo.it/en/",
-   "The Colosseum is closed on 1 May, so no tickets are needed; an inside visit would need a different day.",
-   "—"
-  ],
-  [
-   15,
    "Trevi Fountain basin",
    "https://www.comune.roma.it/web/it/notizia/biglietto-dingresso-fontana-di-trevi.page",
    "€2, pay on site.",
@@ -3006,17 +3099,14 @@
   ]
  ],
  "brand": {
-  "key": "bhakti",
-  "out": "out/bhakti-yatra",
-  "prefix": "Bhakti_Yatra_London_Europe_Yatra_2027",
-  "presenter": "Hare Krishna Movement Indore",
-  "org": "Bhakti Yatra by Hare Krishna Movement Indore · ISKCON Vijay Nagar, Indore, Madhya Pradesh",
-  "footer_org": "Bhakti Yatra by Hare Krishna Movement Indore",
-  "phone": "+91 72248 64316 · +91 92570 45200",
-  "web": "Facebook · Instagram · YouTube: Bhaktiyatra",
-  "logos": [
-   "brand/iskcon_indore.png",
-   "brand/bhakti_yatra.png"
-  ]
+  "key": "hkgt",
+  "out": "out",
+  "prefix": "London_Europe_Yatra_2027",
+  "presenter": "Hare Krishna Golden Temple · Hyderabad",
+  "org": "Hare Krishna Golden Temple, Banjara Hills, Hyderabad",
+  "footer_org": "Hare Krishna Golden Temple, Hyderabad",
+  "phone": "+91 95053 88886",
+  "web": "www.punyakshetras.com · www.hkmhyderabad.org",
+  "logos": null
  }
 }

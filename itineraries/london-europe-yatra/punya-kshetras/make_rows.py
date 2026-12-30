@@ -53,7 +53,8 @@ for day in D.DAYS:
             mode = MODE.get(k, "Sightseeing" if k in ("Sightseeing", "Photo stop", "Viewpoint", "Evening walk", "Descent") else k)
             if mode in ("Breakfast", "Lunch", "Dinner"):
                 act = {"Breakfast": "Breakfast", "Lunch": "Pure-vegetarian lunch", "Dinner": "Pure-vegetarian dinner"}[mode]
-                if det.startswith("EXCEPTION") and day["day"] == 14: act = "Early breakfast before the Rome train"
+                if det.startswith("EXCEPTION") and day["day"] == 14: act = "Early breakfast before the drive to Rome"
+                elif det.startswith("EXCEPTION") and day["day"] == 4: act = "Packed Ekadasi breakfast (no grains) before the Eurostar"
                 elif det.startswith("EXCEPTION"): act = "Early breakfast before the airport"
                 elif "train" in det.lower() and mode == "Dinner": act = "Packed dinner, eaten on the train"
                 elif "Ekadasi" in det or "Dvadasi" in det or "fast" in det.lower(): act = short(det, 70)
@@ -68,12 +69,12 @@ for day in D.DAYS:
             row = [day["day"], r["start"], r["end"], mode, to or frm, "—", 0, act]
         row.append(r.get("link") or "")
         rows.append(row)
-TEMPLE = [("Manor", "Historic Tudor-style manor gifted by Beatle George Harrison; gardens and Sunday programme"),
+TEMPLE = [("Manor", "Historic Tudor-style manor gifted by Beatle George Harrison; gardens and evening programme"),
           ("Soho", "Hare Krishna temple in Soho, in the heart of London's West End"),
           ("Paris", "Visit to the Hare Krishna temple of Paris; evening programme"),
           ("Radhadesh", "Fairy-tale château in the Ardennes hills, home to the Radhadesh temple"),
           ("Cologne", "Visit to the Hare Krishna temple, Cologne"),
-          ("Goloka", "Peaceful farm community in the German countryside; Sunday programme and lunch"),
+          ("Goloka", "Peaceful farm community in the German countryside; darshan and lunch"),
           ("Zurich", "Visit to the Hare Krishna temple, Zurich; evening programme"),
           ("Villaggio", "Hilltop village community near Bergamo; evening programme"),
           ("Prabhupada Desh", "Devotee community in the Berici hills; lunch stop"),
@@ -81,7 +82,7 @@ TEMPLE = [("Manor", "Historic Tudor-style manor gifted by Beatle George Harrison
 for r in rows:
     if r[3] == "Temple":
         r[7] = next((t for k, t in TEMPLE if k in r[4]), r[7])
-        if "Manor" in r[4] and r[1] >= "11:30": r[7] = "Sunday programme with music and a talk"
+        if "Manor" in r[4] and r[1] >= "11:30": r[7] = "Evening arati with music and kirtan"
 # a luggage coach that runs while the group is on a train is not part of the yatri's day
 rows = [r for r in rows if not (r[3] == "Coach" and any(t[0] == r[0] and t[3] == "Train" and ov(r, t) for t in rows))]
 json.dump(rows, open(os.path.join(HERE, "rows.json"), "w"), ensure_ascii=False)

@@ -1,4 +1,4 @@
-# Package spec: London & Europe Grand Tour, 17 April – 2 May 2027 (15 nights / 16 days, 8 countries by coach).
+# Package spec: London & Europe Grand Tour, 14 – 29 April 2027 (15 nights / 16 days, 8 countries by coach).
 # General-audience edition (team request, Nov 2026): sells the sights, wonders and comfort to any Indian traveller;
 # temple visits stay in the plan but are not the headline.
 # Built with the punya-kshetras-brand skill. Field reference: .claude/skills/punya-kshetras-brand/engine/PACKAGE_SPEC.md
@@ -8,13 +8,13 @@
 # no photo credits printed; daily 07:30 programme, 08:00–09:00 breakfast, 09:00 departure.
 PKG = {
  'key': 'ley27',
- 'slug': 'London-Europe-Grand-Tour-16D-17-April-2-May-2027',
+ 'slug': 'London-Europe-Grand-Tour-16D-14-April-29-April-2027',
  'title': 'London & Europe',
  'title2': 'Grand Tour',
  'tagline': 'UK · France · Belgium · Netherlands · Germany · Switzerland · Italy · Vatican',
- 'dates': '17 April – 2 May 2027',
- 'dates_long': 'Saturday 17 April – Sunday 2 May 2027',
- 'start_date': '2027-04-17',
+ 'dates': '14 – 29 April 2027',
+ 'dates_long': 'Wednesday 14 April – Thursday 29 April 2027',
+ 'start_date': '2027-04-14',
  'duration': '15 Nights / 16 Days',
  'nights': 15,
  'days': 16,
@@ -62,7 +62,7 @@ PKG = {
            ('Germany', '2 Nights'), ('Switzerland', '2 Nights'), ('Italy', '4 Nights')],
  'best': 'Late April is spring: tulips at their peak, long evenings, 15–21 °C by day and 6–11 °C at night. '
          'Mount Titlis is below zero, so carry a warm jacket and gloves.',
- 'stops': [('Hyderabad / Bangalore', 'Flights on 17 April', 'Flight', 'via Dubai / Abu Dhabi'),
+ 'stops': [('Hyderabad / Bangalore', 'Flights on 14 April', 'Flight', 'via Dubai / Abu Dhabi'),
            ('London', '3 nights · Tower · London Eye · Madame Tussauds', 'Eurostar', 'Channel Tunnel'),
            ('Paris', '2 nights · Eiffel Tower · Louvre · Seine cruise', 'Coach', '305 km'),
            ('Brussels & the Ardennes', 'Atomium · Grand Place · fairy-tale château', 'Coach', '310 km'),
@@ -73,7 +73,7 @@ PKG = {
            ('Bergamo & Milan', 'Hare Krishna village · Milan Duomo', 'Coach', '280 km'),
            ('Venice', 'Gondola · St Mark’s Square · Padova', 'Train', '4 h'),
            ('Rome & the Vatican', 'Sistine Chapel · Colosseum · Trevi Fountain', 'Coach', '360 km'),
-           ('Pisa & Milan Malpensa', 'Leaning Tower · flights home on 2 May', '', '')],
+           ('Pisa & Milan Malpensa', 'Leaning Tower · flights home on 29 April', '', '')],
  'journey_photos': [('colosseum', 'Colosseum, Rome'), ('eiffelnight', 'Eiffel Tower by night'), ('lucerne', 'Lucerne, Switzerland')],
  'attractions': {
    'header': 'Wonders & Attractions', 'sub': 'Everything below is included in the price',
@@ -107,7 +107,7 @@ PKG = {
            'itself is called the Elizabeth Tower.')},
   {'n': 2, 'title': 'Madame Tussauds · Soho · Bhaktivedanta Manor', 'stay': 'London (Heathrow)', 'imgs': ['londoneye', 'manor'],
   'story': "Pose with Bollywood stars, royals and world leaders at Madame Tussauds, then have lunch at the temple in Soho and "
-           "a short stop at the Akshaya Patra kitchen in Watford. Then the Sunday programme and kirtan at Bhaktivedanta Manor, "
+           "a short stop at the Akshaya Patra kitchen in Watford. Then evening darshan and kirtan at Bhaktivedanta Manor, "
            "the country house that Beatle George Harrison gave to the Hare Krishna movement.",
   'sig': ('Did you know?', 'Srila Prabhupada installed Sri Sri Radha-Londonishvara at the Soho temple in 1969 – the first '
           'Hare Krishna deities in the United Kingdom.')},
@@ -146,8 +146,8 @@ PKG = {
   'sig': ('Did you know?', 'Keukenhof plants about 7 million bulbs every year and is open for only eight weeks in spring. '
           'Late April is the best time to see it.')},
  {'n': 9, 'title': 'Cologne → Goloka Dham → the Black Forest', 'stay': 'Titisee (Black Forest)', 'imgs': ['cologne', 'cologne2'],
-  'story': 'Visit the Hare Krishna temple in Cologne and a peaceful farm community in the countryside for its Sunday '
-           'programme, then drive south through the Black Forest to Lake Titisee for the night.',
+  'story': 'Visit the Hare Krishna temple in Cologne and a peaceful farm community in the countryside for darshan '
+           'and lunch, then drive south through the Black Forest to Lake Titisee for the night.',
   'sig': ('Did you know?', 'Cologne Cathedral took 632 years to finish (1248–1880). Its twin spires are 157 m tall.')},
  {'n': 10, 'title': 'Lake Titisee · Rhine Falls → Zurich', 'stay': 'Zurich', 'imgs': ['rhinefalls', 'zurich'],
    'story': "Walk by Lake Titisee and watch a cuckoo-clock demonstration, then feel the spray of the mighty Rhine Falls. "
@@ -183,7 +183,7 @@ PKG = {
           '2007. The Leaning Tower of Pisa leans about 4 degrees.')},
  {'n': 16, 'title': 'Flights Home with a Lifetime of Memories', 'stay': None, 'imgs': ['eiffelnight', 'colosseumair'],
    'story': 'An early drive from Pisa to Milan Malpensa, then flights home: Hyderabad group on Emirates via Dubai (landing 3:05 am), '
-            'Bangalore group on Etihad via Abu Dhabi (landing 3:15 am) on Monday 3 May.',
+            'Bangalore group on Etihad via Abu Dhabi (landing 3:15 am) on Friday 30 April.',
    'sig': ('Your tour in numbers', '16 days · 8 countries · 65+ attractions · 10 UNESCO World Heritage Sites · about 3,500 km '
            'by private coach, plus the Eurostar, boats and a scenic Swiss train.')}],
  'places_header': ('Picture-Perfect Moments', 'The sights you will remember for life'),
@@ -205,9 +205,9 @@ PKG = {
           'Entry tickets to every attraction in the itinerary',
           'Indian tour manager throughout and licensed local guides'],
  'excl': ['GST 5% and TCS 2%', 'Personal expenses and shopping', 'Anything not listed under inclusions'],
- 'flights': ['Hyderabad group: Emirates EK 527 / EK 3 via Dubai, Sat 17 April, dep 10:15 am, landing Heathrow 6:40 pm',
-             'Bangalore group: Etihad EY 233 / EY 63 via Abu Dhabi, Sat 17 April, dep 4:35 am, landing Heathrow 12:45 pm',
-             'Return Sun 2 May: Emirates EK 102 / EK 524 Milan → Dubai → Hyderabad (3:05 am, 3 May); Etihad EY 82 / EY 232 Milan → Abu Dhabi → Bangalore (3:15 am, 3 May)'],
+ 'flights': ['Hyderabad group: Emirates EK 527 / EK 3 via Dubai, Wed 14 April, dep 10:15 am, landing Heathrow 6:40 pm',
+             'Bangalore group: Etihad EY 233 / EY 63 via Abu Dhabi, Wed 14 April, dep 4:35 am, landing Heathrow 12:45 pm',
+             'Return Thu 29 April: Emirates EK 102 / EK 524 Milan → Dubai → Hyderabad (3:05 am, 30 April); Etihad EY 82 / EY 232 Milan → Abu Dhabi → Bangalore (3:15 am, 30 April)'],
  'flights_title': 'Flights · booked by us',
  'meal_note': 'All breakfasts, lunches and dinners are included: home-style Indian vegetarian food at hotels and selected '
               'Indian restaurants, so you never have to hunt for a meal abroad. No onion or garlic on request.',
@@ -226,7 +226,7 @@ PKG = {
                   'the costs already paid to airlines and hotels.'),
                  ('Flights & connections', 'Flights are booked on group fares and cannot be changed. If an airline or train '
                   'changes its schedule or a strike affects travel, our team will arrange the best alternative.')],
- 'faq_common': [('What do I need for the visa?', 'A passport valid 3+ months after 3 May 2027 with 2 blank pages, Schengen-size '
+ 'faq_common': [('What do I need for the visa?', 'A passport valid 3+ months after 30 April 2027 with 2 blank pages, Schengen-size '
                  'photos, income-tax returns, bank statements and a covering letter. We guide you through every step.'),
                 ('What food is served?', 'Indian vegetarian food for every meal, at hotels and Indian restaurants. No onion '
                  'or garlic on request.')],

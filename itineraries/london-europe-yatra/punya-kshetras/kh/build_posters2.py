@@ -63,7 +63,7 @@ def mosaic():
 .p small{display:block;font-size:20px;color:var(--n);font-weight:600;margin-top:6px}
 """
     body = (f'<div class="mo">{g}</div>{logos()}<div class="card"><div class="k">8 COUNTRIES · {TOTAL} ATTRACTIONS</div>'
-            f'<div class="a">London &amp;</div><div class="b">EUROPE</div><div class="d">17 April – 2 May 2027 · 16 Days</div>'
+            f'<div class="a">London &amp;</div><div class="b">EUROPE</div><div class="d">14 – 29 April 2027 · 16 Days</div>'
             f'<div class="p">{PRICE}<small>per person · + 5% GST + 2% TCS · flights &amp; visas included</small></div></div>{brush()}')
     doc(css, body, 1350, "p2_mosaic.html")
 
@@ -105,7 +105,7 @@ def luxury():
 """
     body = (f'<div class="bgph"><img src="{IMG("eiffelnight")}"></div><div class="fr"></div><div class="fr2"></div>{logos()}'
             f'<div class="tt"><small>A GRAND JOURNEY · 2027</small><div class="a">London &amp;</div><div class="b gold">EUROPE</div>'
-            f'<div class="orn"><span></span></div><div class="d">17 APRIL – 2 MAY · 16 DAYS · 8 COUNTRIES</div></div>'
+            f'<div class="orn"><span></span></div><div class="d">14 – 29 APRIL · 16 DAYS · 8 COUNTRIES</div></div>'
             f'<div class="ccs">{circ}</div><div class="lst">{rows}</div>'
             f'<div class="pr"><small>ALL-INCLUSIVE · PER PERSON</small><b class="gold">{PRICE}</b>'
             f'<em>+ 5% GST + 2% TCS · international flights, visas, hotels &amp; all meals included</em></div>{brush()}')
@@ -164,7 +164,7 @@ def ticket():
             f'<div class="tk"><div class="m"><div class="tb"><span>GRAND TOUR 2027</span><b>GROUP · ONE COACH</b></div>'
             f'<div class="rt"><div class="ap"><b>HYD</b><span>Hyderabad / BLR</span></div><div class="pl"><i></i>{ic(I["plane"], "#E8445A", 1.6)}<i></i></div>'
             f'<div class="ap r"><b>LHR</b><span>London Heathrow</span></div></div>'
-            f'<div class="fl"><div><small>DEPART</small><b>17 APR 2027</b></div><div><small>RETURN</small><b>2 MAY 2027</b></div>'
+            f'<div class="fl"><div><small>DEPART</small><b>14 APR 2027</b></div><div><small>RETURN</small><b>29 APR 2027</b></div>'
             f'<div><small>DURATION</small><b>16 DAYS</b></div><div><small>COUNTRIES</small><b>8</b></div></div>'
             f'<div class="via"><small>VIA · BY EUROSTAR, PRIVATE COACH &amp; TRAIN</small><div>{st}</div></div>'
             f'<div class="inc">{inc}</div></div>'
@@ -208,7 +208,7 @@ def mapposter():
     leg = ('<div class="lg2"><div><span class="k1"></span>Overnight stay</div><div><span class="k2"></span>Sightseeing</div>'
            '<div><span class="k3"></span>Private coach</div><div><span class="k5"></span>Train</div></div>')
     body = (f'{logos(False)}<div class="hd"><div class="a">One smooth journey</div><div class="b">London to Italy</div>'
-            f'<div class="c">8 COUNTRIES · 16 DAYS · 17 APR – 2 MAY 2027</div></div>{m}'
+            f'<div class="c">8 COUNTRIES · 16 DAYS · 14 – 29 APR 2027</div></div>{m}'
             f'<div class="pc"><small>ALL-INCLUSIVE</small><b>{PRICE}</b><span>per person + 5% GST + 2% TCS<br>flights &amp; visas included</span></div>{leg}{HL}'
             f'<div class="nt">About 3,500 km by private coach · Eurostar · Swiss train · {TOTAL} attractions</div>'
             + '<div class="inr">' + ''.join(f'<div>{ic(I[k], "#E8445A")}{t}</div>' for k, t in [("plane","Flights"),("passport","Visas"),("bed","Hotels"),("food","Indian meals"),("bus","Coach & trains"),("ticket","Entry tickets")]) + '</div>'
@@ -249,7 +249,7 @@ def story():
 .pr span{display:block;font-family:Montserrat;font-weight:600;font-size:20px;color:var(--g2)}
 """
     body = (f'<div class="top">{logos()}<div class="t1"><div class="a">London &amp;</div><div class="b">EUROPE</div>'
-            f'<div class="c">17 APRIL – 2 MAY 2027 · 16 DAYS · 8 COUNTRIES</div></div></div><div class="sts">{strips}</div>'
+            f'<div class="c">14 – 29 APRIL 2027 · 16 DAYS · 8 COUNTRIES</div></div></div><div class="sts">{strips}</div>'
             f'<div class="pr"><b class="gold">{PRICE}</b><span>per person · + 5% GST + 2% TCS · flights, visas, hotels &amp; meals included</span></div>{brush()}')
     doc(css, body, 1920, "p2_story.html")
 

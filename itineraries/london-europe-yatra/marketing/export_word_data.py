@@ -79,25 +79,25 @@ def no_city_days(days):
     keep = [r for r in d1["rows"] if r["what"] in ("Briefing",)]
     d1["rows"] = [
         {"time": "As per flight", "what": "Reporting", "where": "Departure airport in India", "link": "", "meal": False, "move": False, "note": "",
-         "detail": "Report 3 hours before the flight. Group check-in; the tour manager hands over the kit (cap, bag, ID card, name badge). Today is Kamada Ekadasi: fruit meals are pre-ordered on the flight."},
-        {"time": "Sat 17 April", "what": "Flight", "where": "International flight to London Heathrow (included)", "link": D.maps_place("LHR"), "meal": False, "move": True, "note": "",
-         "detail": "Economy group fare; flight details are shared at booking. Arrive at Heathrow in the afternoon or evening. Ekadasi: fruit meals on board; carry dry fruits and nuts."},
+         "detail": "Report 3 hours before the flight. Group check-in; the tour manager hands over the kit (cap, bag, ID card, name badge). Vegetarian meals are pre-ordered on the flight."},
+        {"time": "Wed 14 April", "what": "Flight", "where": "International flight to London Heathrow (included)", "link": D.maps_place("LHR"), "meal": False, "move": True, "note": "",
+         "detail": "Economy group fare; flight details are shared at booking. Arrive at Heathrow in the afternoon or evening."},
         {"time": "On arrival", "what": "Arrival", "where": "London Heathrow", "link": D.maps_place("LHR"), "meal": False, "move": False, "note": "",
          "detail": "UK Border (eVisa linked to the passport), baggage claim, meet the tour manager. Headcount."},
         {"time": "After arrival", "what": "Coach · 8 km", "where": "London Heathrow → Hotel near Heathrow", "link": D.maps_route("LHR", "H_LON"), "meal": False, "move": True, "note": "",
          "detail": "Coach to the hotel. Welcome talk, group rules, WhatsApp group, SIM/eSIM help. Check-in and rest."},
         {"time": "Evening", "what": "Dinner", "where": D.PLACES["H_LON"][0], "link": D.maps_place("H_LON"), "meal": True, "move": False, "note": "",
-         "detail": "Hotel / Indian caterer – Ekadasi (grain-free) menu: fruit, potato, sabudana, paneer, nuts, milk."},
+         "detail": "Indian restaurant near Heathrow – welcome dinner, Satvik menu (no onion or garlic)."},
     ] + keep
     d1["coach_km"] = 25  # one coach run instead of two
-    d1["meals"] = {"Breakfast": "On the flight", "Lunch": "On the flight", "Dinner": "Evening · Indian restaurant near Heathrow · Ekadasi (grain-free) menu"}
+    d1["meals"] = {"Breakfast": "On the flight", "Lunch": "On the flight", "Dinner": "Evening · Indian restaurant near Heathrow · welcome dinner"}
     rows = []
     for r in d16["rows"]:
         if r["what"].startswith("Flight"):
             continue
         rows.append(r)
     rows.append({"time": "11:40", "what": "Flight", "where": "Milan Malpensa → India (included)", "link": D.maps_place("MXP"), "meal": False, "move": True, "note": "",
-                 "detail": "International flight home (economy group fare). Arrive in India early on Monday 3 May. Varuthini Ekadasi: fruit meals on board; break fast on 3 May after landing."})
+                 "detail": "International flight home (economy group fare). Arrive in India early on Friday 30 April."})
     d16["rows"] = rows
     for r in d16["rows"]:
         for k in ("detail", "note"):

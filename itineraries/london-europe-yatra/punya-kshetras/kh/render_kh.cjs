@@ -3,7 +3,7 @@
 const path = require('path'), fs = require('fs');
 const { chromium } = require('playwright');
 const dir = __dirname, out = path.join(dir, 'out'), prev = path.join(dir, 'build');
-const name = 'London-Europe-Grand-Tour-17-April-2-May-2027-Brochure';
+const name = 'London-Europe-Grand-Tour-14-April-29-April-2027-Brochure';
 (async () => {
   fs.mkdirSync(out, { recursive: true }); fs.mkdirSync(prev, { recursive: true });
   const b = await chromium.launch();

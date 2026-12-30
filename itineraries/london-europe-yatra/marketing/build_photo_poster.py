@@ -121,7 +121,7 @@ def front():
  <div class="org">Hare Krishna Golden Temple · Hyderabad</div>
  <div class="pres">presents a pilgrimage with Hare Krishna devotees</div>
  <div class="title"><h1>London Europe</h1><h2>Yatra 2027</h2></div></div></div>
-<div class="band">17 April – 2 May 2027 <span>· 15 Nights / 16 Days · 8 Countries</span></div>
+<div class="band">14 – 29 April 2027 <span>· 15 Nights / 16 Days · 8 Countries</span></div>
 <div class="chips">{''.join(f'<div>{c}</div>' for c in COUNTRIES)}</div>
 <div class="grid g3">{tiles}</div>
 <div class="row">

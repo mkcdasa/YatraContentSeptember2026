@@ -12,7 +12,7 @@ DAYS = [
   "Madame Tussauds: lifelike wax figures of Bollywood stars, royals and world leaders",
   "ISKCON Soho temple: darshan and prasadam lunch",
   "Short stop at the Akshaya Patra UK kitchen in Watford",
-  "Bhaktivedanta Manor: darshan, Sunday programme and kirtan, gardens and goshala; dinner"]),
+  "Bhaktivedanta Manor: darshan, evening arati and kirtan, gardens and goshala; dinner"]),
  ("Royal London – Tower – London Eye", "buckingham", [
   "Buckingham Palace and the Changing of the Guard (photo stop)",
   "Tower of London: the Crown Jewels and the Koh-i-Noor",
@@ -48,7 +48,7 @@ DAYS = [
   "Drive to Cologne: Cologne Cathedral, a UNESCO World Heritage Site"]),
  ("Cologne – Goloka Dham – Titisee", "cologne", [
   "ISKCON Cologne: temple darshan and time with local devotees",
-  "ISKCON Goloka Dham near Trier: temple, goshala and the Sunday programme",
+  "ISKCON Goloka Dham near Trier: temple, goshala and prasadam lunch",
   "Through the Black Forest to Titisee"]),
  ("Titisee – Rhine Falls – Zurich", "rhinefalls", [
   "Lake Titisee and cuckoo-clock shops with clock-making demonstrations",
@@ -82,7 +82,7 @@ DAYS = [
   "Farewell dinner and gathering in Pisa"]),
  ("Pisa – Milan – Dubai / Abu Dhabi – Home", "pisa", [
   "Early departure from Pisa to Milan Malpensa Terminal 1",
-  "Hyderabad group: Emirates via Dubai, landing Hyderabad 3:05 am on Monday 3 May",
-  "Bangalore group: Etihad via Abu Dhabi, landing Bangalore 3:15 am on Monday 3 May",
+  "Hyderabad group: Emirates via Dubai, landing Hyderabad 3:05 am on Friday 30 April",
+  "Bangalore group: Etihad via Abu Dhabi, landing Bangalore 3:15 am on Friday 30 April",
   "Tour ends with wonderful memories"]),
 ]

@@ -14,22 +14,22 @@ import build_kh as K  # noqa: E402  (reuses images, icons, logos, package and co
 PK, C, E, ic, I, IMG = K.PK, K.C, K.E, K.ic, K.I, K.IMG
 TOTAL = sum(len(i) for _, i in PK["attractions"]["countries"])
 DAYLINE = [
-    ("Sat 17 Apr", "Fly to London", "Hyderabad & Bangalore groups land at Heathrow · welcome dinner"),
-    ("Sun 18 Apr", "London", "Madame Tussauds · ISKCON Soho · Akshaya Patra · Bhaktivedanta Manor"),
-    ("Mon 19 Apr", "Royal London", "Buckingham Palace · Tower of London & Koh-i-Noor · Trafalgar Square · London Eye"),
-    ("Tue 20 Apr", "London → Paris", "Eurostar under the Channel · Arc de Triomphe · Notre-Dame · Seine cruise"),
-    ("Wed 21 Apr", "Paris", "Louvre & Mona Lisa · Eiffel Tower 2nd floor · Trocadéro"),
-    ("Thu 22 Apr", "Paris → Brussels", "Atomium · Grand Place · Manneken Pis · Belgian waffles"),
-    ("Fri 23 Apr", "Belgium → Amsterdam", "Radhadesh château in the Ardennes · Amsterdam canal cruise"),
-    ("Sat 24 Apr", "Holland → Cologne", "Zaanse Schans windmills · Keukenhof tulips · Cologne Cathedral"),
-    ("Sun 25 Apr", "Germany", "ISKCON Cologne · Goloka Dham · through the Black Forest"),
-    ("Mon 26 Apr", "Black Forest → Zurich", "Lake Titisee & cuckoo clocks · Rhine Falls · Zurich old town"),
-    ("Tue 27 Apr", "Swiss Alps", "Snow on Mount Titlis · Ice Flyer · Lucerne · train to Interlaken"),
-    ("Wed 28 Apr", "Alps → Italy", "Gotthard · Hare Krishna village, Bergamo · Milan Duomo"),
-    ("Thu 29 Apr", "Milan → Venice", "Prabhupada Desh · Padova · St Mark's Square · gondola ride"),
-    ("Fri 30 Apr", "Rome & Vatican", "High-speed train · Vatican Museums · Sistine Chapel · St Peter's"),
-    ("Sat 1 May", "Rome → Pisa", "Colosseum · Trevi Fountain · Pantheon · Leaning Tower of Pisa"),
-    ("Sun 2 May", "Fly home", "Pisa → Milan → Dubai / Abu Dhabi → Hyderabad / Bangalore (land 3 May)"),
+    ("Wed 14 Apr", "Fly to London", "Hyderabad & Bangalore groups land at Heathrow · welcome dinner"),
+    ("Thu 15 Apr", "London", "Madame Tussauds · ISKCON Soho · Akshaya Patra · Bhaktivedanta Manor"),
+    ("Fri 16 Apr", "Royal London", "Buckingham Palace · Tower of London & Koh-i-Noor · Trafalgar Square · London Eye"),
+    ("Sat 17 Apr", "London → Paris", "Eurostar under the Channel · Arc de Triomphe · Notre-Dame · Seine cruise"),
+    ("Sun 18 Apr", "Paris", "Louvre & Mona Lisa · Eiffel Tower 2nd floor · Trocadéro"),
+    ("Mon 19 Apr", "Paris → Brussels", "Atomium · Grand Place · Manneken Pis · Belgian waffles"),
+    ("Tue 20 Apr", "Belgium → Amsterdam", "Radhadesh château in the Ardennes · Amsterdam canal cruise"),
+    ("Wed 21 Apr", "Holland → Cologne", "Zaanse Schans windmills · Keukenhof tulips · Cologne Cathedral"),
+    ("Thu 22 Apr", "Germany", "ISKCON Cologne · Goloka Dham · through the Black Forest"),
+    ("Fri 23 Apr", "Black Forest → Zurich", "Lake Titisee & cuckoo clocks · Rhine Falls · Zurich old town"),
+    ("Sat 24 Apr", "Swiss Alps", "Snow on Mount Titlis · Ice Flyer · Lucerne · train to Interlaken"),
+    ("Sun 25 Apr", "Alps → Italy", "Gotthard · Hare Krishna village, Bergamo · Milan Duomo"),
+    ("Mon 26 Apr", "Milan → Venice", "Prabhupada Desh · Padova · St Mark's Square · gondola ride"),
+    ("Tue 27 Apr", "Rome & Vatican", "Coach to Rome · Vatican Museums · Sistine Chapel · St Peter's"),
+    ("Wed 28 Apr", "Rome → Pisa", "Colosseum · Trevi Fountain · Pantheon · Leaning Tower of Pisa"),
+    ("Thu 29 Apr", "Fly home", "Pisa → Milan → Dubai / Abu Dhabi → Hyderabad / Bangalore (land 30 Apr)"),
 ]
 INCL = [("plane", "International flights"), ("passport", "UK & Schengen visas"), ("bed", "15 nights hotels"),
         ("food", "All Indian veg meals"), ("bus", "Coach, Eurostar & trains"), ("ticket", "All entry tickets"),
@@ -37,8 +37,8 @@ INCL = [("plane", "International flights"), ("passport", "UK & Schengen visas"),
 WONDERS = [("colosseum", "Colosseum", "New 7 Wonders"), ("pisa", "Leaning Tower", "Medieval Wonder"),
            ("eiffel", "Eiffel Tower", "330 m icon"), ("sistine", "Sistine Chapel", "Michelangelo")]
 COUNTRIES = ["UK", "France", "Belgium", "Netherlands", "Germany", "Switzerland", "Italy", "Vatican"]
-FLIGHTS = [("Hyderabad", "Emirates via Dubai", "dep 17 Apr 10:15 · home 3 May 03:05"),
-           ("Bangalore", "Etihad via Abu Dhabi", "dep 17 Apr 04:35 · home 3 May 03:15")]
+FLIGHTS = [("Hyderabad", "Emirates via Dubai", "dep 14 Apr 10:15 · home 30 Apr 03:05"),
+           ("Bangalore", "Etihad via Abu Dhabi", "dep 14 Apr 04:35 · home 30 Apr 03:15")]
 
 CSS = """
 @import url('%s');
@@ -136,7 +136,7 @@ def hero(h, img="towerbridge"):
     return f'''<div class="hero" style="--hh:{h}px"><img src="{IMG(img)}"><div class="sh"></div>
 <div class="top"><div class="lgw"><img src="{K.LOGO_HK}"></div><img class="seal" src="{K.SEAL}"><div class="lgw"><img src="{K.LOGO_PK}"></div></div>
 <div class="tt"><div class="s1">London &amp;</div><div class="s2">EUROPE</div><div class="s3">GRAND TOUR 2027</div></div>
-<div class="hb"><div class="dt"><span>17 April – 2 May 2027</span><b>15 Nights / 16 Days</b></div>
+<div class="hb"><div class="dt"><span>14 – 29 April 2027</span><b>15 Nights / 16 Days</b></div>
 <div class="stat">8 Countries · {TOTAL} Attractions · {len(PK["attractions"]["unesco"])} UNESCO World Heritage Sites</div><div class="cty">{circ}</div></div></div>'''
 
 def band():
@@ -180,7 +180,7 @@ def build():
     p2 = (f'<div class="p2top"><img src="{IMG("colosseum")}"><div class="sh"></div>'
           f'<div class="p2lg"><div class="lgw"><img src="{K.LOGO_HK}"></div><div class="lgw"><img src="{K.LOGO_PK}"></div></div>'
           f'<div class="p2t"><div><div class="a">Your 16-day</div><div class="b">Journey</div></div>'
-          f'<div class="c">17 Apr – 2 May 2027<b>{E(PK["price"])}</b>+ 5% GST + 2% TCS · incl. flights &amp; visas</div></div></div>'
+          f'<div class="c">14 – 29 Apr 2027<b>{E(PK["price"])}</b>+ 5% GST + 2% TCS · incl. flights &amp; visas</div></div></div>'
           + days(False) + flights() + why() + '<div class="pg">2 / 2</div>')
     page(p2, 1350 + 520, "poster_part2.html")
     print("wrote poster_single.html, poster_part1.html, poster_part2.html")

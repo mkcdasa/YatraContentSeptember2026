@@ -58,8 +58,8 @@ def part2(title_small, title, foot):
     days = "".join(f'<div class="dd"><i><small>DAY</small>{n:02d}</i><div><b>{E(t)} · {E(dt)}</b><span>{E(p)}</span></div></div>'
                    for n, (dt, t, p) in enumerate(DAYLINE, 1))
     inc = "".join(f'<div>{ic(I[k], "var(--ac2)")}{E(t)}</div>' for k, t in INC)
-    fl = (f'<div>{ic(I["plane"], "#fff")}<div><b>From Hyderabad · Emirates via Dubai</b>Sat 17 Apr 10:15 → London 18:40 · home Mon 3 May 03:05</div></div>'
-          f'<div>{ic(I["plane"], "#fff")}<div><b>From Bangalore · Etihad via Abu Dhabi</b>Sat 17 Apr 04:35 → London 12:45 · home Mon 3 May 03:15</div></div>')
+    fl = (f'<div>{ic(I["plane"], "#fff")}<div><b>From Hyderabad · Emirates via Dubai</b>Wed 14 Apr 10:15 → London 18:40 · home Fri 30 Apr 03:05</div></div>'
+          f'<div>{ic(I["plane"], "#fff")}<div><b>From Bangalore · Etihad via Abu Dhabi</b>Wed 14 Apr 04:35 → London 12:45 · home Fri 30 Apr 03:15</div></div>')
     return (f'<div class="p2"><div class="p2h"><div class="lg"><div class="lgw"><img src="{K.LOGO_HK}"></div><div class="lgw"><img src="{K.LOGO_PK}"></div></div>'
             f'<div class="t"><small>{title_small}</small><b>{title}</b></div>'
             f'<div class="p"><small>ALL-INCLUSIVE · PER PERSON</small><b>{PRICE}</b><span>+ 5% GST + 2% TCS · flights &amp; visas incl.</span></div>'
@@ -98,7 +98,7 @@ def bollywood():
     holes = "".join("<i></i>" for _ in range(30))
     ft = footer("#000", "#fff", "linear-gradient(90deg,#D6147A,#FF5FB0)", "#fff", "#FFC93C")
     p1 = (f'<div class="film" style="top:0">{holes}</div>{logos()}<div class="pg1">1 / 2</div>'
-          f'<div class="ttl"><small>LONDON &amp; EUROPE · 17 APR – 2 MAY 2027</small><div class="a">Live your</div><div class="b">BOLLYWOOD DREAM</div></div>{s}'
+          f'<div class="ttl"><small>LONDON &amp; EUROPE · 14 – 29 APR 2027</small><div class="a">Live your</div><div class="b">BOLLYWOOD DREAM</div></div>{s}'
           f'<div class="pp"><div><small>ALL-INCLUSIVE · PER PERSON</small><b>{PRICE}</b></div><span>+ 5% GST + 2% TCS<br>Flights, visas, hotels &amp; Indian meals included</span></div>{ft}')
     doc(css, p1, "p4_bollywood_1.html")
     doc(css, part2("16 DAYS · 8 COUNTRIES · " + str(TOTAL) + " ATTRACTIONS", "Your Bollywood-style Europe", ft), "p4_bollywood_2.html", "")
@@ -142,7 +142,7 @@ def unesco():
           f'<div class="w2"><div class="wx"><img src="{IMG("colosseum")}"><div class="bd">NEW 7 WONDERS OF THE WORLD</div><span>Colosseum, Rome</span></div>'
           f'<div class="wx"><img src="{IMG("pisa")}"><div class="bd">WONDER OF THE MEDIEVAL WORLD</div><span>Leaning Tower of Pisa</span></div></div>'
           f'<div class="uh"><i>10</i><b>UNESCO World Heritage Sites</b></div><div class="ug">{ug}</div>'
-          f'<div class="pp"><div><small>ALL-INCLUSIVE · PER PERSON</small><b>{PRICE}</b></div><span>+ 5% GST + 2% TCS · 17 Apr – 2 May 2027<br>Flights, visas, hotels &amp; Indian meals included</span></div>{ft}')
+          f'<div class="pp"><div><small>ALL-INCLUSIVE · PER PERSON</small><b>{PRICE}</b></div><span>+ 5% GST + 2% TCS · 14 – 29 Apr 2027<br>Flights, visas, hotels &amp; Indian meals included</span></div>{ft}')
     doc(css, p1, "p4_unesco_1.html")
     doc(css, part2("2 WONDERS · 10 UNESCO SITES · 8 COUNTRIES", "Your 16-day heritage journey", ft), "p4_unesco_2.html", "")
 
@@ -182,7 +182,7 @@ def top10():
     tg = "".join(f'<div class="tt"><img src="{IMG(k)}"><i>{n}</i><div class="r"><b>{a}</b><span>{b}</span></div></div>' for n, (k, a, b) in enumerate(t, 1))
     ft = footer("#431407", "#fff", "linear-gradient(90deg,#F97316,#B91C1C)", "#fff", "#FFE08A")
     p1 = (f'{logos()}<div class="pg1">1 / 2</div><div class="ttl"><div class="n">10</div><div class="t"><small>MUST-SEE IN EUROPE</small><b>All in one tour</b>'
-          f'<span>London &amp; Europe · 17 Apr – 2 May 2027 · 16 days</span></div></div><div class="tg">{tg}</div>'
+          f'<span>London &amp; Europe · 14 – 29 Apr 2027 · 16 days</span></div></div><div class="tg">{tg}</div>'
           f'<div class="pp"><div><small>ALL-INCLUSIVE · PER PERSON</small><b>{PRICE}</b></div><span>+ 5% GST + 2% TCS<br>+ {TOTAL - 10} more attractions included</span></div>{ft}')
     doc(css, p1, "p4_top10_1.html")
     doc(css, part2("TOP 10 + " + str(TOTAL - 10) + " MORE ATTRACTIONS", "Day by day, all 16 days", ft), "p4_top10_2.html", "")
@@ -231,7 +231,7 @@ def passport():
           f'<div class="lgw"><img src="{K.LOGO_HK}"></div><div class="lgw"><img src="{K.LOGO_PK}"></div></div><div class="pg1" style="top:118px">1 / 2</div>'
           f'<div class="cv"><small>GRAND TOUR</small><b>London &amp;<br>Europe</b><div class="gl">{ic(I["globe"], "#F2C14E", 1.4)}</div><span>PASSPORT · 2027</span></div>'
           f'<div class="tt2" style="top:200px"><small>8 STAMPS IN 16 DAYS</small><b>Collect them all</b>'
-          f'<span>17 April – 2 May 2027 · {TOTAL} attractions · 10 UNESCO sites</span><em>Flights &amp; visas included</em></div>'
+          f'<span>14 – 29 April 2027 · {TOTAL} attractions · 10 UNESCO sites</span><em>Flights &amp; visas included</em></div>'
           f'<div class="stg">{st}</div>'
           f'<div class="pp"><div><small>ALL-INCLUSIVE · PER PERSON</small><b>{PRICE}</b></div><span>+ 5% GST + 2% TCS<br>Hotels, Indian meals, coach &amp; tickets included</span></div>{ft}')
     doc(css, p1, "p4_passport_1.html")

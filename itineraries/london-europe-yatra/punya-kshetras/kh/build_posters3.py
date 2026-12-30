@@ -76,7 +76,7 @@ def postcard():
                                                          f"{TOTAL} attractions, all tickets", "Coach, Eurostar & trains", "Indian tour manager"])
     body = (f'<div class="paper"></div><div class="bd"></div>{logos()}'
             f'<div class="gr"><div class="a">Greetings from</div><div class="lond">London &amp;</div><div class="big">EUROPE</div>'
-            f'<div class="c">17 APR – 2 MAY 2027 · 16 DAYS</div></div>'
+            f'<div class="c">14 – 29 APR 2027 · 16 DAYS</div></div>'
             f'<div class="ph3">{pcs}</div><div class="pm">GRAND<br>TOUR<br>2027</div>'
             f'<div class="stamp"><div class="stin"><small>ALL-INCLUSIVE</small><b>{PRICE}</b><span>per person<br>+ 5% GST + 2% TCS<br>flights &amp; visas incl.</span></div></div>'
             f'<div class="lines">{lines}</div>'
@@ -113,7 +113,7 @@ def scrapbook():
     chk = "".join(f"<div><i>✓</i>{t}</div>" for t in ["Flights & visas included", "8 countries · 16 days", f"{TOTAL} attractions · all tickets",
                                                        "Indian veg meals every day", "Indian tour manager"])
     body = (f'{clouds}{logos()}<div class="tt"><div class="a">Pack your bags for</div><div class="b">EUROPE</div>'
-            f'<div class="c">17 April – 2 May 2027</div></div>{p}<div class="chk">{chk}</div>'
+            f'<div class="c">14 – 29 April 2027</div></div>{p}<div class="chk">{chk}</div>'
             f'<div class="tag"><small>ALL-INCLUSIVE</small><b>{PRICE}</b><span>per person + 5% GST + 2% TCS</span></div>'
             + footer("#0B3D63", "#fff", "#FF6B6B", "#fff", "#FFD166"))
     doc(css, body, "p3_scrapbook.html")
@@ -149,7 +149,7 @@ def magazine():
             f'<div class="cr" style="top:640px"><b>SNOW ON<br>MOUNT TITLIS</b><span>Rotair cable car &amp; Glacier Cave</span></div>'
             f'<div class="cr" style="top:810px"><b>GONDOLAS<br>IN VENICE</b><span>St Mark\'s Square &amp; Rialto</span></div>'
             f'<div class="cl" style="top:960px;width:900px"><b style="font-size:28px">INDIAN FOOD EVERY MEAL · INDIAN TOUR MANAGER</b><span>+ 5% GST + 2% TCS · Emirates &amp; Etihad flights from Hyderabad &amp; Bangalore</span></div>'
-            f'<div class="bar"><span>17 APRIL – 2 MAY 2027</span><span>LIMITED SEATS</span></div>'
+            f'<div class="bar"><span>14 – 29 APRIL 2027</span><span>LIMITED SEATS</span></div>'
             + footer("#111", "#fff", "#E50914", "#fff", "#FFD400"))
     doc(css, body, "p3_magazine.html")
 
@@ -181,7 +181,7 @@ def neon():
     body = (f'<div class="bg"><img src="{IMG("eiffelnight")}"></div><div class="glow" style="left:-120px;top:600px;width:420px;height:420px;background:#FF2E9A"></div>'
             f'<div class="glow" style="right:-140px;top:200px;width:460px;height:460px;background:#22D3EE"></div>{logos()}'
             f'<div class="tt"><div class="a">LONDON · PARIS · ROME</div><div class="b">EUROPE</div><div class="c">Grand Tour 2027</div></div>'
-            f'<div class="dt"><span>17 APR – 2 MAY · 16 DAYS · 8 COUNTRIES</span></div>'
+            f'<div class="dt"><span>14 – 29 APR · 16 DAYS · 8 COUNTRIES</span></div>'
             f'<div class="gl" style="top:660px">{gl}</div>'
             f'<div class="pr"><div><small>ALL-INCLUSIVE · PER PERSON</small><b>{PRICE}</b></div><span>+ 5% GST + 2% TCS<br>flights, visas, hotels &amp; meals<br>{TOTAL} attractions included</span></div>'
             + footer("#0B1026", "#fff", "linear-gradient(90deg,#FF2E9A,#7C3AED)", "#fff", "#22D3EE"))
@@ -216,7 +216,7 @@ def arches():
            ("colosseum", "Rome", 770, 680, 270, 410)]
     a = "".join(f'<div class="ar" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px"><img src="{IMG(k)}"><span>{t}</span></div>' for k, t, x, y, w, h in ars)
     body = (f'<div class="lp"><div class="in"><div class="a">Discover</div><div class="b">London &amp; Europe</div>'
-            f'<div class="c">17 April – 2 May 2027<br><b>16 days · 8 countries</b></div><ul>{li}</ul></div>'
+            f'<div class="c">14 – 29 April 2027<br><b>16 days · 8 countries</b></div><ul>{li}</ul></div>'
             f'<div class="pr"><small>ALL-INCLUSIVE · PER PERSON</small><b>{PRICE}</b><span>+ 5% GST + 2% TCS</span></div></div>'
             f'<div class="dot" style="right:40px;top:150px;width:60px;height:60px;background:#FDBA74"></div>'
             f'<div class="lgs" style="left:470px"><div class="lgw"><img src="{K.LOGO_HK}"></div><div class="lgw"><img src="{K.LOGO_PK}"></div></div>{a}'
@@ -248,7 +248,7 @@ def offer():
 """
     body = (f'<div class="rays"></div>{logos()}<div class="tt"><div class="a">LIMITED SEATS · ONE COACH ONLY</div>'
             f'<div class="b">LONDON &amp; EUROPE</div><div class="c">8 countries · 16 days · {TOTAL} attractions</div></div>'
-            f'<div class="cal"><div class="m">APRIL 2027</div><b>17</b><span>Departure · Saturday<br>Back 2 May</span></div>'
+            f'<div class="cal"><div class="m">APRIL 2027</div><b>14</b><span>Departure · Wednesday<br>Back 29 April</span></div>'
             f'<div class="ph2"><img src="{IMG("towerbridge")}"></div>'
             f'<div class="prb"><div><small>ALL-INCLUSIVE · PER PERSON</small><b>{PRICE}</b></div><span>+ 5% GST + 2% TCS<br>Flights &amp; visas included<br>Hotels, meals &amp; tickets included</span></div>'
             f'<div class="seats"><div><b>15</b>nights</div><div><b>8</b>countries</div><div><b>{TOTAL}</b>attractions</div><div><b>3</b>meals a day</div></div>'
